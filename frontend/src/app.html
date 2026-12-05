@@ -16,6 +16,21 @@
 				transition: none !important;
 			}
 
+			#Veleta > g {
+				transform-origin: 128px 128px;
+				animation: veleta-spin 1.4s linear infinite;
+			}
+			@keyframes veleta-spin {
+				to {
+					transform: rotate(360deg);
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				#Veleta > g {
+					animation-duration: 6s;
+				}
+			}
+
 			.st2 {
 				fill: #bcd4fc;
 			}
