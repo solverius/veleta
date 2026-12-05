@@ -101,8 +101,7 @@ RUN npm run build
 
 # solverius fork (Veleta): precompress static assets so the backend can serve
 # brotli with strong validators (see windmill-api/src/static_assets.rs)
-RUN apt-get update && apt-get install -y --no-install-recommends brotli && rm -rf /var/lib/apt/lists/* \
-    && find build -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' -o -name '*.svg' -o -name '*.wasm' -o -name '*.json' -o -name '*.webmanifest' \) -size +1k -exec brotli -k -q 9 {} +
+RUN node -e "const fs=require('fs'),p=require('path'),z=require('zlib');const exts=new Set(['.js','.css','.html','.svg','.wasm','.json','.webmanifest']);let n=0;(function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory())walk(f);else if(exts.has(p.extname(e.name))&&fs.statSync(f).size>1024){fs.writeFileSync(f+'.br',z.brotliCompressSync(fs.readFileSync(f),{params:{[z.constants.BROTLI_PARAM_QUALITY]:9}}));n++}}})('build');console.log('brotli-compressed',n,'files')" 
 
 
 FROM rust_base AS planner
