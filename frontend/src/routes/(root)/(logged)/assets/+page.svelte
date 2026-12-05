@@ -277,7 +277,7 @@
 	<CenteredPage id="scrollable-container">
 		<PageHeader
 			title="Assets"
-			tooltip="Assets show up here whenever you use them in Windmill."
+			tooltip="Assets show up here whenever you use them in Veleta."
 			documentationLink="https://www.windmill.dev/docs/core_concepts/assets"
 		/>
 

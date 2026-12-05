@@ -130,7 +130,7 @@
 	{#if !trustExplicit}
 		<Alert type="warning" title="Name your trusted proxies first">
 			The allowlist needs your reverse proxies named in Trusted proxies above, and saved, none of them
-			a whole private range such as 10.0.0.0/8: every host of a trusted network, a Windmill job
+			a whole private range such as 10.0.0.0/8: every host of a trusted network, a Veleta job
 			included, could claim an allowlisted address.
 		</Alert>
 	{/if}
@@ -148,7 +148,7 @@
 		options={{
 			right: 'Only accept API requests from the addresses below',
 			rightTooltip:
-				"Checked before authentication, against the client IP that token IP allowlists use. Windmill's own traffic always passes: loopback, the trusted proxies, worker processes and requests carrying a job token."
+				"Checked before authentication, against the client IP that token IP allowlists use. Veleta's own traffic always passes: loopback, the trusted proxies, worker processes and requests carrying a job token."
 		}}
 	/>
 

@@ -124,7 +124,7 @@
 	async function onGenerate() {
 		if (!aiInfo?.enabled) {
 			sendUserToast(
-				'Windmill AI is not enabled, you can activate it in the workspace settings',
+				'Veleta AI is not enabled, you can activate it in the workspace settings',
 				true
 			)
 			return

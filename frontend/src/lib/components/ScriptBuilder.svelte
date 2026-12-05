@@ -2478,7 +2478,7 @@
 	Script Builder not available to operators
 {/if}
 
-<Modal title="dbt on Windmill is in alpha" bind:open={dbtAlphaOpen} cancelText="Got it">
+<Modal title="dbt on Veleta is in alpha" bind:open={dbtAlphaOpen} cancelText="Got it">
 	<div class="flex flex-col gap-3 text-sm text-secondary">
 		<p>
 			A dbt script is a whole dbt project: the files are the script's module bundle, the content is

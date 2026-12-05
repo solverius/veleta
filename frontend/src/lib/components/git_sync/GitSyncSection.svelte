@@ -221,7 +221,7 @@
 {:else}
 	<SettingsPageHeader
 		title="Git Sync"
-		description="Connect the Windmill workspace to a Git repository: each deploy commits scripts, flows, and apps to the repository, and new commits to the repository can automatically deploy into the workspace."
+		description="Connect the Veleta workspace to a Git repository: each deploy commits scripts, flows, and apps to the repository, and new commits to the repository can automatically deploy into the workspace."
 		link="https://www.windmill.dev/docs/advanced/git_sync"
 	>
 		{#snippet actions()}
@@ -327,7 +327,7 @@
 									<span class="font-mono">wm_deploy/**</span>
 									branch of the repository instead of committing to its tracked branch directly. Merging
 									that branch promotes the change: the workspace that syncs the tracked branch deploys
-									it on merge, so set up Git Sync there. Windmill can open the pull request for each
+									it on merge, so set up Git Sync there. Veleta can open the pull request for each
 									deploy branch, or you can use the open-pr-on-commit workflow.
 								</Tooltip>
 								{#if !$enterpriseLicense}<EEOnly />{/if}

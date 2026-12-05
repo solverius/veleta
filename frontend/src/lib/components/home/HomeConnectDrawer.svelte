@@ -104,7 +104,7 @@ wmill sync pull`)
 													>Build and run from your AI client</h3
 												>
 												<p class="text-xs text-secondary max-w-xl">
-													Connect Claude, ChatGPT or Cursor to Windmill: build scripts, flows and
+													Connect Claude, ChatGPT or Cursor to Veleta: build scripts, flows and
 													apps, run your automations and check their runs, from your chat.
 												</p>
 											</div>

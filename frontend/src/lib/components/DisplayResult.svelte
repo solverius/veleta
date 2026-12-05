@@ -1477,7 +1477,7 @@
 						<Alert size="xs" type="info" title="Seeing an odd error?">
 							Bun script are bundled for performance reasons. If you see an odd error that doesn't
 							appear when testing (which doesn't use bundling), try putting <code>//nobundling</code
-							> at the top of your script to disable bundling and feel free to mention it to the Windmill's
+							> at the top of your script to disable bundling and feel free to mention it to the Veleta's
 							team.
 						</Alert>
 					{/if}

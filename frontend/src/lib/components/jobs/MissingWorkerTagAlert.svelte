@@ -53,7 +53,7 @@
 {#if served.current === false && devSuffix}
 	<div class={className}>
 		<Alert type="warning" title="No worker is running for the &quot;{runTag}&quot; tag" size="xs">
-			{subject} run as Windmill jobs tagged <b>{tag}</b>, which this workspace, a dev workspace or a
+			{subject} run as Veleta jobs tagged <b>{tag}</b>, which this workspace, a dev workspace or a
 			fork, runs as <b>{runTag}</b>. No worker is currently listening to it, so they stay queued
 			until one is. An admin can serve it by flagging a worker group that lists <b>{tag}</b> as
 			serving dev workspaces on the <a href="/workers">workers page</a>.
@@ -65,7 +65,7 @@
 			tagged group sitting at zero replicas is indistinguishable from one in
 			`worker_ping`, and queueing a job is what scales it back up. -->
 		<Alert type="warning" title="No worker is running for the &quot;{tag}&quot; tag" size="xs">
-			{subject} run as Windmill jobs tagged <b>{tag}</b>, and no worker is currently listening to
+			{subject} run as Veleta jobs tagged <b>{tag}</b>, and no worker is currently listening to
 			that tag, so they stay queued until one is. If no worker group is meant to serve it, add
 			<b>{tag}</b>
 			to a group's worker tags on the <a href="/workers">workers page</a>.

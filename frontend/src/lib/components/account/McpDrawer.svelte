@@ -14,7 +14,7 @@
 	>
 		<div class="flex flex-col gap-2 pb-8">
 			<div class="text-xs text-secondary mb-2">
-				Connect Claude, ChatGPT or Cursor to Windmill over MCP: build scripts, flows and apps, run
+				Connect Claude, ChatGPT or Cursor to Veleta over MCP: build scripts, flows and apps, run
 				your automations and check their runs, from your chat.
 			</div>
 			<CreateToken mcpOnly onTokenCreated={() => {}} />
@@ -23,7 +23,7 @@
 				<a href={accountSettingsHref('tokens')}>Tokens</a>.
 			</div>
 			<div class="text-xs text-secondary">
-				Windmill's own AI assistant is configured in
+				Veleta's own AI assistant is configured in
 				<a href={accountSettingsHref('ai')}>AI settings</a>.
 			</div>
 		</div>

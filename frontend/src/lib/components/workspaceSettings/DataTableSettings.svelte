@@ -215,7 +215,7 @@
 						? 'Superadmin only'
 						: isCloudHosted()
 							? 'Not available on cloud'
-							: "Windmill's database is disabled"
+							: "Veleta's database is disabled"
 			})
 		}
 		if (showExternal) {
@@ -408,7 +408,7 @@
 
 {#if isCloudHosted()}
 	<Alert type="info" title="Instance database not available on cloud" class="mb-4" size="xs">
-		On Windmill Cloud, data tables cannot use the Windmill instance database. Select
+		On Windmill Cloud, data tables cannot use the Veleta instance database. Select
 		<span class="font-semibold">PostgreSQL</span> and provide an external PostgreSQL resource (e.g. Supabase
 		or Neon) instead.
 	</Alert>
@@ -423,7 +423,7 @@
 		description={`Give your scripts a database to store and query data. ${
 			isCloudHosted()
 				? 'Set one up free in about a minute.'
-				: 'Use the Windmill database, or bring your own.'
+				: 'Use the Veleta database, or bring your own.'
 		}`}
 		action={{
 			label: 'Add a data table',
@@ -479,14 +479,14 @@
 												wrapperClass="absolute inset-y-0 right-2 z-20 flex items-center"
 												placement="bottom-start"
 											>
-												Use Windmill's PostgreSQL instance
+												Use Veleta's PostgreSQL instance
 											</Tooltip>
 										{:else if dataTable.database.resource_type === 'external_instance'}
 											<Tooltip
 												wrapperClass="absolute inset-y-0 right-2 z-20 flex items-center"
 												placement="bottom-start"
 											>
-												Use a database Windmill manages on the external PostgreSQL cluster
+												Use a database Veleta manages on the external PostgreSQL cluster
 											</Tooltip>
 										{/if}
 										<Select

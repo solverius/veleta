@@ -589,7 +589,7 @@
 							<ToggleButton
 								value="jwt"
 								label="JWT auth"
-								tooltip="Authenticate using Windmill-signed JWTs"
+								tooltip="Authenticate using Veleta-signed JWTs"
 								item={toggleButton}
 								{disabled}
 							/>
@@ -710,7 +710,7 @@
 								>Vault JWT setup instructions</summary
 							>
 							<div class="mt-2 p-2 bg-surface rounded text-2xs text-secondary space-y-2">
-								<p>Configure Vault to accept JWTs from Windmill:</p>
+								<p>Configure Vault to accept JWTs from Veleta:</p>
 								<div
 									class="bg-gray-100 dark:bg-gray-800 p-2 rounded font-mono text-2xs overflow-x-auto"
 								>
@@ -720,12 +720,12 @@
 											: ` at custom mount '${jwtMount}'`}
 vault auth enable {jwtMount === 'jwt' ? 'jwt' : `-path=${jwtMount} jwt`}
 
-# Configure JWT auth with Windmill's JWKS endpoint
+# Configure JWT auth with Veleta's JWKS endpoint
 vault write auth/{jwtMount}/config \
   jwks_url="{baseUrl}/api/oidc/jwks" \
   bound_issuer="{baseUrl}/api/oidc/"
 
-# Create a policy for Windmill secrets
+# Create a policy for Veleta secrets
 vault policy write windmill-secrets - &lt;&lt;EOF
 path "{$values['secret_backend']?.mount_path ?? 'windmill'}/data/{kvPolicyPath}" &#123;
   capabilities = ["create", "read", "update", "delete"]
@@ -736,7 +736,7 @@ path "{$values['secret_backend']?.mount_path ?? 'windmill'}/metadata/{kvPolicyPa
 EOF
 
 # Create the JWT role. bound_audiences must match the Vault server
-# address — Windmill signs the JWT with `aud` = your Vault address.
+# address — Veleta signs the JWT with `aud` = your Vault address.
 vault write auth/{jwtMount}/role/{$values['secret_backend']?.jwt_role || 'windmill-secrets'} \
   role_type="jwt" \
   bound_audiences="{vaultAudience}" \
@@ -881,7 +881,7 @@ vault write auth/{jwtMount}/role/{$values['secret_backend']?.jwt_role || 'windmi
 					>
 					<span class="text-xs text-secondary"
 						>Leave blank to use Azure Workload Identity. Requires
-						<code>AZURE_FEDERATED_TOKEN_FILE</code> on the Windmill process (auto-injected on AKS by
+						<code>AZURE_FEDERATED_TOKEN_FILE</code> on the Veleta process (auto-injected on AKS by
 						the workload-identity webhook; set manually on other Kubernetes clusters).</span
 					>
 					<Password bind:password={$values['secret_backend'].client_secret} small {disabled} />

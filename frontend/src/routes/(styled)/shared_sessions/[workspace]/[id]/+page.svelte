@@ -124,13 +124,13 @@
 				target="_blank"
 				rel="noopener"
 				title="windmill.dev"
-				aria-label="Windmill website"
+				aria-label="Veleta website"
 				class="shrink-0 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
 			>
 				<WindmillIcon height="20px" width="20px" />
 			</a>
 			<!-- `navHidden` pads the bar for a name that starts the row; here the icon does, so the
-			     name sits as far from it as the sidebar's "Windmill / Home" does from its icon. -->
+			     name sits as far from it as the sidebar's "Veleta / Home" does from its icon. -->
 			<div class="-ml-2 min-w-0 flex-1">
 				<PageHeaderBar navHidden />
 			</div>

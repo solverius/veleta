@@ -234,7 +234,7 @@
 			value: 'none'
 		},
 		{
-			label: 'Windmill',
+			label: 'Veleta',
 			value: 'windmill',
 			tooltip: 'Requires the user to be authenticated with read access to this route'
 		},

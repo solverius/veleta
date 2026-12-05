@@ -13,7 +13,7 @@ root.render(<App/>);
 `
 
 const STATS_SAMPLE_TEXT =
-	'Windmill turns scripts into apps. Write the frontend in React or Svelte, and the backend in TypeScript, Python or any other supported language. Scripts run on workers, and the app calls them like functions.'
+	'Veleta turns scripts into apps. Write the frontend in React or Svelte, and the backend in TypeScript, Python or any other supported language. Scripts run on workers, and the app calls them like functions.'
 
 const appTsx = `import React, { useState } from 'react'
 import { backend, backendAsync, getJob, streamJob } from './wmill'
@@ -75,7 +75,7 @@ function GreetDemo() {
     <Card
       step="1"
       title="Call a backend runnable"
-      description="Runnables are scripts that run on Windmill workers. Call them like async functions; context fields add who is calling."
+      description="Runnables are scripts that run on Veleta workers. Call them like async functions; context fields add who is calling."
       code="const res = await backend.greet({ name })"
     >
       <form
@@ -262,7 +262,7 @@ const App = () => {
   return (
     <main className="app">
       <header className="hero">
-        <span className="eyebrow">Windmill app{ctx.workspace ? ' · ' + ctx.workspace : ''}</span>
+        <span className="eyebrow">Veleta app{ctx.workspace ? ' · ' + ctx.workspace : ''}</span>
         <h1>{firstName ? 'Welcome, ' + firstName : 'Welcome'}</h1>
         <p className="muted">
           A React frontend wired to backend runnables. Each card shows one thing an app can do.
@@ -394,7 +394,7 @@ const appSvelte = `<script lang="ts">
 
 <main class="app">
   <header class="hero">
-    <span class="eyebrow">Windmill app{ctx.workspace ? ' · ' + ctx.workspace : ''}</span>
+    <span class="eyebrow">Veleta app{ctx.workspace ? ' · ' + ctx.workspace : ''}</span>
     <h1>{firstName ? 'Welcome, ' + firstName : 'Welcome'}</h1>
     <p class="muted">
       A Svelte frontend wired to backend runnables. Each card shows one thing an app can do.
@@ -404,7 +404,7 @@ const appSvelte = `<script lang="ts">
 
   <div class="grid">
     <section class="card">
-      {@render header('1', 'Call a backend runnable', 'Runnables are scripts that run on Windmill workers. Call them like async functions; context fields add who is calling.')}
+      {@render header('1', 'Call a backend runnable', 'Runnables are scripts that run on Veleta workers. Call them like async functions; context fields add who is calling.')}
       <div class="card-body">
         <form class="row" onsubmit={greet}>
           <input bind:value={name} placeholder="Your name" />
@@ -949,7 +949,7 @@ export type FrameworkKey = keyof typeof FRAMEWORK_TEMPLATES
 const BUILDER_USES = [
 	{
 		title: 'Forms for your scripts',
-		text: 'Give a script a simple form, so anyone can run it without learning Windmill.'
+		text: 'Give a script a simple form, so anyone can run it without learning Veleta.'
 	},
 	{
 		title: 'Dashboards',
@@ -1034,7 +1034,7 @@ const App = () => {
   return (
     <main className="app">
       <header className="hero">
-        <span className="eyebrow">Windmill app{ctx.workspace ? ' · ' + ctx.workspace : ''}</span>
+        <span className="eyebrow">Veleta app{ctx.workspace ? ' · ' + ctx.workspace : ''}</span>
         <h1>{firstName ? 'Welcome, ' + firstName : 'Welcome'}</h1>
         <p className="muted">
           Turn the scripts and flows deployed in this workspace into a tool anyone can use. Edit
@@ -1073,7 +1073,7 @@ const App = () => {
         <Card
           step={steps.length + 1}
           title="Know who is viewing"
-          description="Windmill passes the workspace and the viewer to the app."
+          description="Veleta passes the workspace and the viewer to the app."
           code={${JSON.stringify(BUILDER_CONTEXT_CODE)}}
         >
           <div>
@@ -1118,7 +1118,7 @@ const builderAppSvelte = `<script lang="ts">
 
 <main class="app">
   <header class="hero">
-    <span class="eyebrow">Windmill app{ctx.workspace ? ' · ' + ctx.workspace : ''}</span>
+    <span class="eyebrow">Veleta app{ctx.workspace ? ' · ' + ctx.workspace : ''}</span>
     <h1>{firstName ? 'Welcome, ' + firstName : 'Welcome'}</h1>
     <p class="muted">
       Turn the scripts and flows deployed in this workspace into a tool anyone can use. Edit
@@ -1160,7 +1160,7 @@ const builderAppSvelte = `<script lang="ts">
     {/each}
 
     <section class="card">
-      {@render header(steps.length + 1, 'Know who is viewing', 'Windmill passes the workspace and the viewer to the app.')}
+      {@render header(steps.length + 1, 'Know who is viewing', 'Veleta passes the workspace and the viewer to the app.')}
       <div class="card-body">
         <div><span class="muted">Workspace </span><strong>{ctx.workspace}</strong></div>
         <div>

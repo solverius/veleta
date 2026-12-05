@@ -1885,7 +1885,7 @@
 			const root = await genRoot(hostname)
 			console.log('SETUP TYPE ACQUISITION', { root, path })
 			ata = setupTypeAcquisition({
-				projectName: 'Windmill',
+				projectName: 'Veleta',
 				depsParser: (c) => {
 					return parseTypescriptDeps(c)
 				},

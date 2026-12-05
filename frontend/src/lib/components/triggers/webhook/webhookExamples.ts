@@ -217,7 +217,7 @@ The ${noun(t)} keeps the conversation. Pass \`memory_id\` as a query parameter o
 string names a conversation, a UUID is best. Reuse it for follow-ups; a new one starts over.
 ${t.kind === 'agent' ? 'Without it each message is answered on its own.' : 'It is required: a run without it is refused, so answer a message on its own with a fresh one.'}
 
-Windmill also keeps each conversation, as the token's owner's. One token shared by all your
+Veleta also keeps each conversation, as the token's owner's. One token shared by all your
 users makes every conversation theirs, so keep your users' conversation ids in your own app.
 Reading them back needs a token with the \`flow_conversations:read\` scope (\`:write\` to delete):
 - \`GET ${t.api}/flow_conversations/list?flow_path=${conversationsPath(t)}\` (\`page\`, \`per_page\`).
@@ -246,7 +246,7 @@ browser app may read it from the bundler's public variable (\`VITE_WINDMILL_TOKE
 }
 
 function agentPrompt(t: WebhookTarget): string {
-	return `Integrate the Windmill AI agent \`${t.path}\` into this project.
+	return `Integrate the Veleta AI agent \`${t.path}\` into this project.
 
 ${authSection(t)}
 
@@ -280,7 +280,7 @@ function runnablePrompt(t: WebhookTarget): string {
 	const body = t.chat
 		? '`{"user_message": "..."}`'
 		: `its inputs, for example \`${JSON.stringify(t.inputs ?? {})}\``
-	return `Integrate the Windmill ${t.chat ? 'chat flow' : noun(t)} \`${t.path}\` into this project.
+	return `Integrate the Veleta ${t.chat ? 'chat flow' : noun(t)} \`${t.path}\` into this project.
 
 ${authSection(t)}
 

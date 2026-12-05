@@ -2751,7 +2751,7 @@
 </script>
 
 <svelte:head>
-	<title>Pipeline · {folder} — Windmill</title>
+	<title>Pipeline · {folder} — Veleta</title>
 </svelte:head>
 
 <PageHeaderContent

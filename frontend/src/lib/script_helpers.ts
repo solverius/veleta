@@ -1284,7 +1284,7 @@ const RUBY_INIT_CODE = `require 'windmill/inline'
 require 'windmill/mini'
 
 # Dependency management: declare gems in gemfile block for automatic installation
-# Windmill uses bundler/inline compatible syntax with automatic requiring
+# Veleta uses bundler/inline compatible syntax with automatic requiring
 gemfile do
   source 'https://rubygems.org'
   gem 'amazing_print', '~> 1.6'
@@ -1300,7 +1300,7 @@ def main(
   puts "Hello World and a warm welcome especially to #{name}"
   puts "and its acolytes.. #{age} #{obj} #{list}"
 
-  # Retrieve variables using the Windmill mini client
+  # Retrieve variables using the Veleta mini client
   begin
     secret = get_variable("f/examples/secret")
   rescue => e
@@ -1311,7 +1311,7 @@ def main(
   # Get typed resources using the mini client
   # database = get_resource("u/user/my_postgresql") 
 
-  # Access environment variables provided by Windmill
+  # Access environment variables provided by Veleta
   user = ENV['WM_USERNAME']
 
   # Pretty print results using amazing_print (automatically required from gemfile)
@@ -1339,7 +1339,7 @@ main <- function(
     data = list(1, 2, 3),
     flag = TRUE
 ) {
-    # Use Windmill helpers:
+    # Use Veleta helpers:
     # var <- get_variable("f/my_var")
     # res <- get_resource("f/my_resource")
 
@@ -1366,7 +1366,7 @@ profile:
   # Alternatively, keep the project's own file. It runs unchanged, but names a
   # warehouse only to say where its assets belong:
   # profiles_yml: profiles.yml
-# Passed to dbt verbatim — this is dbt's selector grammar, not Windmill's
+# Passed to dbt verbatim — this is dbt's selector grammar, not Veleta's
 select: []
 exclude: []
 # build (models and tests interleaved) | after_all | none
@@ -1387,7 +1387,7 @@ defer: false
 #   attempts: 2
 #   delay_seconds: 30
 # Extra env for the project's own {{ env_var() }} lookups. A $var: value is
-# resolved to that Windmill variable, so secrets stay out of this file.
+# resolved to that Veleta variable, so secrets stay out of this file.
 # env:
 #   DBT_PASSWORD: $var:u/user/my_warehouse_password
 # Real column schemas — every column typed and in the order the model produces

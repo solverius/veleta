@@ -475,7 +475,7 @@
 				<Badge color="yellow" small>Unverified app</Badge>
 				is requesting access to
 				{#if isGateway}
-					your Windmill workspaces.
+					your Veleta workspaces.
 				{:else}
 					your
 					<span class="font-semibold text-accent">{workspaceId}</span>
@@ -488,7 +488,7 @@
 				>{#if loopbackRedirect}, an address on this computer{/if}.
 			</p>
 			<p class="text-center text-2xs text-tertiary mb-6">
-				The app registered itself under this name, and Windmill has not checked who runs it. Approve
+				The app registered itself under this name, and Veleta has not checked who runs it. Approve
 				only if you started this sign-in and you recognize the address above.
 			</p>
 

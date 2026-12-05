@@ -100,7 +100,7 @@
 {:else}
 	<div class="flex flex-col items-center justify-center h-screen">
 		<div class="text-2xl font-bold"
-			>Windmill Whitelabel SDK is in trial mode and disabled itself after 5 minutes</div
+			>Veleta Whitelabel SDK is in trial mode and disabled itself after 5 minutes</div
 		>
 	</div>
 {/if}

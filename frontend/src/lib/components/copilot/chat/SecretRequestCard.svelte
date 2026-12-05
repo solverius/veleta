@@ -267,7 +267,7 @@
 			<Lock class="h-3.5 w-3.5 shrink-0 text-emphasis" />
 			<span class="text-xs font-semibold text-emphasis">Secure input</span>
 			<span class="text-2xs text-secondary"
-				>· saved by Windmill as {resource ? 'a resource' : 'a secret variable'}, not sent to the AI</span
+				>· saved by Veleta as {resource ? 'a resource' : 'a secret variable'}, not sent to the AI</span
 			>
 		</div>
 
@@ -422,7 +422,7 @@
 				<li class="flex items-start gap-1.5">
 					<ShieldCheck class="mt-0.5 h-3 w-3 shrink-0 text-green-600 dark:text-green-400" />
 					<span>
-						Secret variables are where Windmill keeps secrets, encrypted.{resource
+						Secret variables are where Veleta keeps secrets, encrypted.{resource
 							? ' The resource holds the other fields and references them.'
 							: ''}
 					</span>

@@ -91,16 +91,16 @@
 						: ''
 					: !hasCopilot
 						? aiInfo.workspaceDisabled
-							? 'Windmill AI is hidden in this workspace'
+							? 'Veleta AI is hidden in this workspace'
 							: $aiUserDisabled
-								? 'Windmill AI is disabled in your account settings'
+								? 'Veleta AI is disabled in your account settings'
 								: isAdmin
-									? 'Enable Windmill AI in your [workspace settings](/workspace_settings?tab=ai) to use this chat, or hide AI sessions there'
-									: 'Ask an admin to enable Windmill AI in this workspace to use this chat'
+									? 'Enable Veleta AI in your [workspace settings](/workspace_settings?tab=ai) to use this chat, or hide AI sessions there'
+									: 'Ask an admin to enable Veleta AI in this workspace to use this chat'
 						: aiChatManager.mode === AIMode.SCRIPT &&
 							  aiChatManager.scriptEditorOptions?.lang &&
 							  !SUPPORTED_CHAT_SCRIPT_LANGUAGES.includes(aiChatManager.scriptEditorOptions.lang)
-							? `Windmill AI does not support the ${aiChatManager.scriptEditorOptions.lang} language yet.`
+							? `Veleta AI does not support the ${aiChatManager.scriptEditorOptions.lang} language yet.`
 							: ''
 	)
 

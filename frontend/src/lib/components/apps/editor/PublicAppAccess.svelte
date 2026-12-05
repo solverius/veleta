@@ -43,14 +43,14 @@
 {#if notExists}
 	<div class="px-4 mt-20"
 		><Alert type="error" title="Not found"
-			>There was an error loading the app, is the url correct? <a href="/">Go to Windmill</a>
+			>There was an error loading the app, is the url correct? <a href="/">Go to Veleta</a>
 		</Alert></div
 	>
 {:else}
 	{#if guestAppPath && !user}
 		<div class="px-4 mt-20 w-full text-center font-bold text-xl"> Sign in to open this app </div>
 		<div class="text-center mt-8 text-sm text-primary">
-			You do not need a Windmill account. Signing in lets you open this app and nothing else.
+			You do not need a Veleta account. Signing in lets you open this app and nothing else.
 		</div>
 	{:else}
 		<div class="px-4 mt-20 w-full text-center font-bold text-xl">

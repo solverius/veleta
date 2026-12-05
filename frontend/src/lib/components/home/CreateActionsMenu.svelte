@@ -138,7 +138,7 @@
 			accent: 'blue',
 			tagline: 'A single standalone script',
 			description:
-				'Author a script in Python, TypeScript, Go, Bash, SQL, Rust, PHP and more. Windmill auto-generates an input UI, deploys it instantly and exposes it as an API.',
+				'Author a script in Python, TypeScript, Go, Bash, SQL, Rust, PHP and more. Veleta auto-generates an input UI, deploys it instantly and exposes it as an API.',
 			bullets: [
 				'20+ languages',
 				'Auto-generated UI from parameters',
@@ -210,7 +210,7 @@
 						accent: 'purple',
 						tagline: 'Express a workflow purely in code',
 						description:
-							'Write the whole workflow as a single Python or TypeScript script using the Windmill SDK — parallelism, branching and step orchestration expressed as plain code.',
+							'Write the whole workflow as a single Python or TypeScript script using the Veleta SDK — parallelism, branching and step orchestration expressed as plain code.',
 						bullets: [
 							'Python or TypeScript',
 							'Full control via the SDK',
@@ -250,7 +250,7 @@
 						video: { id: 'TYnnkSIUPIY', title: 'What is a data pipeline?' },
 						variants: [
 							{
-								label: 'Windmill pipelines',
+								label: 'Veleta pipelines',
 								icon: Workflow,
 								badge: { label: 'Recommended', class: badgeRecommended },
 								href: '/pipeline'
@@ -266,7 +266,7 @@
 									accent: 'orange',
 									tagline: 'Run an existing dbt project',
 									description:
-										'A pipeline is Windmill’s own abstraction; an existing dbt project stays a dbt project, and runs here unchanged as its own kind of script, with dbt still owning its models, refs and tests. All it needs is a warehouse configured under Settings → dbt. Its models show up in the asset graph as dbt:// nodes, next to whatever pipelines you do build, so you can adopt pipelines later, or never.',
+										'A pipeline is Veleta’s own abstraction; an existing dbt project stays a dbt project, and runs here unchanged as its own kind of script, with dbt still owning its models, refs and tests. All it needs is a warehouse configured under Settings → dbt. Its models show up in the asset graph as dbt:// nodes, next to whatever pipelines you do build, so you can adopt pipelines later, or never.',
 									bullets: [
 										'Your dbt project, unchanged',
 										'Needs a warehouse under Settings → dbt',

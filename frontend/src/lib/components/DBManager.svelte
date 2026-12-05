@@ -381,7 +381,7 @@
 		if (!isInstanceDatatable(datatable))
 			return {
 				reason:
-					"Roles and grants are not supported on data tables backed by a Postgres resource. Store the data table on Windmill's database or on an external Postgres instance (set up by a superadmin in instance settings) to use them.",
+					"Roles and grants are not supported on data tables backed by a Postgres resource. Store the data table on Veleta's database or on an external Postgres instance (set up by a superadmin in instance settings) to use them.",
 				ee: false
 			}
 		if (needsAdmin && !canManageDatatable)

@@ -192,13 +192,13 @@
 			case AIMode.APP:
 				return 'Modify this app...'
 			case AIMode.NAVIGATOR:
-				return 'Navigate Windmill UI...'
+				return 'Navigate Veleta UI...'
 			case AIMode.API:
 				return 'Make API calls...'
 			case AIMode.GLOBAL:
 				return globalSuggestion
 			case AIMode.ASK:
-				return 'Ask questions about Windmill...'
+				return 'Ask questions about Veleta...'
 			default:
 				return 'Ask anything'
 		}

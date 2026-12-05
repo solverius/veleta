@@ -240,7 +240,7 @@
 
 			if (!valid && expiration) {
 				sendUserToast(
-					`Enterprise license key expired on ${expiration.toLocaleDateString()}. Please renew your license key to continue using Windmill.`,
+					`Enterprise license key expired on ${expiration.toLocaleDateString()}. Please renew your license key to continue using Veleta.`,
 					true
 				)
 			} else if (expiration) {
@@ -250,7 +250,7 @@
 
 				if (daysUntilExpiration <= 7 && daysUntilExpiration >= 0) {
 					sendUserToast(
-						`Enterprise license key expires in ${daysUntilExpiration} day${daysUntilExpiration !== 1 ? 's' : ''} on ${expiration.toLocaleDateString()}. Please renew your license key to continue using Windmill.`,
+						`Enterprise license key expires in ${daysUntilExpiration} day${daysUntilExpiration !== 1 ? 's' : ''} on ${expiration.toLocaleDateString()}. Please renew your license key to continue using Veleta.`,
 						true
 					)
 				}
@@ -1054,7 +1054,7 @@
 										<Cell head>Last job</Cell>
 										<Cell head>Occupancy rate<br />(15s/5m/30m/ever)</Cell>
 									{/if}
-									<Cell head>Memory usage<br />(Windmill)</Cell>
+									<Cell head>Memory usage<br />(Veleta)</Cell>
 									<Cell head>Limits</Cell>
 									<Cell head>Version</Cell>
 									<Cell head>Status</Cell>

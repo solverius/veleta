@@ -58,7 +58,7 @@ callers that already know which section they mean, such as the "+" menu's Manage
 	let version: string | undefined = $state()
 	let feedbackIssueUrl = $derived(
 		version
-			? FEEDBACK_ISSUE_URL + '&body=' + encodeURIComponent(`Windmill version: ${version}\n\n`)
+			? FEEDBACK_ISSUE_URL + '&body=' + encodeURIComponent(`Veleta version: ${version}\n\n`)
 			: FEEDBACK_ISSUE_URL
 	)
 

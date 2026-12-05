@@ -1991,7 +1991,7 @@ export function assert(msg: string, condition: boolean, value?: any) {
 	if (!condition) {
 		let m = 'Assertion failed: ' + msg
 		if (value) m += '\nValue: ' + JSON.stringify(value, null, 2)
-		m += '\nPlease alert the Windmill team about this'
+		m += '\nPlease alert the Veleta team about this'
 		sendUserToast(m, true)
 		console.error(m)
 	}

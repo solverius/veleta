@@ -652,7 +652,7 @@
 								</span>
 								<span class="text-xs text-secondary">
 									{displayMode === 'invite' ? 'Invited' : 'Added'} once, when they join {isCloudHosted()
-										? 'Windmill'
+										? 'Veleta'
 										: 'the instance'}. They stay if you turn this off.
 								</span>
 							</div>

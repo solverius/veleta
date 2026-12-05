@@ -118,9 +118,9 @@
 		<code>#&lt;key&gt;</code>, instead of holding its value. The value is read from Vault each time
 		the variable is read.
 	</span>
-	<Alert type="info" size="xs" title="Prefer the Vault backend for secrets Windmill owns">
+	<Alert type="info" size="xs" title="Prefer the Vault backend for secrets Veleta owns">
 		Use HashiCorp Vault as the secret backend for those. Use references for secrets that are managed
-		outside Windmill and must stay there.
+		outside Veleta and must stay there.
 	</Alert>
 
 	{#if backendVault}
@@ -184,7 +184,7 @@
 						<ToggleButton
 							value="jwt"
 							label="JWT auth"
-							tooltip="Authenticate using Windmill-signed JWTs"
+							tooltip="Authenticate using Veleta-signed JWTs"
 							{item}
 							{disabled}
 						/>
@@ -329,7 +329,7 @@
 		<span class="text-xs text-secondary">
 			A reference resolves only under one of these prefixes, matched on whole path segments, for the
 			listed workspaces (all workspaces when empty). Any admin of a listed workspace can read every
-			secret under its prefixes, within what Windmill's Vault identity can read.
+			secret under its prefixes, within what Veleta's Vault identity can read.
 		</span>
 		{#if allowed.length === 0}
 			<Alert type="warning" size="xs" title="No prefixes allowed yet">

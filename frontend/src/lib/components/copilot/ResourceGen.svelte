@@ -39,10 +39,10 @@
 
 		if (isFileset) {
 			prompt =
-				'You are a helpful assistant that generates file contents for a Windmill fileset resource. A fileset is a JSON object mapping file paths to their string contents, e.g. {"path/to/file.txt": "file content", "other/file.md": "# Title"}. You MUST return ONLY valid JSON (a flat object with string keys and string values), no markdown fences, no explanation, no extra text.'
+				'You are a helpful assistant that generates file contents for a Veleta fileset resource. A fileset is a JSON object mapping file paths to their string contents, e.g. {"path/to/file.txt": "file content", "other/file.md": "# Title"}. You MUST return ONLY valid JSON (a flat object with string keys and string values), no markdown fences, no explanation, no extra text.'
 		} else {
 			prompt =
-				'You are a helpful assistant that generates JSON values for Windmill resources. You MUST return ONLY valid JSON, no markdown fences, no explanation, no extra text.'
+				'You are a helpful assistant that generates JSON values for Veleta resources. You MUST return ONLY valid JSON, no markdown fences, no explanation, no extra text.'
 		}
 
 		if (resourceType) {
@@ -180,7 +180,7 @@
 				{:else}
 					<div class="block text-primary">
 						<p class="text-sm"
-							>Enable Windmill AI in the <a
+							>Enable Veleta AI in the <a
 								href="/workspace_settings?tab=ai"
 								target="_blank"
 								class="inline-flex flex-row items-center gap-1"

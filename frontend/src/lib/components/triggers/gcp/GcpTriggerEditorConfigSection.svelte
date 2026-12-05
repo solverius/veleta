@@ -230,8 +230,8 @@
 								value="default"
 								disabled={disabled || !canUseDefaultCredentials}
 								tooltip={canUseDefaultCredentials
-									? 'Authenticate as the Windmill server itself, using the credentials of its environment (workload identity, the metadata server, or GOOGLE_APPLICATION_CREDENTIALS).'
-									: 'Workspace admins can authenticate as the Windmill server itself. Ask one to set this up.'}
+									? 'Authenticate as the Veleta server itself, using the credentials of its environment (workload identity, the metadata server, or GOOGLE_APPLICATION_CREDENTIALS).'
+									: 'Workspace admins can authenticate as the Veleta server itself. Ask one to set this up.'}
 								showTooltipIcon
 								{item}
 							/>
@@ -280,7 +280,7 @@
 
 					{#if blockedByAdminGate}
 						<Alert title="Workspace admin required" type="info" size="xs">
-							This trigger authenticates as the Windmill server. Saving changes to it needs
+							This trigger authenticates as the Veleta server. Saving changes to it needs
 							workspace admin, because saving re-provisions the subscription with those credentials.
 						</Alert>
 					{/if}
@@ -398,7 +398,7 @@
 												/>
 												<ToggleButton
 													label="Push"
-													tooltip="Windmill will auto-generate a push endpoint for this subscription. You must not modify this endpoint in Google Cloud, as it is managed internally by Windmill."
+													tooltip="Veleta will auto-generate a push endpoint for this subscription. You must not modify this endpoint in Google Cloud, as it is managed internally by Veleta."
 													showTooltipIcon
 													value="push"
 													{item}

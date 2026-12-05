@@ -27,7 +27,7 @@
 	let {
 		subtitle = undefined,
 		subtitleSnippet = undefined,
-		title = 'Windmill',
+		title = 'Veleta',
 		large = false,
 		centerVertically = true,
 		loading = false,

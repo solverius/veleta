@@ -305,7 +305,7 @@
 			<section class="flex flex-col gap-2">
 				<h3 class="text-sm font-semibold text-emphasis">Who can open the {noun}</h3>
 				<span class="text-xs text-secondary">
-					The people with access above, signed in to Windmill.
+					The people with access above, signed in to Veleta.
 				</span>
 				<Label label="Link">
 					<ClipboardPanel content={itemUrl} size="md" />

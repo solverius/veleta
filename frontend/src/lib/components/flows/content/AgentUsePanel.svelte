@@ -79,7 +79,7 @@
 					{:else}
 						{#if !signingSecretSet}
 							<Alert type="warning" title="Agents can't answer in Slack yet" size="xs">
-								Windmill needs the Slack app's signing secret to tell who sent a message.
+								Veleta needs the Slack app's signing secret to tell who sent a message.
 								{#if isAdmin}
 									A workspace's own Slack app takes it in the workspace settings, the instance's app
 									in the instance settings.
@@ -89,7 +89,7 @@
 							</Alert>
 						{/if}
 						{#if !botName}
-							<Alert type="warning" title="Windmill can't reach Slack" size="xs">
+							<Alert type="warning" title="Veleta can't reach Slack" size="xs">
 								Slack refused the workspace's bot token or couldn't be reached, so agents can't
 								answer there.
 								{#if isAdmin}

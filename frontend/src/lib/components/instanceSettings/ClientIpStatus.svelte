@@ -119,11 +119,11 @@
 		{#if ownRequestUntrusted}
 			<Alert
 				type="warning"
-				title="Your own request came through a proxy Windmill does not trust"
+				title="Your own request came through a proxy Veleta does not trust"
 				actions={trustAction(status.peer ?? undefined, true)}
 			>
 				It arrived from <code>{status.peer}</code> with the forwarding header
-				<code>{status.forwarding_header}</code>, so Windmill records <code>{status.peer}</code> as the
+				<code>{status.forwarding_header}</code>, so Veleta records <code>{status.peer}</code> as the
 				client of every request through it. Add that address (or its network) to the trusted proxies
 				below, or turn on Trust Cloudflare if it is Cloudflare.
 			</Alert>
@@ -137,9 +137,9 @@
 			>
 				{status.trusted_proxies_set
 					? 'The trusted proxies include a whole private range'
-					: 'No trusted proxies are configured'}, so Windmill believes the forwarding headers of every
+					: 'No trusted proxies are configured'}, so Veleta believes the forwarding headers of every
 				address in it, which is where your ingress or load balancer reaches it from. A host on
-				that network, a Windmill job included, can therefore name its own client address in audit
+				that network, a Veleta job included, can therefore name its own client address in audit
 				logs, for the login rate limit{#if $enterpriseLicense}{' '}and for token IP allowlists: a
 					leaked token stays restricted for an outsider, not for someone who can run a job{/if}.
 				List your proxies' addresses below to trust only them{#if ownProxy}, for example
@@ -247,7 +247,7 @@
 					Client IP header
 				</label>
 				<div class="text-xs text-secondary">
-					A header the edge in front of Windmill overwrites on every request, read instead of
+					A header the edge in front of Veleta overwrites on every request, read instead of
 					<code>X-Forwarded-For</code>: <code>CloudFront-Viewer-Address</code>,
 					<code>CF-Connecting-IP</code>, or an nginx <code>X-Real-IP</code>. Leave it empty unless
 					the edge sets it on every request, or clients can name their own address.

@@ -83,7 +83,7 @@
 				: ''}"
 		>
 			<a href="https://windmill.dev" class="whitespace-nowrap text-primary inline-flex items-center"
-				>Powered by &nbsp;<WindmillIcon />&nbsp;Windmill</a
+				>Powered by &nbsp;<WindmillIcon />&nbsp;Veleta</a
 			>
 		</div>
 	{/await}

@@ -7,8 +7,8 @@ export const SLACK_AGENT_SCOPES = ['users:read', 'users:read.email', 'channels:r
  */
 export function slackAppManifest(baseUrl: string): string {
 	return `display_information:
-  name: Windmill
-  description: Run Windmill scripts, flows and AI agents from Slack
+  name: Veleta
+  description: Run Veleta scripts, flows and AI agents from Slack
   background_color: '#3b82f6'
 features:
   app_home:
@@ -16,7 +16,7 @@ features:
     messages_tab_enabled: true
     messages_tab_read_only_enabled: false
   bot_user:
-    display_name: Windmill
+    display_name: Veleta
     always_online: true
   slash_commands:
     - command: /windmill

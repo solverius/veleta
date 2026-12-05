@@ -436,14 +436,14 @@ export function applyRepositoryURL(
 	}
 
 	// Check if description already contains GitHub App text to avoid duplication
-	const githubAppText = `Repository ${state.selectedGHAppRepository} with permissions fetched using Windmill Github App.`
+	const githubAppText = `Repository ${state.selectedGHAppRepository} with permissions fetched using Veleta Github App.`
 	const existingDescription = description ?? ''
 
 	const newDescription = existingDescription.includes(
-		'with permissions fetched using Windmill Github App'
+		'with permissions fetched using Veleta Github App'
 	)
 		? existingDescription.replace(
-				/Repository [^ ]+ with permissions fetched using Windmill Github App\. ?/,
+				/Repository [^ ]+ with permissions fetched using Veleta Github App\. ?/,
 				githubAppText + ' '
 			)
 		: `${githubAppText} ${existingDescription}`.trim()

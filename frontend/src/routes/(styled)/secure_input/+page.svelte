@@ -103,7 +103,7 @@
 			<EmptyState
 				icon={LogIn}
 				title="Sign in to enter the secret"
-				description="The link opens for the Windmill user who asked for it."
+				description="The link opens for the Veleta user who asked for it."
 			>
 				<Button variant="accent" unifiedSize="md" href={loginHref}>Sign in</Button>
 			</EmptyState>

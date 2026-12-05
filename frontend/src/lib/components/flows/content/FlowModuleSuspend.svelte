@@ -200,7 +200,7 @@
 						options={{
 							right: 'Continue on disapproval/timeout',
 							rightTooltip: `Instead of failing the flow and bubbling up the error, continue to the next step which would allow to put a branchone right after to handle both cases separately. 
-						If any disapproval/timeout event is received, the resume payload will be similar to every error result in Windmill, an object containing an "error" field which you can use 
+						If any disapproval/timeout event is received, the resume payload will be similar to every error result in Veleta, an object containing an "error" field which you can use 
 						to distinguish between approvals and disapproval/timeouts. 
 						
 						We recommend using the expr "resume?.error" to handle null payload values. 

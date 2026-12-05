@@ -125,8 +125,8 @@
 		bind:hasUnsavedChanges
 		{initialConfig}
 		workspace="admins"
-		title="Windmill AI"
-		description="Windmill AI integrates with your favorite AI providers and models. Set your AI settings at the instance level to be able to use them on all your workspaces. Workspace-level settings can override these."
+		title="Veleta AI"
+		description="Veleta AI integrates with your favorite AI providers and models. Set your AI settings at the instance level to be able to use them on all your workspaces. Workspace-level settings can override these."
 		link="https://www.windmill.dev/docs/core_concepts/ai_generation"
 		promptScope="instance"
 		customSave={handleCustomSave}

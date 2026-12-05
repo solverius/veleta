@@ -983,7 +983,7 @@
 		{#if category == 'Core'}
 			<SettingsPageHeader
 				title="Core"
-				description="Configure the core settings of your Windmill instance."
+				description="Configure the core settings of your Veleta instance."
 				link="https://www.windmill.dev/docs/advanced/instance_settings"
 			/>
 		{:else if category == 'SMTP'}
@@ -1010,7 +1010,7 @@
 		{:else if category == 'OTEL/Prom'}
 			<SettingsPageHeader
 				title="OTEL/Prometheus"
-				description="Configure OpenTelemetry and Prometheus metrics export for monitoring your Windmill instance."
+				description="Configure OpenTelemetry and Prometheus metrics export for monitoring your Veleta instance."
 				link="https://www.windmill.dev/docs/misc/guides/otel"
 			/>
 		{:else if category == 'Indexer'}
@@ -1074,7 +1074,7 @@
 				</div>
 			{:else}
 				<div class="text-primary pb-4 text-xs">
-					Anonymous usage data is collected to help improve Windmill.
+					Anonymous usage data is collected to help improve Veleta.
 					<br />The following information is collected:
 					<ul class="list-disc list-inside pl-2">
 						<li>Instance version and base URL</li>
@@ -1105,7 +1105,7 @@
 		{:else if category == 'Service logs'}
 			<SettingsPageHeader
 				title="Service logs"
-				description="The logs of the Windmill processes themselves — servers, workers and the indexer. Job logs are covered by the job retention period under Jobs."
+				description="The logs of the Veleta processes themselves — servers, workers and the indexer. Job logs are covered by the job retention period under Jobs."
 			/>
 			{#if !$values['object_store_cache_config']}
 				<div class="pb-4">
@@ -1160,7 +1160,7 @@
 		{:else if category == 'OIDC signing'}
 			<SettingsPageHeader
 				title="OIDC signing"
-				description="What signs the OIDC tokens Windmill issues, and the keys its JWKS serves to verifiers. Read-only: signing is configured with environment variables."
+				description="What signs the OIDC tokens Veleta issues, and the keys its JWKS serves to verifiers. Read-only: signing is configured with environment variables."
 				link="https://www.windmill.dev/docs/core_concepts/oidc#signing-key"
 			/>
 			{#if $enterpriseLicense}
@@ -1169,7 +1169,7 @@
 		{:else if category == 'Client IP'}
 			<SettingsPageHeader
 				title="Client IP"
-				description="The address Windmill records as a request's client: in audit logs, for login rate limits and for token IP allowlists. Forwarding headers are believed only from the proxies trusted here. The TRUSTED_PROXIES, TRUST_CLOUDFLARE and CLIENT_IP_HEADER environment variables, when set, take precedence."
+				description="The address Veleta records as a request's client: in audit logs, for login rate limits and for token IP allowlists. Forwarding headers are believed only from the proxies trusted here. The TRUSTED_PROXIES, TRUST_CLOUDFLARE and CLIENT_IP_HEADER environment variables, when set, take precedence."
 				link="https://www.windmill.dev/docs/advanced/self_host#client-ip-behind-a-reverse-proxy"
 			/>
 			<ClientIpStatus {values} {loading} />

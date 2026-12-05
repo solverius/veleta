@@ -140,7 +140,7 @@
 					<ToggleButton
 						value="members"
 						label={obo ? `Workspace members, as ${runsAs}` : 'Workspace members, as themselves'}
-						tooltip={`Members who can read the agent, matched by their Slack email. ${obo ? `They run it as ${runsAs}, as they would in Windmill.` : 'Each runs it with their own permissions, as they would in Windmill.'}`}
+						tooltip={`Members who can read the agent, matched by their Slack email. ${obo ? `They run it as ${runsAs}, as they would in Veleta.` : 'Each runs it with their own permissions, as they would in Veleta.'}`}
 						showTooltipIcon
 						{item}
 						small
@@ -148,7 +148,7 @@
 					<ToggleButton
 						value="anyone"
 						label="Anyone, as {runsAs}"
-						tooltip={`Everyone in these channels, people without a Windmill account included, runs it as ${runsAs}. ${obo ? '' : 'Turns on Run on behalf of, which also applies to runs from Windmill and the API. '}Applies when you deploy.`}
+						tooltip={`Everyone in these channels, people without a Veleta account included, runs it as ${runsAs}. ${obo ? '' : 'Turns on Run on behalf of, which also applies to runs from Veleta and the API. '}Applies when you deploy.`}
 						showTooltipIcon
 						{item}
 						small

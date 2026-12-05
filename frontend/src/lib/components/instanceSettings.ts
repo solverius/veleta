@@ -703,16 +703,16 @@ export const settings: Record<string, Setting[]> = {
 		{
 			label: 'External instance',
 			description:
-				'A Postgres cluster Windmill administers for data tables and Ducklake catalogs, instead of its own database. It creates the databases there and manages the roles jobs connect as.',
+				'A Postgres cluster Veleta administers for data tables and Ducklake catalogs, instead of its own database. It creates the databases there and manages the roles jobs connect as.',
 			key: 'external_instance_pg',
 			fieldType: 'external_instance_pg',
 			storage: 'setting',
 			ee_only: ''
 		},
 		{
-			label: 'Windmill instance',
+			label: 'Veleta instance',
 			description:
-				"Windmill's own database as a data table and Ducklake substrate. On unless turned off here, and never available on cloud.",
+				"Veleta's own database as a data table and Ducklake substrate. On unless turned off here, and never available on cloud.",
 			key: 'instance_pg_disabled',
 			fieldType: 'instance_pg',
 			storage: 'setting'
@@ -831,7 +831,7 @@ export const settings: Record<string, Setting[]> = {
 		{
 			label: 'Azure OpenAI base path',
 			description:
-				'All workspaces using an OpenAI resource for Windmill AI will run against the specified Azure resource. Format: https://{your-resource-name}.openai.azure.com/openai/deployments/{deployment-id} — keep the URL as stored; the model comes from each workspace\'s configured model list, whose entries must be your Azure deployment names. <a href="https://www.windmill.dev/docs/core_concepts/ai_generation#azure-openai-advanced-models">Learn more</a>',
+				'All workspaces using an OpenAI resource for Veleta AI will run against the specified Azure resource. Format: https://{your-resource-name}.openai.azure.com/openai/deployments/{deployment-id} — keep the URL as stored; the model comes from each workspace\'s configured model list, whose entries must be your Azure deployment names. <a href="https://www.windmill.dev/docs/core_concepts/ai_generation#azure-openai-advanced-models">Learn more</a>',
 			key: 'openai_azure_base_path',
 			fieldType: 'text',
 			storage: 'setting',
@@ -912,7 +912,7 @@ export const settings: Record<string, Setting[]> = {
 		{
 			label: 'SSO email claim',
 			description:
-				"The claim or SAML attribute holding a user's email. Windmill accounts are keyed by email.",
+				"The claim or SAML attribute holding a user's email. Veleta accounts are keyed by email.",
 			tooltip:
 				'Leave empty to use the email claim on OIDC and the NameID on SAML. A login whose claim is missing falls back to that default, so one setting can serve providers that name it differently. The claim decides which account a login opens, so map it only to an attribute users cannot edit at the identity provider. GitHub and Nextcloud logins always use their own email source. A changed email signs in as a different user.',
 			key: 'sso_email_claim',
@@ -936,9 +936,9 @@ export const settings: Record<string, Setting[]> = {
 		{
 			label: 'MCP external identity provider',
 			description:
-				'Let MCP clients sign in with your OpenID Connect provider. Each client acts as the signed-in Windmill user, within the access you set for it below.',
+				'Let MCP clients sign in with your OpenID Connect provider. Each client acts as the signed-in Veleta user, within the access you set for it below.',
 			tooltip:
-				'Tokens Windmill issued keep working. The user must already exist in Windmill: they sign in once first. When the SSO groups claim is set, each request uses the groups listed in its token, so a change in the IdP applies at the next token. Runs record the client, and their steps read it as WM_MCP_CLIENT.',
+				'Tokens Veleta issued keep working. The user must already exist in Veleta: they sign in once first. When the SSO groups claim is set, each request uses the groups listed in its token, so a change in the IdP applies at the next token. Runs record the client, and their steps read it as WM_MCP_CLIENT.',
 			key: 'mcp_external_idp',
 			fieldType: 'mcp_external_idp',
 			storage: 'setting',
@@ -1456,7 +1456,7 @@ export const settings: Record<string, Setting[]> = {
 		{
 			label: 'Ruff config (ruff.toml)',
 			description:
-				'Shared ruff.toml applied to the Python editor linter across the whole instance. The LSP container fetches this every minute and writes it next to edited files. Leave empty to use the Windmill default (<code>select = ["E4", "E7", "E9", "F"]</code>); anything set here replaces that default entirely. See <a href="https://docs.astral.sh/ruff/configuration/">ruff docs</a>',
+				'Shared ruff.toml applied to the Python editor linter across the whole instance. The LSP container fetches this every minute and writes it next to edited files. Leave empty to use the Veleta default (<code>select = ["E4", "E7", "E9", "F"]</code>); anything set here replaces that default entirely. See <a href="https://docs.astral.sh/ruff/configuration/">ruff docs</a>',
 			key: 'ruff_config',
 			fieldType: 'codearea',
 			codeAreaLang: 'toml',
@@ -1540,7 +1540,7 @@ export const instanceSettingsNavigationGroups = [
 				id: 'oidc_signing',
 				label: 'OIDC signing',
 				aiId: 'instance-settings-oidc-signing',
-				aiDescription: 'Keys that sign and verify the OIDC tokens Windmill issues',
+				aiDescription: 'Keys that sign and verify the OIDC tokens Veleta issues',
 				isEE: true
 			}
 		]
@@ -1572,7 +1572,7 @@ export const instanceSettingsNavigationGroups = [
 				label: 'Managed Postgres',
 				aiId: 'instance-settings-managed-postgres',
 				aiDescription:
-					'Postgres substrates Windmill administers for data tables and Ducklake catalogs: its own database and an external cluster',
+					'Postgres substrates Veleta administers for data tables and Ducklake catalogs: its own database and an external cluster',
 				isEE: true
 			}
 		]

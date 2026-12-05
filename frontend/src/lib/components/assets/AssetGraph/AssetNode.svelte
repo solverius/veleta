@@ -709,7 +709,7 @@
 				{/if}
 				<!-- dbt chip: names the materialization dbt declares, plus a test count
 			     when the model carries generic tests. Orange keeps it visually
-			     separate from the fork/SCD2 chips, which describe Windmill state.
+			     separate from the fork/SCD2 chips, which describe Veleta state.
 			     Where the project node is on the graph it also stands in for the edge
 			     to it: hovering lights that node up, clicking selects it. Where it is
 			     not — the run page, and a pipeline holding a dbt project — there is

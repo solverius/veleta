@@ -6,7 +6,7 @@ export type Changelog = {
 
 const changelogs: Changelog[] = [
 	{
-		label: 'AWS Bedrock support for Windmill AI',
+		label: 'AWS Bedrock support for Veleta AI',
 		href: 'https://www.windmill.dev/changelog/aws-bedrock',
 		date: '2025-11-19'
 	},
@@ -163,7 +163,7 @@ const changelogs: Changelog[] = [
 		date: '2024-09-01'
 	},
 	{
-		label: 'See service logs directly in Windmill',
+		label: 'See service logs directly in Veleta',
 		href: 'https://www.windmill.dev/changelog/service-logs',
 		date: '2024-09-01'
 	},
@@ -233,7 +233,7 @@ const changelogs: Changelog[] = [
 		date: '2024-06-10'
 	},
 	{
-		label: 'Windmill Customer Portal',
+		label: 'Veleta Customer Portal',
 		href: 'https://www.windmill.dev/changelog/customer-portal',
 		date: '2024-06-04'
 	},
@@ -248,7 +248,7 @@ const changelogs: Changelog[] = [
 		date: '2024-05-27'
 	},
 	{
-		label: 'Windmill AI now supports GPT-4o',
+		label: 'Veleta AI now supports GPT-4o',
 		href: 'https://www.windmill.dev/changelog/windmill-ai-gpt-4o',
 		date: '2024-05-27'
 	},

@@ -126,7 +126,7 @@
 	{#if white}
 		<img
 			src={customIcon.white}
-			alt="Windmill Custom icon"
+			alt="Veleta Custom icon"
 			width={size}
 			height={size}
 			class={classNames}
@@ -134,7 +134,7 @@
 	{:else}
 		<img
 			src={customIcon.normal}
-			alt="Windmill Custom icon"
+			alt="Veleta Custom icon"
 			width={size}
 			height={size}
 			class={classNames}

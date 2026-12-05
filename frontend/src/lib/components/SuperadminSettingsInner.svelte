@@ -296,7 +296,7 @@
 		<div>
 			<div class="flex justify-between">
 				<div class="text-xs pt-1 text-secondary flex flex-col">
-					<div>Windmill <Version /></div>
+					<div>Veleta <Version /></div>
 				</div>
 				<div><Uptodate /></div></div
 			>
@@ -398,7 +398,7 @@
 							{#if usersListShown}
 								<SettingsPageHeader
 									title="Instance users ({users.length})"
-									description="Manage all users across your Windmill instance."
+									description="Manage all users across your Veleta instance."
 									link="https://www.windmill.dev/docs/advanced/instance_settings#global-users"
 								/>
 								<div class="flex flex-row gap-2 items-center">

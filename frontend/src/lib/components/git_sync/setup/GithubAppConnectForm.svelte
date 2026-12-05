@@ -96,10 +96,10 @@
 		{#if usable.length === 0}
 			<Alert type="info" size="xs" bgClass="border-0" title="">
 				{#if gh.isCheckingInstallation}
-					Finish installing the Windmill GitHub App in the tab that opened. This dialog picks up the
+					Finish installing the Veleta GitHub App in the tab that opened. This dialog picks up the
 					installation on its own.
 				{:else}
-					Install the Windmill GitHub App on the GitHub account or organization that owns the
+					Install the Veleta GitHub App on the GitHub account or organization that owns the
 					repository, then come back here.
 				{/if}
 			</Alert>

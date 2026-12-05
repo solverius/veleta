@@ -351,7 +351,7 @@
 			{#if srcdoc !== undefined}
 				<!-- A recording is untrusted markup, and `?src=` loads one from any URL,
 				     so the snapshot renders under the empty sandbox: no scripting, and an
-				     opaque origin that can't reach the viewer's Windmill session. -->
+				     opaque origin that can't reach the viewer's Veleta session. -->
 				<!-- The wrapper carries the scaled-down box the iframe's layout size maps to. -->
 				<div style="width: {layoutWidth * scale}px; height: {layoutHeight * scale}px;">
 					<iframe
