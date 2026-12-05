@@ -430,6 +430,7 @@ const config = {
 	server: {
 		https: process.env.HTTPS === 'true',
 		allowedHosts: [
+			...(process.env.EXTRA_ALLOWED_HOSTS?.split(',') ?? []),
 			'localhost',
 			'127.0.0.1',
 			'0.0.0.0',
