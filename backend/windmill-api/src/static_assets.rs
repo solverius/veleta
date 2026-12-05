@@ -28,22 +28,25 @@ lazy_static::lazy_static! {
 }
 
 // static_handler is a handler that serves static files from the
-pub async fn static_handler(OriginalUri(original_uri): OriginalUri) -> StaticFile {
-    StaticFile(original_uri)
+pub async fn static_handler(
+    OriginalUri(original_uri): OriginalUri,
+    headers: axum::http::HeaderMap,
+) -> StaticFile {
+    StaticFile(original_uri, headers)
 }
 
 #[cfg(feature = "static_frontend")]
 #[derive(RustEmbed)]
 #[folder = "${FRONTEND_BUILD_DIR:-../../frontend/build/}"]
 struct Asset;
-pub struct StaticFile(Uri);
+pub struct StaticFile(Uri, axum::http::HeaderMap);
 
 impl IntoResponse for StaticFile {
     fn into_response(self) -> Response<Body> {
         let original_path = self.0.path();
         let query = self.0.query();
         let path = original_path.trim_start_matches('/');
-        serve_path(path, original_path, query)
+        serve_path(path, original_path, query, &self.1)
     }
 }
 
@@ -89,7 +92,12 @@ fn needs_noindex(original_path: &str, cloud_hosted: bool) -> bool {
             && (original_path.starts_with("/public/") || original_path.starts_with("/a/")))
 }
 
-fn serve_path(path: &str, original_path: &str, query: Option<&str>) -> Response<Body> {
+fn serve_path(
+    path: &str,
+    original_path: &str,
+    query: Option<&str>,
+    req_headers: &axum::http::HeaderMap,
+) -> Response<Body> {
     if path.starts_with("api/") {
         return Response::builder().status(404).body(Body::empty()).unwrap();
     }
@@ -97,11 +105,44 @@ fn serve_path(path: &str, original_path: &str, query: Option<&str>) -> Response<
     #[cfg(feature = "static_frontend")]
     match Asset::get(path) {
         Some(content) => {
-            let body = Body::from(content.data);
+            // solverius fork (Veleta): serve the precompressed brotli variant when the
+            // client accepts it, and emit a strong ETag so reloads revalidate to 304
+            // instead of re-downloading megabytes on slow links.
+            let accepts_br = req_headers
+                .get(header::ACCEPT_ENCODING)
+                .and_then(|v| v.to_str().ok())
+                .map(|v| v.contains("br"))
+                .unwrap_or(false);
+            let br_variant = if accepts_br && !path.ends_with(".br") {
+                Asset::get(&format!("{path}.br"))
+            } else {
+                None
+            };
+            let is_br = br_variant.is_some();
+            let content = br_variant.unwrap_or(content);
+            let etag = format!("\"{}\"", hex::encode(content.metadata.sha256_hash()));
             let mime = mime_guess::from_path(path).first_or_octet_stream();
+            if req_headers
+                .get(header::IF_NONE_MATCH)
+                .and_then(|v| v.to_str().ok())
+                .is_some_and(|inm| inm.split(',').any(|t| t.trim().trim_start_matches("W/") == etag))
+            {
+                return Response::builder()
+                    .status(304)
+                    .header(header::ETAG, etag)
+                    .header(header::VARY, "Accept-Encoding")
+                    .body(Body::empty())
+                    .unwrap();
+            }
+            let body = Body::from(content.data);
             let mut res = Response::builder()
                 .header(header::CONTENT_TYPE, mime.as_ref())
+                .header(header::ETAG, etag)
+                .header(header::VARY, "Accept-Encoding")
                 .header(header::ACCESS_CONTROL_ALLOW_ORIGIN, "*");
+            if is_br {
+                res = res.header(header::CONTENT_ENCODING, "br");
+            }
 
             if needs_cross_origin_isolation(original_path, query) {
                 res = res
@@ -139,11 +180,11 @@ fn serve_path(path: &str, original_path: &str, query: Option<&str>) -> Response<
                 || mime.as_ref() == mime::TEXT_JAVASCRIPT
                 || path.ends_with(".wasm")
             {
-                res = res.header(header::CACHE_CONTROL, "max-age=31536000");
+                res = res.header(header::CACHE_CONTROL, if path.starts_with("_app/immutable/") { "max-age=31536000, immutable" } else { "max-age=31536000" });
             } else if (mime.type_(), mime.subtype()) == (mime::TEXT, mime::CSS) {
-                res = res.header(header::CACHE_CONTROL, "max-age=31536000");
+                res = res.header(header::CACHE_CONTROL, if path.starts_with("_app/immutable/") { "max-age=31536000, immutable" } else { "max-age=31536000" });
             } else if (mime.type_()) == (mime::IMAGE) || (mime.type_()) == (mime::FONT) {
-                res = res.header(header::CACHE_CONTROL, "max-age=31536000");
+                res = res.header(header::CACHE_CONTROL, if path.starts_with("_app/immutable/") { "max-age=31536000, immutable" } else { "max-age=31536000" });
             } else {
                 res = res.header(header::CACHE_CONTROL, "no-cache, no-store, must-revalidate");
             }
@@ -153,12 +194,12 @@ fn serve_path(path: &str, original_path: &str, query: Option<&str>) -> Response<
         None if path.starts_with("_app/") => {
             Response::builder().status(404).body(Body::empty()).unwrap()
         }
-        None => serve_path(TWO_HUNDRED, original_path, query),
+        None => serve_path(TWO_HUNDRED, original_path, query, req_headers),
     }
 
     #[cfg(not(feature = "static_frontend"))]
     {
-        let _ = (original_path, query); // suppress unused warning
+        let _ = (original_path, query, req_headers); // suppress unused warning
         Response::builder().status(404).body(Body::empty()).unwrap()
     }
 }

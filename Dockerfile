@@ -99,6 +99,11 @@ ARG WM_BUILD_VERSION=""
 # -- MACRO-SPREAD-WASM-PARSER-DEV-ONLY -- #
 RUN npm run build
 
+# solverius fork (Veleta): precompress static assets so the backend can serve
+# brotli with strong validators (see windmill-api/src/static_assets.rs)
+RUN apt-get update && apt-get install -y --no-install-recommends brotli && rm -rf /var/lib/apt/lists/* \
+    && find build -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' -o -name '*.svg' -o -name '*.wasm' -o -name '*.json' -o -name '*.webmanifest' \) -size +1k -exec brotli -k -q 9 {} +
+
 
 FROM rust_base AS planner
 
