@@ -1320,7 +1320,7 @@ console links it: shared pages (public apps, public runs, shared sessions, appro
 outside this layout, and their shortcut must reopen the URL that is their credential. -->
 <svelte:head>
 	<link rel="manifest" href="/manifest.webmanifest" />
-	<meta name="apple-mobile-web-app-title" content="Windmill" />
+	<meta name="apple-mobile-web-app-title" content="Veleta" />
 </svelte:head>
 
 <!-- Runs lifted to the top of the workspace nav. Excluded from SidebarContent (via
@@ -1427,7 +1427,7 @@ outside this layout, and their shortcut must reopen the URL that is their creden
 				<!-- The brand is the way home, so it stands in for a Home icon and label. -->
 				<MenuLink
 					class="!text-xs"
-					label={($whitelabelNameStore ? capitalize($whitelabelNameStore) : 'Windmill') +
+					label={($whitelabelNameStore ? capitalize($whitelabelNameStore) : 'Veleta') +
 						(homeRowLearned.val ? '' : ' / Home')}
 					hint="Go to Home"
 					href="/"

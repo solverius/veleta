@@ -1404,7 +1404,7 @@
 																{#snippet text()}
 																	<div>
 																		The OAuth token will be kept up-to-date in the background by
-																		Windmill using its refresh token
+																		Veleta using its refresh token
 																	</div>
 																{/snippet}
 															</Popover>

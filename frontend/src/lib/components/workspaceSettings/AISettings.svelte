@@ -58,8 +58,8 @@
 		instanceAiSummary = undefined,
 		customSave = undefined,
 		onSave = undefined,
-		title = 'Windmill AI',
-		description = 'Windmill AI integrates with your favorite AI providers and models.',
+		title = 'Veleta AI',
+		description = 'Veleta AI integrates with your favorite AI providers and models.',
 		link = 'https://www.windmill.dev/docs/core_concepts/ai_generation',
 		promptScope = 'workspace'
 	}: {
@@ -850,7 +850,7 @@
 		<SettingCard
 			label="AI session retention"
 			description="Delete AI sessions left untouched for this many days. Empty keeps them."
-			tooltip="The backup in the workspace's object storage counts from the last push that reached it. A member's browser copy counts from its last use there, and is deleted the next time that browser loads Windmill in a single tab over https. Archived sessions count too."
+			tooltip="The backup in the workspace's object storage counts from the last push that reached it. A member's browser copy counts from its last use there, and is deleted the next time that browser loads Veleta in a single tab over https. Archived sessions count too."
 		>
 			<div class="flex items-center gap-2">
 				<div class="w-28">

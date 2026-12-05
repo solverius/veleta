@@ -26,7 +26,7 @@
 
 <SettingsPageHeader
 	title="Guests"
-	description="People your identity provider authenticated who opened an app set to Guests without a Windmill account. One email is one guest, however many workspaces it opened."
+	description="People your identity provider authenticated who opened an app set to Guests without a Veleta account. One email is one guest, however many workspaces it opened."
 />
 
 {#if !usage.available}

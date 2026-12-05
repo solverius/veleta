@@ -367,7 +367,7 @@
 	{#if $enterpriseLicense && !showReference && isTokenVertexResource(resource_type, args)}
 		<p class="text-xs text-secondary">
 			To stop storing and refreshing an access token, use a
-			<span class="font-mono">vertex_ai_federated</span> resource instead: Windmill authenticates to
+			<span class="font-mono">vertex_ai_federated</span> resource instead: Veleta authenticates to
 			Vertex AI through Workload Identity Federation and refreshes the token itself.
 		</p>
 	{/if}

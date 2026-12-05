@@ -57,7 +57,7 @@
 				{/each}
 			</div>
 
-			<div class="flex items-center gap-1 text-xs text-secondary">Windmill <Version /></div>
+			<div class="flex items-center gap-1 text-xs text-secondary">Veleta <Version /></div>
 		</div>
 	</DrawerContent>
 </Drawer>

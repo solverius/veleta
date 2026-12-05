@@ -143,7 +143,7 @@
 						bind:password={value['signing_secret']}
 					/>
 					<span class="text-2xs text-hint">
-						Lets Windmill check that requests come from Slack. Required for AI agents; recommended
+						Lets Veleta check that requests come from Slack. Required for AI agents; recommended
 						for <code>/windmill</code> commands.
 					</span>
 				</label>
@@ -267,7 +267,7 @@
 						<div>
 							<strong>3. Copy Credentials</strong>
 							<div class="ml-4 mt-1">
-								Copy the following values to Windmill:
+								Copy the following values to Veleta:
 								<ul class="list-disc ml-4 mt-1 space-y-1">
 									<li>Copy <strong>"Directory (tenant ID)"</strong> to the tenant ID field</li>
 									<li>Copy <strong>"Application (client) ID"</strong> to the Client ID field</li>
@@ -296,7 +296,7 @@
 					<div class="text-xs text-primary rounded-md">
 						Follow this guide on <a
 							href="https://www.windmill.dev/docs/misc/setup_oauth#microsoft-teams"
-							target="_blank">Windmill Docs</a
+							target="_blank">Veleta Docs</a
 						>
 						to create a new Microsoft Teams App. Then paste Client ID, Tenant ID, and Client Secret here.
 						The same app serves the Teams bot (Enterprise Edition) and the Microsoft Teams OAuth resource:

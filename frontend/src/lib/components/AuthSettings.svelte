@@ -430,7 +430,7 @@
 			<div class="flex gap-2 py-4">
 				<Toggle
 					options={{
-						right: 'Require users to have been added manually to Windmill to sign in through SSO'
+						right: 'Require users to have been added manually to Veleta to sign in through SSO'
 					}}
 					bind:checked={requirePreexistingUserForOauth}
 				/>
@@ -544,7 +544,7 @@
 		{:else if tab === 'oauth'}
 			<SettingsPageHeader
 				title="OAuth"
-				description="Connect third-party services like Slack, Teams or Google to let users authenticate directly from Windmill and automatically obtain access tokens."
+				description="Connect third-party services like Slack, Teams or Google to let users authenticate directly from Veleta and automatically obtain access tokens."
 				link="https://www.windmill.dev/docs/misc/setup_oauth#oauth"
 			/>
 			<div class="h-1"></div>

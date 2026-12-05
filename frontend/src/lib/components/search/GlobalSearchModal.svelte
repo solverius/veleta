@@ -839,8 +839,8 @@
 									id="goto_service_logs_search"
 									hovered={true}
 									label={searchTerm === '!'
-										? 'Explore Windmill service logs'
-										: `Search '${removePrefix(searchTerm, '!')}' in Windmill's service logs`}
+										? 'Explore Veleta service logs'
+										: `Search '${removePrefix(searchTerm, '!')}' in Veleta's service logs`}
 									icon={searchTerm === '!' ? Logs : Search}
 								/>
 							{/if}

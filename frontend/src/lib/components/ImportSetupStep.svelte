@@ -988,7 +988,7 @@
 							{#snippet action()}
 								<!-- Connect where the instance has a client for this type: asking for an
 								     OAuth resource by hand means pasting an access token that dies within
-								     the hour, since only a token Windmill obtained itself gets refreshed. -->
+								     the hour, since only a token Veleta obtained itself gets refreshed. -->
 								{#if blocked}
 									<!-- No action: every one here writes to the path, and this code does not
 									     know what is at it — either something of another type, or a read that

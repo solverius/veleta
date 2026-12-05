@@ -59,7 +59,7 @@ chat itself. Each one is also in the workspace's AI settings, which stay the pla
 	>
 		Hides AI sessions and every other AI assistant button from all members of
 		<span class="font-mono">{ws}</span>. AI agent steps in flows keep working. Turn it back on in
-		the workspace settings, under Windmill AI.
+		the workspace settings, under Veleta AI.
 	</Alert>
 </Section>
 

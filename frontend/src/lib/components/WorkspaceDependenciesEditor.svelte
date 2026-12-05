@@ -555,7 +555,7 @@ numpy>=1.24.0
 					<div class="text-sm text-tertiary mt-2">
 						An <code>renv.lock</code>, as <code>renv::snapshot()</code> writes it. R scripts run with
 						exactly these versions, never resolved again; include <code>jsonlite</code>, which
-						Windmill loads to read arguments. A script uses a named lock with
+						Veleta loads to read arguments. A script uses a named lock with
 						<code># renv_lock: name</code>.
 					</div>
 				{/if}

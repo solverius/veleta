@@ -2509,7 +2509,7 @@ This is a paragraph.
 					fieldType: 'boolean',
 					value: false,
 
-					tooltip: 'Use a native html select instead of the Windmill select component'
+					tooltip: 'Use a native html select instead of the Veleta select component'
 				},
 				fullWidth: {
 					type: 'static',

@@ -155,7 +155,7 @@
 	}
 
 	function toEmbedSnippet(url: string): string {
-		return `<iframe src="${url}" title="Windmill app" width="100%" height="600"></iframe>`
+		return `<iframe src="${url}" title="Veleta app" width="100%" height="600"></iframe>`
 	}
 
 	// The URL/Embed toggle only picks the format. Every link on the tab follows it, the JWT ones
@@ -212,7 +212,7 @@
 							disabled={mode != 'guest' && (!guestsAvailable || !canSetGuest)}
 							tooltip={!guestsAvailable
 								? 'Not available on Windmill Cloud. Guests require a self-hosted instance or a dedicated Windmill Cloud deployment.'
-								: "Anyone your identity provider authenticates who has no Windmill account, plus workspace members. No membership, no seat up to the instance's allowance."}
+								: "Anyone your identity provider authenticates who has no Veleta account, plus workspace members. No membership, no seat up to the instance's allowance."}
 							{item}
 						/>
 						<ToggleButton
@@ -236,7 +236,7 @@
 					Guests are not available on Windmill Cloud, so this app still admits members only. They
 					require a self-hosted instance or a dedicated Windmill Cloud deployment.
 				{:else}
-					Anyone your identity provider authenticates can open this app without a Windmill account.
+					Anyone your identity provider authenticates can open this app without a Veleta account.
 					They join no workspace. Members of this workspace can open it too.
 					{#if guestUsage}
 						{guestUsage.guest_count} of {guestUsage.free_allowance} free guests used across this instance
@@ -247,7 +247,7 @@
 					{/if}
 				{/if}
 			{:else}
-				The people with access to the app, signed in to Windmill.
+				The people with access to the app, signed in to Veleta.
 			{/if}
 		</div>
 	</div>
@@ -268,8 +268,8 @@
 				<ClipboardPanel content={formatLink(appUrl)} size="md" />
 				{#if embedMode}
 					<div class="text-2xs text-secondary">
-						Viewers sign in to Windmill inside the iframe, so the embedding page must share
-						Windmill's top-level domain. To skip that login, open it with a JWT from your own
+						Viewers sign in to Veleta inside the iframe, so the embedding page must share
+						Veleta's top-level domain. To skip that login, open it with a JWT from your own
 						product.
 					</div>
 				{/if}
@@ -285,7 +285,7 @@
 									link="https://www.windmill.dev/docs/advanced/external_auth_with_jwt"
 									class="text-2xs text-hint"
 								>
-									Opening the app with a JWT your backend signs, without a Windmill login, is an
+									Opening the app with a JWT your backend signs, without a Veleta login, is an
 									Enterprise Edition feature.
 								</Description>
 							{:else}
@@ -298,7 +298,7 @@
 									link="https://www.windmill.dev/docs/advanced/external_auth_with_jwt"
 									class="text-2xs text-hint"
 								>
-									Open the app without a Windmill login: replace <code>YOUR_JWT</code> with a JWT
+									Open the app without a Veleta login: replace <code>YOUR_JWT</code> with a JWT
 									your backend signs with the instance's external JWT key (<code
 										>JWT_EXT_JWKS_URL</code
 									>). Its user needs read access to this app.
@@ -320,7 +320,7 @@
 								CORS or a Cross-Origin-Resource-Policy header.</Tooltip
 							> to the URL.
 						{/if}
-						(if requiring login, top-level domain of embedding app must be the same as the one of Windmill)
+						(if requiring login, top-level domain of embedding app must be the same as the one of Veleta)
 					{:else}
 						An unguessable link. Switch to <b>Embed</b> for an iframe snippet. Only the latest deployed
 						version is served.
@@ -456,7 +456,7 @@
 						needed.
 					</div>
 					<div class="text-xs text-secondary">
-						Windmill verifies the token against the workspace's guest JWT key (Workspace settings →
+						Veleta verifies the token against the workspace's guest JWT key (Workspace settings →
 						Guests): a PEM public key or a JWKS URL{#if !isCloudHosted()}, or the instance's
 							configured issuer (<code>JWT_EXT_JWKS_URL</code>) when no workspace key is set{/if}.
 						Set the <b>public</b> half there; in your backend, sign each token with the matching

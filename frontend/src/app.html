@@ -16,6 +16,21 @@
 				transition: none !important;
 			}
 
+			#Veleta > g {
+				transform-origin: 128px 128px;
+				animation: veleta-spin 1.4s linear infinite;
+			}
+			@keyframes veleta-spin {
+				to {
+					transform: rotate(360deg);
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				#Veleta > g {
+					animation-duration: 6s;
+				}
+			}
+
 			.st2 {
 				fill: #bcd4fc;
 			}
@@ -327,7 +342,7 @@
 				<div style="position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%)">
 					<svg
 						version="1.1"
-						id="Windmill"
+						id="Veleta"
 						xmlns="http://www.w3.org/2000/svg"
 						xmlns:xlink="http://www.w3.org/1999/xlink"
 						x="0px"
@@ -339,31 +354,12 @@
 						xml:space="preserve"
 					>
 						<g>
-							<polygon
-								class="st2"
-								points="134.78,14.22 114.31,48.21 101.33,69.75 158.22,69.75 177.97,36.95 191.67,14.22 	"
-							/>
-							<polygon
-								class="st3"
-								points="227.55,69.75 186.61,69.75 101.33,69.75 129.78,119.02 158.16,119.02 228.61,119.02 256,119.02 	"
-							/>
-							<polygon
-								class="st3"
-								points="136.93,132.47 116.46,167.93 73.82,241.78 130.71,241.78 144.9,217.2 180.13,156.18 193.82,132.46
-		"
-							/>
-							<polygon
-								class="st3"
-								points="121.7,131.95 101.23,96.49 58.59,22.63 30.15,71.91 44.34,96.49 79.57,157.5 93.26,181.22 	"
-							/>
-							<polygon
-								class="st2"
-								points="64.81,131.95 25.15,131.21 0,130.74 28.44,180.01 66.73,180.72 93.26,181.21 	"
-							/>
-							<polygon
-								class="st2"
-								points="165.38,181.74 184.58,216.46 196.75,238.47 225.19,189.2 206.66,155.69 193.83,132.46 	"
-							/>
+							<path d="M128 120 L128 20 Q196 36 212 104 Z" fill="#0ea5e9"/>
+							<path d="M136 128 L236 128 Q220 196 152 212 Z" fill="#6366f1"/>
+							<path d="M128 136 L128 236 Q60 220 44 152 Z" fill="#0ea5e9"/>
+							<path d="M120 128 L20 128 Q36 60 104 44 Z" fill="#6366f1"/>
+							<circle cx="128" cy="128" r="16" fill="#0f172a"/>
+							<circle cx="128" cy="128" r="7" fill="#e2e8f0"/>
 						</g>
 					</svg>
 					<div

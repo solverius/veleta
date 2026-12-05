@@ -107,7 +107,7 @@
 		Required for apps composed by your role, and cannot be turned off.
 	{:else}
 		<Alert type="warning" title="Not isolated" size="xs">
-			The app's frontend code runs with each viewer's full Windmill permissions. A future version
+			The app's frontend code runs with each viewer's full Veleta permissions. A future version
 			will ask viewers to approve this. Keep isolation off only if the app needs it. Viewers who are
 			not members of this workspace (public link, guests, other workspaces) always get the isolated
 			render, whatever this setting says. Test a public app from a private window.
@@ -259,7 +259,7 @@
 									tooltip="Each viewer approves these scopes before the app runs. The app's code, or an XSS bug in it, can use them as that viewer."
 								>
 									<div class="text-xs text-secondary">
-										Let the app's frontend call the Windmill API as <b>the viewer</b> through the
+										Let the app's frontend call the Veleta API as <b>the viewer</b> through the
 										<code>windmill-client</code> SDK, which it lists as a dependency. Grant only what
 										the app needs.
 									</div>
@@ -299,7 +299,7 @@
 												A sandboxed app calls the API cross-origin, which older <code
 													>windmill-client</code
 												>
-												versions cannot do. An app bundled before this Windmill version fails with a
+												versions cannot do. An app bundled before this Veleta version fails with a
 												CORS error until you deploy it again, which re-bundles it against a current client.
 											</Alert>
 										</div>

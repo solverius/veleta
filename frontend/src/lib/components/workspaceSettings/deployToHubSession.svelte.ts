@@ -1512,7 +1512,7 @@ export class DeployToHubSession {
 				return
 			}
 			this.phase = 'under_review'
-			sendUserToast('Submitted for review by the Windmill team.')
+			sendUserToast('Submitted for review by the Veleta team.')
 		} finally {
 			this.submitting = false
 		}

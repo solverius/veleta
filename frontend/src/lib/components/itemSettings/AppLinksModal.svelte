@@ -67,7 +67,7 @@
 	title="{name} is deployed"
 	description={shown?.mode === 'anonymous'
 		? `Anyone with ${link} can open it without signing in.`
-		: `Anyone your identity provider authenticates can open it with ${link}, without a Windmill account.`}
+		: `Anyone your identity provider authenticates can open it with ${link}, without a Veleta account.`}
 	kind="X"
 	class="sm:max-w-xl"
 >

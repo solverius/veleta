@@ -510,7 +510,7 @@
 					title="Could not read this trigger from {serviceInfo?.serviceDisplayName}"
 					descriptionClass="break-words"
 				>
-					{externalError} The configuration below is the one Windmill last saved.
+					{externalError} The configuration below is the one Veleta last saved.
 				</Alert>
 			</div>
 		{/if}

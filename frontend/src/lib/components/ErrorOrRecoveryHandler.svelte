@@ -178,7 +178,7 @@
 					? builtinHubPath('error', platform)
 					: draft[platform].path,
 				channel: channel,
-				test_msg: `This is a notification to test the connection between ${platform} and Windmill workspace '${effectiveWorkspace!}'`
+				test_msg: `This is a notification to test the connection between ${platform} and Veleta workspace '${effectiveWorkspace!}'`
 			}
 		})
 
@@ -428,7 +428,7 @@
 										Sending message...
 									{:else if connectionTestJob.is_success}
 										<CircleCheck size={14} class="text-green-600" />
-										Message sent via Windmill job
+										Message sent via Veleta job
 									{:else}
 										<CircleX size={14} class="text-red-700" />
 										Message not sent
@@ -518,7 +518,7 @@
 								{:else}
 									<XCircle size={14} class="text-red-700" />
 								{/if}
-								Message sent via Windmill job
+								Message sent via Veleta job
 								<a
 									target="_blank"
 									href={`/run/${connectionTestJob.uuid}?workspace=${effectiveWorkspace}`}
@@ -535,7 +535,7 @@
 		{:else if draft.selected === 'email'}
 			{#if isCloudHosted()}
 				<Alert type="info" title="Email notifications are not available in Cloud">
-					Email notifications for trigger failures are only available in self-hosted Windmill
+					Email notifications for trigger failures are only available in self-hosted Veleta
 					instances.
 				</Alert>
 			{:else}

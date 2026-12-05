@@ -34,7 +34,7 @@
 </script>
 
 <svelte:head>
-	<title>Pipelines — Windmill</title>
+	<title>Pipelines — Veleta</title>
 </svelte:head>
 
 <!-- No title row of its own: the band already names this page, and the badge that sat beside the

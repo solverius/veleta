@@ -743,7 +743,7 @@
 									? 'Update under review — your published project is still live'
 									: 'Under review'}
 							>
-								The Windmill team is reviewing your project. Submission is locked until they answer
+								The Veleta team is reviewing your project. Submission is locked until they answer
 								— no new version can be sent to the Hub, and no recording added to this one.
 								Estimated turnaround: 1-2 business days{#if s.hubSupportsUpdates}; cancel the
 									submission to get back to it sooner{/if}.{#if s.liveOnHub}
@@ -952,7 +952,7 @@
 							</span>
 						{:else if s.phase === 'under_review'}
 							<span class="text-[11px] text-hint">
-								Waiting for the Windmill team to review the submission.
+								Waiting for the Veleta team to review the submission.
 							</span>
 						{:else}
 							<span class="text-[11px] text-hint">
@@ -1432,7 +1432,7 @@
 				<div class="flex flex-col gap-4">
 					<p class="text-xs text-secondary">
 						Name and document your bundle. The readme can be updated later, but a clear one speeds
-						up the Windmill team's review.
+						up the Veleta team's review.
 					</p>
 					{#if s.bundlePreview && s.bundlePreview.unresolved.length > 0}
 						<div

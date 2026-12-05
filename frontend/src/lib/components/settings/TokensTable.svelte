@@ -171,7 +171,7 @@
 
 <div class="flex flex-col">
 	<div class="text-xs text-secondary mb-2">
-		Authenticate to the Windmill API with access tokens.
+		Authenticate to the Veleta API with access tokens.
 	</div>
 	{#if riskSummary.length > 0}
 		<div class="mb-2">

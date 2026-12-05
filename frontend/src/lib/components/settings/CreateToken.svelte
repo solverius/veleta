@@ -621,7 +621,7 @@
 				class="mb-4 flex flex-row flex-shrink-0"
 				use:triggerableByAI={{
 					id: 'account-settings-create-mcp-token',
-					description: 'Create a new MCP token to authenticate to the Windmill API'
+					description: 'Create a new MCP token to authenticate to the Veleta API'
 				}}
 			>
 				<Toggle
@@ -656,10 +656,10 @@
 					<p class="text-2xs text-secondary">
 						Add it to your client as a remote MCP server.
 						{#if mcpAsTools}
-							It opens a Windmill page where you sign in, and gives the client the scripts and flows
+							It opens a Veleta page where you sign in, and gives the client the scripts and flows
 							your role offers in this workspace as tools.
 						{:else}
-							It opens a Windmill page where you sign in and choose the workspaces. You can limit
+							It opens a Veleta page where you sign in and choose the workspaces. You can limit
 							what the client may do there.
 						{/if}
 					</p>
@@ -816,7 +816,7 @@
 					{/if}
 					{#if clientIp}
 						<div class="flex items-center gap-2 text-2xs text-secondary">
-							<span>Windmill sees this browser's IP as <code>{clientIp}</code></span>
+							<span>Veleta sees this browser's IP as <code>{clientIp}</code></span>
 							{#if !allowedIps.includes(clientIp)}
 								<Button variant="subtle" unifiedSize="2xs" onclick={addClientIp}>Add</Button>
 							{/if}

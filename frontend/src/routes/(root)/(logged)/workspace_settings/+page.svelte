@@ -1999,7 +1999,7 @@
 														</Button>
 													</div>
 													<div class="text-2xs text-hint"
-														>Lets Windmill check that requests come from Slack. Required for AI
+														>Lets Veleta check that requests come from Slack. Required for AI
 														agents; recommended for <code>/windmill</code> commands.</div
 													>
 												</div>
@@ -2037,7 +2037,7 @@
 															bind:value={slackSigningSecret}
 														/>
 														<span class="text-2xs text-hint"
-															>Lets Windmill check that requests come from Slack. Required for AI
+															>Lets Veleta check that requests come from Slack. Required for AI
 															agents; recommended for <code>/windmill</code> commands.</span
 														>
 													</label>
@@ -2277,7 +2277,7 @@
 						{:else if tab == 'webhook'}
 							<SettingsPageHeader
 								title="Workspace webhook"
-								description="Connect your Windmill workspace to an external service to sync or get notified about any change."
+								description="Connect your Veleta workspace to an external service to sync or get notified about any change."
 								link="https://www.windmill.dev/docs/core_concepts/webhooks#workspace-webhook"
 							/>
 
@@ -2786,7 +2786,7 @@ export async function main(
 
 							<SettingCard
 								label="Guests"
-								description="An app set to Guests can be opened by anyone your identity provider authenticates, or by a JWT your own backend signs (configured below), without a Windmill account. They join no workspace, see nothing else, and take no seat. To limit who may set an app to Guests, add the 'Restrict guest app access' rule to a protection ruleset."
+								description="An app set to Guests can be opened by anyone your identity provider authenticates, or by a JWT your own backend signs (configured below), without a Veleta account. They join no workspace, see nothing else, and take no seat. To limit who may set an app to Guests, add the 'Restrict guest app access' rule to a protection ruleset."
 								class="mt-6"
 							>
 								{#if !guestsAvailable}
@@ -2891,7 +2891,7 @@ export async function main(
 						{:else if tab == 'encryption'}
 							<SettingsPageHeader
 								title="Workspace secret encryption"
-								description="When updating the encryption key of a workspace, all secrets will be re-encrypted with the new key and the previous key will be replaced by the new one. If you're manually updating the key to match another workspace key from another Windmill instance, make sure not to use the 'SECRET_SALT' environment variable or, if you're using it, make sure it the salt matches across both instances."
+								description="When updating the encryption key of a workspace, all secrets will be re-encrypted with the new key and the previous key will be replaced by the new one. If you're manually updating the key to match another workspace key from another Veleta instance, make sure not to use the 'SECRET_SALT' environment variable or, if you're using it, make sure it the salt matches across both instances."
 								link="https://www.windmill.dev/docs/core_concepts/workspace_secret_encryption"
 							/>
 							<SettingCard label="Workspace encryption key" class="mt-6">

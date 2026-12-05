@@ -10,7 +10,7 @@
 <div class="box p-4 text-xs prose-sm rounded-md">
 	<h2 class="mb-2">Prefer to self-host?</h2>
 	<p class="text-sm mt-0 mb-4">
-		Windmill is open source and runs on your own infrastructure, with no execution limits on the
+		Veleta is open source and runs on your own infrastructure, with no execution limits on the
 		community edition.
 		<a
 			class="inline-flex items-center gap-1"

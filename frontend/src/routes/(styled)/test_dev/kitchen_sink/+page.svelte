@@ -210,7 +210,7 @@
 			</Button>
 		</div>
 		<p class="text-xs text-secondary max-w-3xl">
-			Showcase of Button and Dropdown components following Windmill's design system guidelines.
+			Showcase of Button and Dropdown components following Veleta's design system guidelines.
 		</p>
 	</header>
 

@@ -93,8 +93,8 @@
 	>
 		<div class="flex flex-col gap-3 text-xs">
 			<p>
-				We rebuilt the MCP toolset for building on Windmill. Your AI client gets the same tools as
-				Windmill's AI sessions, to build apps, flows, triggers, data tables and AI agents.
+				We rebuilt the MCP toolset for building on Veleta. Your AI client gets the same tools as
+				Veleta's AI sessions, to build apps, flows, triggers, data tables and AI agents.
 			</p>
 			<ul class="flex max-h-60 flex-col gap-2 overflow-y-auto p-1 -m-1">
 				{#each listed as token (token.token_prefix)}

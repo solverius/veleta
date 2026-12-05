@@ -359,10 +359,10 @@
 	}
 
 	function addEditorActions() {
-		editor?.addAction('insert-variable', 'Windmill: Insert variable', () => {
+		editor?.addAction('insert-variable', 'Veleta: Insert variable', () => {
 			variablePicker?.openDrawer()
 		})
-		editor?.addAction('insert-resource', 'Windmill: Insert resource', () => {
+		editor?.addAction('insert-resource', 'Veleta: Insert resource', () => {
 			resourcePicker?.openDrawer()
 		})
 	}
@@ -652,7 +652,7 @@
 		sendUserToast(`${name} inserted at cursor`)
 	}}
 	tooltip="Contextual Variables are variables whose values are contextual to the Script
-	execution. They are are automatically set by Windmill."
+	execution. They are are automatically set by Veleta."
 	documentationLink="https://www.windmill.dev/docs/core_concepts/variables_and_secrets#contextual-variables"
 	itemName="Contextual Variable"
 	extraField="name"

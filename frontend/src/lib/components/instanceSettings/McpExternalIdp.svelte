@@ -151,7 +151,7 @@
 		>
 			<TextInput bind:value={form.audience} inputProps={{ placeholder: 'windmill', disabled }} />
 			<span class="text-2xs text-hint"
-				>Recommended. The aud your IdP puts in tokens for Windmill</span
+				>Recommended. The aud your IdP puts in tokens for Veleta</span
 			>
 		</Label>
 		<div class="flex gap-2">

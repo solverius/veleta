@@ -442,7 +442,7 @@
 												href="https://apps.nextcloud.com/apps/integration_windmill"
 												target="_blank"
 												rel="noopener noreferrer"
-												class="underline">Windmill integration app</a
+												class="underline">Veleta integration app</a
 											> installed.
 										</li>
 										<li>

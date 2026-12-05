@@ -34,9 +34,9 @@ export const WORKSPACE_SETTINGS_SECTION_GROUPS: {
 			},
 			{
 				id: 'ai',
-				label: 'Windmill AI',
+				label: 'Veleta AI',
 				aiId: 'workspace-settings-ai',
-				aiDescription: 'Windmill AI workspace settings'
+				aiDescription: 'Veleta AI workspace settings'
 			},
 			{
 				id: 'premium',

@@ -211,13 +211,13 @@ export const INTER_STYLES: InterStyle[] = [
 	{ id: 'stock', label: 'Stock', subtitle: 'No alternates', features: 'normal' },
 	{
 		id: 'windmill',
-		label: 'Windmill (default)',
+		label: 'Veleta (default)',
 		subtitle: 'ss04 Disambiguation (no slashed zero), cv11 Single-story a',
 		features: "'ss04', 'cv11'"
 	},
 	{
 		id: 'slashed',
-		label: 'Windmill, slashed zero',
+		label: 'Veleta, slashed zero',
 		subtitle: 'ss02 Disambiguation, cv11 Single-story a',
 		features: "'ss02', 'cv11'"
 	},

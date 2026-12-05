@@ -217,7 +217,7 @@
 	{/if}
 	{#if externalRef}
 		<Alert type="info" title="Read from Vault on each access">
-			Only the reference is stored in Windmill. The value is read from HashiCorp Vault each time the
+			Only the reference is stored in Veleta. The value is read from HashiCorp Vault each time the
 			variable is read, and every read generates an audit log whose operation name is:
 			variables.decrypt_secret
 		</Alert>
@@ -385,7 +385,7 @@
 	<Section label="Advanced" small collapsable initiallyCollapsed={!valueValidUntil}>
 		<Label
 			label="Value expiration"
-			tooltip="When the value stored here stops working, such as the expiry date of an API key. Ahead of it (1 day by default), Windmill runs the workspace's variable expiration handler if one is set, so the value can be rotated. The variable itself is never deleted."
+			tooltip="When the value stored here stops working, such as the expiry date of an API key. Ahead of it (1 day by default), Veleta runs the workspace's variable expiration handler if one is set, so the value can be rotated. The variable itself is never deleted."
 		>
 			<Toggle
 				size="sm"

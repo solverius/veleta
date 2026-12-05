@@ -12,7 +12,7 @@
 		>: pick "From a manifest", then YAML, and paste the manifest below. Then copy the Client ID,
 		Client Secret and Signing Secret here. Socket Mode and token rotation must stay off. More in the
 		<a href="https://www.windmill.dev/docs/misc/setup_oauth#slack" target="_blank"
-			>Windmill docs <ExternalLink size={12} class="inline-block" /></a
+			>Veleta docs <ExternalLink size={12} class="inline-block" /></a
 		>.
 	</span>
 	<div class="flex flex-col max-h-80 [&>div]:min-h-0">

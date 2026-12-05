@@ -138,11 +138,11 @@
 			<div class="flex flex-col">
 				<h1 class="text-2xl font-bold pb-6 flex flex-row items-center gap-2">
 					<CheckCircle class="w-8 h-8 text-green-500" />
-					Windmill GitHub app installation completed successfully
+					Veleta GitHub app installation completed successfully
 				</h1>
 				<p class="text-secondary mb-8">
 					The GitHub app has been successfully installed. You can now close this window and return
-					to Windmill to start using the GitHub integration.
+					to Veleta to start using the GitHub integration.
 				</p>
 				<button
 					onclick={closeWindow}
@@ -155,7 +155,7 @@
 			<div class="flex flex-col">
 				<h1 class="text-2xl font-bold pb-6 flex flex-row items-center gap-2">
 					<XCircle class="w-8 h-8 text-red-500" />
-					Failed to install Windmill GitHub app
+					Failed to install Veleta GitHub app
 				</h1>
 				<p class="text-secondary pb-4">There was an error during the installation process:</p>
 				<div class="bg-surface-secondary p-4 rounded border border-red-300 text-red-600 mb-8">

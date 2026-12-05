@@ -253,7 +253,7 @@ input_name2: expression2
 				<div class="p-4">
 					<p class="text-sm">
 						{#if !aiInfo?.enabled}
-							Enable Windmill AI in the{' '}
+							Enable Veleta AI in the{' '}
 							<a
 								href="/workspace_settings?tab=ai"
 								target="_blank"

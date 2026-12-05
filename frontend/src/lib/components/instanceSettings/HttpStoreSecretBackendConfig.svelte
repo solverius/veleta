@@ -123,7 +123,7 @@
 		<div>
 			<p class="text-sm font-semibold text-emphasis">Generic HTTP store configuration</p>
 			<p class="text-xs text-secondary"
-				>Read secrets from any secret store with an HTTP API. Windmill only reads: values are
+				>Read secrets from any secret store with an HTTP API. Veleta only reads: values are
 				managed in the store. To reference a secret, save a secret variable with an empty value, and
 				its path maps to a key in the store. Secrets already encrypted in the database keep working.</p
 			>
@@ -455,7 +455,7 @@
 				>
 				<p class="text-xs font-medium mb-2">HTTP store → Database</p>
 				<p class="text-2xs text-secondary mb-2"
-					>Copies the value of every reference into the database. Windmill cannot write to the
+					>Copies the value of every reference into the database. Veleta cannot write to the
 					store, so there is no migration the other way.</p
 				>
 				<Button

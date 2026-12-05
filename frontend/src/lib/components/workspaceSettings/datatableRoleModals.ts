@@ -5,7 +5,7 @@ import type { ConfirmationModalHandle } from '../common/confirmationModal/asyncC
 export function pgInstanceName(cluster: DatatableRoleCluster | undefined): string {
 	return cluster === 'external_instance'
 		? 'the external Postgres instance'
-		: 'the Windmill Postgres instance'
+		: 'the Veleta Postgres instance'
 }
 
 function escapeHtml(text: string): string {
@@ -63,8 +63,8 @@ export async function offerUnusedRoleDrop({
 	await confirmationModal.ask({
 		title: `Drop the role ${role.name}?`,
 		children: `<div class="flex flex-col gap-2">
-			<p>No data table uses the role ${name} any more, but its login still exists in ${instance}. Windmill can drop it.</p>
-			<p>Dropping it <b>deletes the login ${name}</b> from ${instance}: anything still connecting as it, such as a script with <span class="font-mono">-- role ${escapeHtml(role.name)}</span>, fails from then on. Everything it owns in the databases Windmill manages there is handed back to admin, and its grants are revoked. This cannot be undone.</p>
+			<p>No data table uses the role ${name} any more, but its login still exists in ${instance}. Veleta can drop it.</p>
+			<p>Dropping it <b>deletes the login ${name}</b> from ${instance}: anything still connecting as it, such as a script with <span class="font-mono">-- role ${escapeHtml(role.name)}</span>, fails from then on. Everything it owns in the databases Veleta manages there is handed back to admin, and its grants are revoked. This cannot be undone.</p>
 			<p>Keep it if you plan to give it to a data table again.</p>
 		</div>`,
 		confirmationText: 'Drop role',
@@ -96,11 +96,11 @@ async function offerTakeover({
 	const role = `<span class="font-mono">${escapeHtml(name)}</span>`
 	let taken: InstanceDatatableRole | undefined
 	await confirmationModal.ask({
-		title: `Let Windmill take over the role ${name}?`,
+		title: `Let Veleta take over the role ${name}?`,
 		children: `<div class="flex flex-col gap-2">
-			<p>A Postgres role named ${role} already exists in ${pgInstanceName(cluster)}, and Windmill did not create it. A data table role logs in with a password only Windmill knows, so Windmill has to manage it to use it.</p>
-			<p>Taking it over <b>replaces the password of ${role}</b> with a random one and lets it log in. Anything that logs in as ${role} today with its current password, such as another application, a person or another Windmill instance, will be locked out. The old password cannot be restored.</p>
-			<p>From then on Windmill manages ${role} like a role it created: deleting it in Windmill drops it from Postgres. A role that is a superuser, can create roles or databases, is a member of other roles or has members of its own is refused.</p>
+			<p>A Postgres role named ${role} already exists in ${pgInstanceName(cluster)}, and Veleta did not create it. A data table role logs in with a password only Veleta knows, so Veleta has to manage it to use it.</p>
+			<p>Taking it over <b>replaces the password of ${role}</b> with a random one and lets it log in. Anything that logs in as ${role} today with its current password, such as another application, a person or another Veleta instance, will be locked out. The old password cannot be restored.</p>
+			<p>From then on Veleta manages ${role} like a role it created: deleting it in Veleta drops it from Postgres. A role that is a superuser, can create roles or databases, is a member of other roles or has members of its own is refused.</p>
 		</div>`,
 		confirmationText: 'Replace password and take over',
 		type: 'danger',
@@ -115,6 +115,6 @@ async function offerTakeover({
 		}
 	})
 	if (!taken) return
-	sendUserToast(`Windmill now manages the role ${name}`)
+	sendUserToast(`Veleta now manages the role ${name}`)
 	onTakenOver(taken)
 }

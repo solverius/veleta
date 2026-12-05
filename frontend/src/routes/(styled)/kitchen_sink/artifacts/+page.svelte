@@ -295,7 +295,7 @@
 						{#snippet children({ item })}
 							<ToggleButton {item} value="dots" label="Dots" size="sm" />
 							<ToggleButton {item} value="line" label="Line" size="sm" />
-							<ToggleButton {item} value="mark" label="Windmill mark" size="sm" />
+							<ToggleButton {item} value="mark" label="Veleta mark" size="sm" />
 						{/snippet}
 					</ToggleButtonGroup>
 				</div>
