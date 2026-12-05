@@ -38,7 +38,7 @@ jobs:
           platforms: linux/amd64
           push: true
           build-args: |
-            features=ce
+            features=oss_core,all_languages,jemalloc
             WM_BUILD_VERSION=${{ github.sha }}
           tags: |
             ghcr.io/solverius/windmill:oss-sso
