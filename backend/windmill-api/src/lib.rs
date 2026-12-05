@@ -1302,11 +1302,15 @@ pub async fn run_server(
             {
                 get(crate::oidc_oss::jwks)
             }
-            #[cfg(not(all(
-                feature = "private",
-                feature = "enterprise",
-                feature = "openidconnect"
-            )))]
+            // solverius fork (Veleta): the OSS build serves real keys too
+            #[cfg(all(not(feature = "private"), feature = "openidconnect"))]
+            {
+                get(crate::oidc_oss::jwks)
+            }
+            #[cfg(any(
+                not(feature = "openidconnect"),
+                all(feature = "private", not(feature = "enterprise"))
+            ))]
             {
                 get(windmill_api_settings::get_jwks)
             }
