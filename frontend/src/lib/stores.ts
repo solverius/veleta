@@ -80,7 +80,8 @@ export const whitelabelNameStore = derived([enterpriseLicense], ([enterpriseLice
 	if (enterpriseLicense?.endsWith('__whitelabel')) {
 		return enterpriseLicense.split('__whitelabel')[0]
 	}
-	return undefined
+	// solverius fork: brand as Veleta by default
+	return 'veleta'
 })
 export const workerTags = writable<string[] | undefined>(undefined)
 // `undefined` while unresolved. `0` is a real usage value, so a placeholder that
