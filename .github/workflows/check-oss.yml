@@ -37,4 +37,8 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          cargo check --features oss_core,all_languages,jemalloc 2>&1 | tail -80
+          cargo check --features oss_core,all_languages,jemalloc 2>&1 | tee /tmp/check.log | tail -80
+          # A green check must prove the workspace was actually checked, not only that no
+          # command reported failure.
+          grep -q "Finished .* target(s)" /tmp/check.log || { echo "::error::cargo check did not report Finished"; exit 1; }
+          if grep -q "^error" /tmp/check.log; then echo "::error::errors in cargo output"; exit 1; fi
