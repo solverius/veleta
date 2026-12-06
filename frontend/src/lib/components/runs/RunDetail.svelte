@@ -1035,7 +1035,7 @@
 			parallelFailedCount={state.parallelFailedCount}
 			parallelUnit={state.parallelUnit}
 			restartBranchNames={state.restartBranchNames}
-			nestedPath={state.nestedRestartSupported ? state.nestedRestartPath : undefined}
+			nestedPath={undefined}
 			nestedTopStepId={state.nestedRestartTopStepId}
 			nestedTopBranchOrIterationN={state.nestedRestartTopBranchOrIterationN}
 			presetIterationN={state.topLevelLoopIteration}
@@ -1046,8 +1046,8 @@
 			}}
 			flowPath={job.script_path}
 			flowVersionId={job.script_hash ? parseInt(job.script_hash, 16) : undefined}
-			disabled={!$enterpriseLicense}
-			enterpriseOnly={!$enterpriseLicense}
+			disabled={false}
+			enterpriseOnly={false}
 			{triggerStyle}
 			unifiedSize="sm"
 		/>

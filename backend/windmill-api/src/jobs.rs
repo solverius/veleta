@@ -8353,17 +8353,138 @@ pub async fn run_flow_by_version_inner(
 /// an arity that drifts from the route hides the handler behind what reads as a broken route.
 type RestartFlowPath = Path<(String, Uuid)>;
 
+// solverius fork (Veleta): clean-room restart-at-step written against the OpenAPI contract
+// (`restartFlowAtStep`). Step resolution and result reuse live in the queue's
+// `JobPayload::RestartedFlow` handling; this handler authorizes, recovers the original
+// arguments and pushes that payload. Nested restart points are not supported yet.
+#[cfg(not(feature = "enterprise"))]
+#[derive(Deserialize)]
+pub struct VeletaRestartNestedStep {
+    #[allow(dead_code)]
+    step_id: String,
+    #[allow(dead_code)]
+    branch_or_iteration_n: Option<usize>,
+}
+
+#[cfg(not(feature = "enterprise"))]
+#[derive(Deserialize)]
+pub struct VeletaRestartFlowBody {
+    step_id: String,
+    branch_or_iteration_n: Option<usize>,
+    flow_version: Option<i64>,
+    #[serde(default)]
+    failed_only: bool,
+    #[serde(default)]
+    from_failed_step: bool,
+    #[serde(default)]
+    nested_path: Vec<VeletaRestartNestedStep>,
+}
+
 #[cfg(not(feature = "enterprise"))]
 pub async fn restart_flow(
-    _authed: ApiAuthed,
-    Extension(_db): Extension<DB>,
-    Extension(_user_db): Extension<UserDB>,
-    Path((_w_id, _job_id)): RestartFlowPath,
-    Query(_run_query): Query<RunJobQuery>,
+    authed: ApiAuthed,
+    Extension(db): Extension<DB>,
+    Extension(user_db): Extension<UserDB>,
+    Path((w_id, job_id)): RestartFlowPath,
+    Query(run_query): Query<RunJobQuery>,
+    Json(body): Json<VeletaRestartFlowBody>,
 ) -> error::Result<(StatusCode, String)> {
-    return Err(Error::BadRequest(
-        "Restarting a flow is a feature only available in enterprise version".to_string(),
-    ));
+    if !body.nested_path.is_empty() {
+        return Err(Error::BadRequest(
+            "Restarting at a step nested inside a container is not supported yet; restart at the top-level step instead".to_string(),
+        ));
+    }
+    if body.failed_only && body.branch_or_iteration_n.is_some() {
+        return Err(Error::BadRequest(
+            "failed_only cannot be combined with an iteration to restart at".to_string(),
+        ));
+    }
+    if body.from_failed_step && !body.failed_only {
+        return Err(Error::BadRequest(
+            "from_failed_step requires failed_only".to_string(),
+        ));
+    }
+
+    // The new run copies the source run's step results, which the queue reads with the
+    // service pool, so the caller must be able to read the source run.
+    require_job_update_read_access(&db, &user_db, &authed, &w_id, &job_id, None).await?;
+
+    let row: Option<(Option<serde_json::Value>, Option<String>)> = sqlx::query_as(
+        "SELECT j.args, j.runnable_path FROM v2_job j \
+         JOIN v2_job_completed c ON c.id = j.id \
+         WHERE j.id = $1 AND j.workspace_id = $2",
+    )
+    .bind(job_id)
+    .bind(&w_id)
+    .fetch_optional(&db)
+    .await?;
+    let (args, flow_path) = row.ok_or_else(|| {
+        Error::NotFound(format!("completed flow run {job_id} not found in workspace {w_id}"))
+    })?;
+    match flow_path.as_deref() {
+        Some(p) => check_scopes(&authed, || format!("jobs:run:flows:{p}"))?,
+        None => check_scopes(&authed, || "jobs:run".to_string())?,
+    }
+
+    let flow_args: HashMap<String, Box<RawValue>> = match args {
+        Some(serde_json::Value::Object(m)) => m.into_iter().map(|(k, v)| (k, to_raw_value(&v))).collect(),
+        _ => HashMap::new(),
+    };
+
+    let scheduled_for = run_query.get_scheduled_for(&db).await?;
+    let tag = run_query.tag.clone();
+    check_tag_available_for_workspace(&db, &w_id, &tag, &PushArgs::from(&flow_args), &authed)
+        .await?;
+    let (email, permissioned_as, push_authed, tx) =
+        preview_push_identity(&authed, &user_db, &db, None);
+    let scope_ceiling = windmill_api_auth::caller_scope_ceiling(&db, &authed).await?;
+    let end_user_email = run_end_user_email(&db, &w_id, &authed, None).await?;
+
+    let (uuid, tx) = push(
+        &db,
+        tx,
+        &w_id,
+        JobPayload::RestartedFlow {
+            completed_job_id: job_id,
+            step_id: body.step_id,
+            branch_or_iteration_n: body.branch_or_iteration_n,
+            flow_version: body.flow_version,
+            branch_chosen: None,
+            nested: None,
+            failed_only: body.failed_only,
+            from_failed_step: body.from_failed_step,
+        },
+        PushArgs::from(&flow_args),
+        authed.display_username(),
+        &email,
+        permissioned_as,
+        authed.token_prefix.as_deref(),
+        authed.username_override.as_deref(),
+        scheduled_for,
+        None,
+        None,
+        None,
+        None,
+        run_query.job_id,
+        false,
+        false,
+        None,
+        true,
+        tag,
+        None,
+        None,
+        None,
+        push_authed.as_ref(),
+        false,
+        end_user_email,
+        authed.trigger_or_fallback(None),
+        None,
+        scope_ceiling.as_deref(),
+    )
+    .await?;
+    tx.commit().await?;
+
+    Ok((StatusCode::CREATED, uuid.to_string()))
 }
 
 #[cfg(feature = "enterprise")]
