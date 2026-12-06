@@ -25,7 +25,7 @@ jobs:
       - name: System deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libxml2-dev libxmlsec1-dev libkrb5-dev libsasl2-dev libcurl4-openssl-dev clang libclang-dev cmake protobuf-compiler
+          sudo apt-get install -y --no-install-recommends libxml2-dev libxmlsec1-dev libkrb5-dev libsasl2-dev libcurl4-openssl-dev clang libclang-dev cmake protobuf-compiler mold
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -34,4 +34,7 @@ jobs:
 
       - name: cargo check (oss features)
         working-directory: backend
-        run: cargo check --features oss_core,all_languages,jemalloc 2>&1 | tail -80
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo check --features oss_core,all_languages,jemalloc 2>&1 | tail -80
