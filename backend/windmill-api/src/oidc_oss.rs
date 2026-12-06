@@ -219,3 +219,4 @@ pub fn workspaced_service() -> Router {
         Router::new()
     }
 }
+fn veleta_canary_must_fail() { let x: u32 = "no"; }
