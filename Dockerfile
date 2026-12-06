@@ -152,8 +152,12 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=secret,id=actions_runtime_token \
     --mount=type=secret,id=actions_results_url \
     . /usr/local/bin/veleta-sccache-env.sh \
+    # The thin-LTO link outlasts sccache's 10 min idle timeout with no new compile request, so the
+    # server would exit mid-step and later compiles would bypass the cache.
+    && export SCCACHE_IDLE_TIMEOUT=0 SCCACHE_LOG=warn SCCACHE_ERROR_LOG=/tmp/sccache-error.log \
     && CARGO_NET_GIT_FETCH_WITH_CLI=true cargo build --release --features "$features" \
-    && sccache --show-stats
+    && sccache --show-stats \
+    && { grep -oE "(ERROR|WARN).{0,160}" /tmp/sccache-error.log 2>/dev/null | sed -E 's/[0-9a-f]{16,}/<hash>/g' | sort | uniq -c | sort -rn | head -8 || true; }
 
 # Split debug info into a separate file, then strip the binary.
 # The .debug file can be extracted as a CI artifact for production debugging.
