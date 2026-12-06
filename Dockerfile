@@ -156,7 +156,9 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     # server would exit mid-step and later compiles would bypass the cache.
     # backend/.cargo/config.toml turns incremental on for every profile; sccache refuses to cache
     # incremental compiles, and the target dir starts empty here, so it gains nothing.
-    && export SCCACHE_IDLE_TIMEOUT=0 SCCACHE_LOG=warn SCCACHE_ERROR_LOG=/tmp/sccache-error.log CARGO_INCREMENTAL=0 \
+    # Incremental also meant 256 codegen units; at release's default 16, the `windmill` bin's
+    # units are big enough to OOM a 16 GB runner, so keep 256.
+    && export SCCACHE_IDLE_TIMEOUT=0 SCCACHE_LOG=warn SCCACHE_ERROR_LOG=/tmp/sccache-error.log CARGO_INCREMENTAL=0 CARGO_PROFILE_RELEASE_CODEGEN_UNITS=256 \
     && CARGO_NET_GIT_FETCH_WITH_CLI=true cargo build --release --features "$features" \
     && sccache --show-stats \
     && { grep -oE "(ERROR|WARN).{0,160}" /tmp/sccache-error.log 2>/dev/null | sed -E 's/[0-9a-f]{16,}/<hash>/g' | sort | uniq -c | sort -rn | head -8 || true; }
