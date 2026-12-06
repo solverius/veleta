@@ -43,8 +43,16 @@ RUN apt-get -y update \
 RUN rustup component add rustfmt
 
 RUN CARGO_NET_GIT_FETCH_WITH_CLI=true cargo install cargo-chef --version 0.1.68
-RUN cargo install sccache --version ^0.8
+# sccache >= 0.10 speaks the Actions cache service v2, the only one GitHub still serves.
+ARG SCCACHE_VERSION=v0.20.1
+ARG SCCACHE_SHA256=c9f6c5a3ae84d9da0956b28c357a365827bda33f3383647fc0b67484c74a5ea9
+RUN curl -fsSL -o /tmp/sccache.tgz "https://github.com/mozilla/sccache/releases/download/${SCCACHE_VERSION}/sccache-${SCCACHE_VERSION}-x86_64-unknown-linux-musl.tar.gz" \
+    && echo "${SCCACHE_SHA256}  /tmp/sccache.tgz" | sha256sum -c - \
+    && tar -xzf /tmp/sccache.tgz -C /tmp \
+    && install -m 0755 "/tmp/sccache-${SCCACHE_VERSION}-x86_64-unknown-linux-musl/sccache" /usr/local/bin/sccache \
+    && rm -rf /tmp/sccache*
 ENV RUSTC_WRAPPER=sccache SCCACHE_DIR=/backend/sccache
+COPY docker/veleta-sccache-env.sh /usr/local/bin/veleta-sccache-env.sh
 
 WORKDIR /windmill
 
@@ -124,7 +132,11 @@ RUN apt-get update && apt-get install -y libxml2-dev=2.12.* libxmlsec1-dev=1.2.*
 
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=$SCCACHE_DIR,sharing=locked \
-    CARGO_NET_GIT_FETCH_WITH_CLI=true RUST_BACKTRACE=1 cargo chef cook --release --features "$features" --recipe-path recipe.json
+    --mount=type=secret,id=actions_runtime_token \
+    --mount=type=secret,id=actions_results_url \
+    . /usr/local/bin/veleta-sccache-env.sh \
+    && CARGO_NET_GIT_FETCH_WITH_CLI=true RUST_BACKTRACE=1 cargo chef cook --release --features "$features" --recipe-path recipe.json \
+    && sccache --show-stats
 
 COPY ./openflow.openapi.yaml /openflow.openapi.yaml
 COPY ./backend ./
@@ -137,7 +149,11 @@ COPY .git/ .git/
 
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
     --mount=type=cache,target=$SCCACHE_DIR,sharing=locked \
-    CARGO_NET_GIT_FETCH_WITH_CLI=true cargo build --release --features "$features"
+    --mount=type=secret,id=actions_runtime_token \
+    --mount=type=secret,id=actions_results_url \
+    . /usr/local/bin/veleta-sccache-env.sh \
+    && CARGO_NET_GIT_FETCH_WITH_CLI=true cargo build --release --features "$features" \
+    && sccache --show-stats
 
 # Split debug info into a separate file, then strip the binary.
 # The .debug file can be extracted as a CI artifact for production debugging.
