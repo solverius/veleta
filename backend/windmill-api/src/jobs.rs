@@ -8394,7 +8394,9 @@ pub async fn restart_flow(
             "Restarting at a step nested inside a container is not supported yet; restart at the top-level step instead".to_string(),
         ));
     }
-    if body.failed_only && body.branch_or_iteration_n.is_some() {
+    // The run page's restart button always sends `branch_or_iteration_n: 0`, which the queue
+    // reads as "the whole step", so only an explicit iteration n >= 1 conflicts with failed_only.
+    if body.failed_only && body.branch_or_iteration_n.unwrap_or(0) != 0 {
         return Err(Error::BadRequest(
             "failed_only cannot be combined with an iteration to restart at".to_string(),
         ));

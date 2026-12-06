@@ -16,6 +16,17 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          # GIT_VERSION is `git describe --tags`: without history and tags it is the bare sha,
+          # which no worker version parses, so every min-version feature gate reads as unmet.
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Verify the build version is a release tag
+        run: |
+          v=$(git describe --tags --always)
+          echo "GIT_VERSION=$v"
+          echo "$v" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+' || { echo "::error::git describe gave '$v', not a vX.Y.Z tag"; exit 1; }
 
       - name: Free disk space
         run: |
