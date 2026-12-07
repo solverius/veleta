@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte'
-	import { resolveTheme } from './componentsPanel/themeUtils'
 	import type { App } from '../types'
 
 	interface Props {
@@ -51,9 +50,18 @@
 		const theme = value?.theme
 		const ws = workspace
 		let cancelled = false
-		resolveTheme(theme, ws).then((css) => {
-			if (!cancelled) themeEl = setStyle(themeEl, 'theme', css)
-		})
+		if (!theme) {
+			themeEl = setStyle(themeEl, 'theme', '')
+			return
+		}
+		// Lazy: the public app routes must not statically load the generated client
+		// (`assertLeanPublicAppRoutes` in vite.config.js fails the build), and themeUtils does.
+		import('./componentsPanel/themeUtils')
+			.then(({ resolveTheme }) => resolveTheme(theme, ws))
+			.then((css) => {
+				if (!cancelled) themeEl = setStyle(themeEl, 'theme', css ?? '')
+			})
+			.catch((e) => console.error('Could not load the app theme', e))
 		return () => {
 			cancelled = true
 		}
