@@ -4,8 +4,8 @@ use sqlx::{Pool, Postgres};
 
 use windmill_test_utils::*;
 
-const ERROR_HANDLER_EMAIL: &str = "error_handler@windmill.dev";
-const SUCCESS_HANDLER_EMAIL: &str = "success_handler@windmill.dev";
+const ERROR_HANDLER_EMAIL: &str = "error_handler@example.com";
+const SUCCESS_HANDLER_EMAIL: &str = "success_handler@example.com";
 
 /// Every test seeds `f/test/error_handler` or `f/test/success_handler` with a different hash,
 /// each in its own database, while the deployed-script caches are process-global and keyed by

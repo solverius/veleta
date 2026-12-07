@@ -16,7 +16,7 @@ All scripts assume:
 
 - A local Windmill backend running at `http://localhost:8000` (see top-level
   `AGENTS.md` for `cargo run` / `npm run dev`).
-- Default super-admin credentials `admin@windmill.dev` / `changeme`.
+- Default super-admin credentials `admin@example.com` / `changeme`.
 - `bun` and `python3` are installed and on `PATH`. No `wmill` install
   required — the scripts invoke `cli/src/main.ts` via `bun run` directly.
   `python3` is used only to build correctly-escaped JSON request bodies.
@@ -33,14 +33,14 @@ explicit flags, but bear it in mind.
 ./fixtures/load.sh
 ```
 
-Logs in as `admin@windmill.dev`, creates a new workspace with a random id
+Logs in as `admin@example.com`, creates a new workspace with a random id
 (`fixture-<8 hex chars>`), and pushes `fixtures/cli-sync/` into it via
 `wmill sync push`. Prints the workspace id at the end so you can open it in
 the UI.
 
 Flags:
 - `--base-url <url>` (default `http://localhost:8000`)
-- `--email <email>` (default `admin@windmill.dev`)
+- `--email <email>` (default `admin@example.com`)
 - `--password <pwd>` (default `changeme`) — prefer `WMILL_PASSWORD=<pwd>` env
   var when using a real password, since `--password` ends up in `ps` /
   shell history.

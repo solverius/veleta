@@ -49,7 +49,7 @@ async fn test_raw_apps_list_filters_by_token_scope(db: Pool<Postgres>) -> anyhow
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, scopes)
          VALUES (encode(sha256('SCOPED_TOKEN'::bytea), 'hex'), 'SCOPED_TOK', 'SCOPED_TOKEN',
-                 'test@windmill.dev', 'scoped', ARRAY['raw_apps:read:u/test-user/*'])",
+                 'test@example.com', 'scoped', ARRAY['raw_apps:read:u/test-user/*'])",
     )
     .execute(&db)
     .await?;

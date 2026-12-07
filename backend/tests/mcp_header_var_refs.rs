@@ -84,7 +84,7 @@ async fn test_mcp_header_var_ref_requires_variable_scope(db: Pool<Postgres>) -> 
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin, scopes)
          VALUES (encode(sha256('RES_ONLY_TOKEN'::bytea), 'hex'), 'RES_ONLY_T', 'RES_ONLY_TOKEN',
-                 'test@windmill.dev', 'resources only', false, '{resources:read}')",
+                 'test@example.com', 'resources only', false, '{resources:read}')",
     )
     .execute(&db)
     .await?;
@@ -120,7 +120,7 @@ async fn test_mcp_header_var_ref_requires_variable_scope(db: Pool<Postgres>) -> 
         sqlx::query(
             "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin, scopes)
              VALUES (encode(sha256($1::bytea), 'hex'), left($1, 10), $1,
-                     'test@windmill.dev', 'scoped', false, ARRAY[$2])",
+                     'test@example.com', 'scoped', false, ARRAY[$2])",
         )
         .bind(token)
         .bind(scope)

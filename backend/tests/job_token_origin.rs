@@ -13,7 +13,7 @@ async fn get_job_names_the_token_that_started_it(db: Pool<Postgres>) -> anyhow::
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin, workspace_id)
          VALUES (encode(sha256('CIBOT_TOKEN_SECRET'::bytea), 'hex'), 'CIBOT_TOKE', 'CIBOT_TOKEN_SECRET',
-                 'test@windmill.dev', 'ci bot', false, 'test-workspace')",
+                 'test@example.com', 'ci bot', false, 'test-workspace')",
     )
     .execute(&db)
     .await?;

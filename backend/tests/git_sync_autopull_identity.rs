@@ -39,7 +39,7 @@ fn identity(username: &str) -> (String, String, Option<String>) {
     (
         username.to_string(),
         format!("u/{username}"),
-        Some(format!("{username}@windmill.dev")),
+        Some(format!("{username}@example.com")),
     )
 }
 
@@ -62,7 +62,7 @@ async fn pull_runs_as_the_admin_who_enabled_it(db: Pool<Postgres>) -> anyhow::Re
     let job = reconcile_and_enqueue_pull(
         &db,
         PARENT,
-        &repo_enabled_by("alice@windmill.dev"),
+        &repo_enabled_by("alice@example.com"),
         "main",
         "abc123",
         None,
@@ -81,7 +81,7 @@ async fn pull_runs_as_the_admin_who_enabled_it(db: Pool<Postgres>) -> anyhow::Re
 async fn pull_fails_on_the_status_once_the_enabling_admin_is_revoked(
     db: Pool<Postgres>,
 ) -> anyhow::Result<()> {
-    for email in ["bob@windmill.dev", "dora@windmill.dev"] {
+    for email in ["bob@example.com", "dora@example.com"] {
         let job = reconcile_and_enqueue_pull(
             &db,
             PARENT,
@@ -113,7 +113,7 @@ async fn fork_pull_runs_as_the_parent_admin_added_to_the_fork(
     let (is_admin, in_all): (bool, bool) = sqlx::query_as(
         "SELECT u.is_admin, EXISTS (SELECT 1 FROM usr_to_group g \
              WHERE g.workspace_id = u.workspace_id AND g.usr = u.username AND g.group_ = 'all') \
-         FROM usr u WHERE u.workspace_id = $1 AND u.email = 'alice@windmill.dev'",
+         FROM usr u WHERE u.workspace_id = $1 AND u.email = 'alice@example.com'",
     )
     .bind(FORK)
     .fetch_one(&db)
@@ -126,7 +126,7 @@ async fn fork_pull_runs_as_the_parent_admin_added_to_the_fork(
 
     let grants: i64 = sqlx::query_scalar(
         "SELECT count(*) FROM audit_partitioned WHERE workspace_id = $1 \
-         AND operation = 'users.git_sync_fork_add' AND resource = 'alice@windmill.dev'",
+         AND operation = 'users.git_sync_fork_add' AND resource = 'alice@example.com'",
     )
     .bind(FORK)
     .fetch_one(&db)
@@ -145,7 +145,7 @@ async fn a_non_member_superadmin_runs_the_pull_only_under_an_unclaimed_username(
     let job = reconcile_and_enqueue_pull(
         &db,
         PARENT,
-        &repo_enabled_by("sam@windmill.dev"),
+        &repo_enabled_by("sam@example.com"),
         "main",
         "abc123",
         None,
@@ -157,7 +157,7 @@ async fn a_non_member_superadmin_runs_the_pull_only_under_an_unclaimed_username(
     let job = reconcile_and_enqueue_pull(
         &db,
         PARENT,
-        &repo_enabled_by("sue@windmill.dev"),
+        &repo_enabled_by("sue@example.com"),
         "main",
         "abc123",
         None,
@@ -203,10 +203,10 @@ async fn unstamped_pull_without_admins_runs_as_a_superadmin(
         .bind(PARENT)
         .execute(&db)
         .await?;
-    sqlx::query("UPDATE password SET disabled = true WHERE email = 'admin@windmill.dev'")
+    sqlx::query("UPDATE password SET disabled = true WHERE email = 'admin@example.com'")
         .execute(&db)
         .await?;
-    let mut repo = repo_enabled_by("alice@windmill.dev");
+    let mut repo = repo_enabled_by("alice@example.com");
     repo.auto_pull.as_mut().unwrap().enabled_by = None;
 
     let job = reconcile_and_enqueue_pull(&db, PARENT, &repo, "main", "abc123", None).await?;

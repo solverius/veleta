@@ -130,7 +130,7 @@ pytest test_basic_completion.py::TestBasicCompletion::test_simple_prompt[openai]
 ### Tests fail with authentication error
 
 Make sure Windmill is running and you can login with the default credentials:
-- Email: `admin@windmill.dev`
+- Email: `admin@example.com`
 - Password: `changeme`
 
 ### Tests skip due to missing API keys

@@ -17,10 +17,10 @@ async fn private_share_is_for_members_and_public_share_for_anyone(
     initialize_tracing().await;
     sqlx::raw_sql(
         "INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-             VALUES ('outsider@windmill.dev', 'not-a-real-hash', 'password', false, true, 'Outsider');
+             VALUES ('outsider@example.com', 'not-a-real-hash', 'password', false, true, 'Outsider');
          INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
              VALUES (encode(sha256('OUTSIDER_TOKEN'::bytea), 'hex'), 'OUTSIDER_T', 'OUTSIDER_TOKEN',
-                     'outsider@windmill.dev', 'outsider token', false);",
+                     'outsider@example.com', 'outsider token', false);",
     )
     .execute(&db)
     .await?;

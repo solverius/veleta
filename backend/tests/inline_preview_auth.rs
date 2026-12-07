@@ -69,7 +69,7 @@ fn datatable_query_body() -> serde_json::Value {
 /// issues it when the operator runs a deployed script.
 async fn operator_job_token(job_id: uuid::Uuid) -> String {
     let authed = Authed {
-        email: "operator@windmill.dev".to_string(),
+        email: "operator@example.com".to_string(),
         username: "operator-user".to_string(),
         is_admin: false,
         is_operator: true,

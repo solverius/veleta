@@ -5,26 +5,26 @@
 -- arbitrary-code app preview path (`force_viewer_static_fields` + `raw_code`).
 
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-    VALUES ('operator@windmill.dev', 'not-a-real-hash', 'password', false, true, 'Operator User');
+    VALUES ('operator@example.com', 'not-a-real-hash', 'password', false, true, 'Operator User');
 
 INSERT INTO usr(workspace_id, email, username, is_admin, operator, role) VALUES
-	('test-workspace', 'operator@windmill.dev', 'operator-user', false, true, 'Operator');
+	('test-workspace', 'operator@example.com', 'operator-user', false, true, 'Operator');
 
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin) VALUES
-	(encode(sha256('OPERATOR_TOKEN'::bytea), 'hex'), 'OPERATOR_T', 'OPERATOR_TOKEN', 'operator@windmill.dev', 'operator token', false);
+	(encode(sha256('OPERATOR_TOKEN'::bytea), 'hex'), 'OPERATOR_T', 'OPERATOR_TOKEN', 'operator@example.com', 'operator token', false);
 
 -- A non-operator token scoped to `apps:run` but NOT `jobs:run`. It can reach
 -- the `apps_u/execute_component` route (route maps to the `apps` scope domain)
 -- but must not be able to enqueue arbitrary preview `raw_code`.
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin, scopes) VALUES
-	(encode(sha256('APPS_RUN_TOKEN'::bytea), 'hex'), 'APPS_RUN_T', 'APPS_RUN_TOKEN', 'test2@windmill.dev', 'apps:run scoped token', false, '{apps:run}');
+	(encode(sha256('APPS_RUN_TOKEN'::bytea), 'hex'), 'APPS_RUN_T', 'APPS_RUN_TOKEN', 'test2@example.com', 'apps:run scoped token', false, '{apps:run}');
 
 -- Path-qualified app scopes, as the token scope picker mints them. Both must be
 -- confined to `u/test-user/vapp` on the execution route (`apps:write` covers run
 -- for the same app, never for another one).
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin, scopes) VALUES
-	(encode(sha256('APPS_RUN_VAPP_TOKEN'::bytea), 'hex'), 'APPS_RUN_V', 'APPS_RUN_VAPP_TOKEN', 'test2@windmill.dev', 'apps:run path-scoped token', false, '{apps:run:u/test-user/vapp}'),
-	(encode(sha256('APPS_WRITE_VAPP_TOKEN'::bytea), 'hex'), 'APPS_WRIT_', 'APPS_WRITE_VAPP_TOKEN', 'test2@windmill.dev', 'apps:write path-scoped token', false, '{apps:write:u/test-user/vapp}');
+	(encode(sha256('APPS_RUN_VAPP_TOKEN'::bytea), 'hex'), 'APPS_RUN_V', 'APPS_RUN_VAPP_TOKEN', 'test2@example.com', 'apps:run path-scoped token', false, '{apps:run:u/test-user/vapp}'),
+	(encode(sha256('APPS_WRITE_VAPP_TOKEN'::bytea), 'hex'), 'APPS_WRIT_', 'APPS_WRITE_VAPP_TOKEN', 'test2@example.com', 'apps:write path-scoped token', false, '{apps:write:u/test-user/vapp}');
 
 -- A private app owned by `test-user` with a persisted inline script. Used to
 -- assert that `test-user-2` cannot preview-execute another app's app_script id.

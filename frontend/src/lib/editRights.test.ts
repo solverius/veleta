@@ -6,7 +6,7 @@ import { canEditItem, roleCanAuthor, roleCanDraft } from './editRights'
 
 function user(overrides: Partial<UserExt>): UserExt {
 	return {
-		email: 'op@windmill.dev',
+		email: 'op@example.com',
 		username: 'op',
 		name: 'op',
 		is_admin: false,

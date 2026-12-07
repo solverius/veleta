@@ -439,7 +439,7 @@ mod suspend_resume {
             path: Some("u/test-user-2/test_approval".to_string()),
             restarted_from: None,
         })
-        .push_as(&db, "test-user-2", "test2@windmill.dev")
+        .push_as(&db, "test-user-2", "test2@example.com")
         .await;
 
         let queue = listen_for_queue(&db).await;
@@ -462,7 +462,7 @@ mod suspend_resume {
                     "u/test-user-2",
                     "test-token",
                     100,
-                    "test2@windmill.dev",
+                    "test2@example.com",
                     &windmill_test_utils::queued_job_id(&db).await,
                     None,
                     None,
@@ -549,7 +549,7 @@ mod suspend_resume {
             path: Some("u/test-user-2/test_ui_resume".to_string()),
             restarted_from: None,
         })
-        .push_as(&db, "test-user-2", "test2@windmill.dev")
+        .push_as(&db, "test-user-2", "test2@example.com")
         .await;
 
         let queue = listen_for_queue(&db).await;
@@ -568,7 +568,7 @@ mod suspend_resume {
                     "u/test-user-2",
                     "test-token",
                     100,
-                    "test2@windmill.dev",
+                    "test2@example.com",
                     &windmill_test_utils::queued_job_id(&db).await,
                     None,
                     None,
@@ -651,7 +651,7 @@ mod suspend_resume {
             path: Some("f/system/test_persist".to_string()),
             restarted_from: None,
         })
-        .push_as(&db, "test-user-2", "test2@windmill.dev")
+        .push_as(&db, "test-user-2", "test2@example.com")
         .await;
 
         let queue = listen_for_queue(&db).await;
@@ -670,7 +670,7 @@ mod suspend_resume {
                     "u/test-user-2",
                     "test-token",
                     100,
-                    "test2@windmill.dev",
+                    "test2@example.com",
                     &windmill_test_utils::queued_job_id(&db).await,
                     None,
                     None,
@@ -753,7 +753,7 @@ mod suspend_resume {
             path: Some("u/test-user-2/test_approval_allowed".to_string()),
             restarted_from: None,
         })
-        .push_as(&db, "test-user-2", "test2@windmill.dev")
+        .push_as(&db, "test-user-2", "test2@example.com")
         .await;
 
         let queue = listen_for_queue(&db).await;
@@ -774,7 +774,7 @@ mod suspend_resume {
                     "u/test-user-2",
                     "test-token",
                     100,
-                    "test2@windmill.dev",
+                    "test2@example.com",
                     &windmill_test_utils::queued_job_id(&db).await,
                     None,
                     None,
@@ -859,7 +859,7 @@ mod suspend_resume {
             path: Some("u/test-user-2/test_approval_by_other".to_string()),
             restarted_from: None,
         })
-        .push_as(&db, "test-user-2", "test2@windmill.dev")
+        .push_as(&db, "test-user-2", "test2@example.com")
         .await;
 
         let queue = listen_for_queue(&db).await;
@@ -881,7 +881,7 @@ mod suspend_resume {
                     "u/test-user",
                     "test-token",
                     100,
-                    "test@windmill.dev",
+                    "test@example.com",
                     &windmill_test_utils::queued_job_id(&db).await,
                     None,
                     None,

@@ -545,7 +545,7 @@ export class EphemeralBackend {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          email: "admin@windmill.dev",
+          email: "admin@example.com",
           password: "changeme",
         }),
       });

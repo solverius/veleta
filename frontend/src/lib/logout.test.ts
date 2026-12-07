@@ -42,7 +42,7 @@ describe('clearUser', () => {
 	// Logging out while impersonating must not leave the impersonator's own token behind.
 	it('drops the impersonation token backup', async () => {
 		sessionStorage.setItem('pre_impersonation_token', 'a-token')
-		sessionStorage.setItem('pre_impersonation_email', 'admin@windmill.dev')
+		sessionStorage.setItem('pre_impersonation_email', 'admin@example.com')
 
 		await clearUser()
 

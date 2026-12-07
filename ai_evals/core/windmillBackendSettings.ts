@@ -14,7 +14,7 @@ export function resolveWindmillBackendSettings(): WindmillBackendSettings {
         process.env.REMOTE ??
         "http://127.0.0.1:8000",
     ),
-    email: process.env.WMILL_AI_EVAL_BACKEND_EMAIL ?? "admin@windmill.dev",
+    email: process.env.WMILL_AI_EVAL_BACKEND_EMAIL ?? "admin@example.com",
     password: process.env.WMILL_AI_EVAL_BACKEND_PASSWORD ?? "changeme",
     workspaceOverride: sanitizeOptionalWorkspaceId(
       process.env.WMILL_AI_EVAL_BACKEND_WORKSPACE,

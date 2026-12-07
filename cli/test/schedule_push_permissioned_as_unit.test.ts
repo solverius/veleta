@@ -53,7 +53,7 @@ mockServices({
     updateScheduleCalls.push(a);
   },
   whoami: async () => ({
-    email: "deployer@windmill.dev",
+    email: "deployer@example.com",
     username: "deployer",
     is_admin: true,
     groups: [],

@@ -57,7 +57,7 @@ async fn test_token_rights_are_opt_in(db: Pool<Postgres>) -> anyhow::Result<()> 
     // A JWT minted from such a token (the AI session tools mint one per call) keeps the caps.
     let caller_jwt = create_jwt_token_withholding(
         Authed {
-            email: "test@windmill.dev".to_string(),
+            email: "test@example.com".to_string(),
             username: "test-user".to_string(),
             is_admin: false,
             is_operator: false,

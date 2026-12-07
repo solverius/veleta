@@ -24,7 +24,7 @@ async fn test_fork_adds_parent_admins_and_developers(db: Pool<Postgres>) -> anyh
     .await?;
     sqlx::query(
         "INSERT INTO usr (workspace_id, email, username, is_admin, added_via)
-         VALUES ('test-workspace', 'test4@windmill.dev', 'test-user-4', false,
+         VALUES ('test-workspace', 'test4@example.com', 'test-user-4', false,
                  '{\"source\": \"instance_group\", \"group\": \"devs\"}')",
     )
     .execute(&db)
@@ -91,9 +91,9 @@ async fn test_fork_carries_role_and_mapping(db: Pool<Postgres>) -> anyhow::Resul
          INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
              ('rf-ws', 'all', 'All users', '{}');
          INSERT INTO usr (workspace_id, email, username, is_admin, operator, role) VALUES
-             ('rf-ws', 'test@windmill.dev', 'test-user', true, false, 'Admin'),
-             ('rf-ws', 'test2@windmill.dev', 'test-user-2', false, true, 'User'),
-             ('rf-ws', 'test3@windmill.dev', 'test-user-3', false, false, 'User')",
+             ('rf-ws', 'test@example.com', 'test-user', true, false, 'Admin'),
+             ('rf-ws', 'test2@example.com', 'test-user-2', false, true, 'User'),
+             ('rf-ws', 'test3@example.com', 'test-user-3', false, false, 'User')",
     )
     .execute(&db)
     .await?;
@@ -167,7 +167,7 @@ async fn test_fork_carries_role_and_mapping(db: Pool<Postgres>) -> anyhow::Resul
             server.addr.port()
         ))
         .header("Authorization", "Bearer SECRET_TOKEN_2")
-        .json(&json!({ "email": "test3@windmill.dev", "is_admin": false, "operator": false }))
+        .json(&json!({ "email": "test3@example.com", "is_admin": false, "operator": false }))
         .send()
         .await?;
     let (status, text) = (resp.status(), resp.text().await?);

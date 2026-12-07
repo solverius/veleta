@@ -27,7 +27,7 @@ async fn set_max(db: &Pool<Postgres>, value: serde_json::Value) {
     .unwrap();
 }
 
-/// Mints as `test2@windmill.dev`, a plain member of `test-workspace`.
+/// Mints as `test2@example.com`, a plain member of `test-workspace`.
 async fn create_token(port: u16, body: serde_json::Value) -> reqwest::Response {
     client()
         .post(format!("http://localhost:{port}/api/users/tokens/create"))
@@ -146,7 +146,7 @@ async fn test_max_token_expiration_days_shortens_user_tokens(
             "http://localhost:{port}/api/users/tokens/impersonate"
         ))
         .header("Authorization", "Bearer SECRET_TOKEN")
-        .json(&json!({ "label": "impersonated", "impersonate_email": "test3@windmill.dev" }))
+        .json(&json!({ "label": "impersonated", "impersonate_email": "test3@example.com" }))
         .send()
         .await?;
     assert_eq!(resp.status(), 201);
@@ -168,7 +168,7 @@ async fn test_service_accounts_are_exempt(db: Pool<Postgres>) -> anyhow::Result<
     // The same email is a service account in one workspace and an ordinary user in another.
     sqlx::query(
         "UPDATE usr SET is_service_account = true
-         WHERE email = 'test2@windmill.dev' AND workspace_id = 'test-workspace'",
+         WHERE email = 'test2@example.com' AND workspace_id = 'test-workspace'",
     )
     .execute(&db)
     .await?;
@@ -180,7 +180,7 @@ async fn test_service_accounts_are_exempt(db: Pool<Postgres>) -> anyhow::Result<
         .await?;
     sqlx::query(
         "INSERT INTO usr (workspace_id, email, username, is_admin, role)
-         VALUES ('other', 'test2@windmill.dev', 'test-user-2', false, 'User')",
+         VALUES ('other', 'test2@example.com', 'test-user-2', false, 'User')",
     )
     .execute(&db)
     .await?;
@@ -226,7 +226,7 @@ async fn test_service_accounts_are_exempt(db: Pool<Postgres>) -> anyhow::Result<
             "http://localhost:{port}/api/users/tokens/impersonate"
         ))
         .header("Authorization", "Bearer SECRET_TOKEN")
-        .json(&json!({ "label": "impersonated service account", "impersonate_email": "test2@windmill.dev" }))
+        .json(&json!({ "label": "impersonated service account", "impersonate_email": "test2@example.com" }))
         .send()
         .await?;
     assert_eq!(resp.status(), 201);

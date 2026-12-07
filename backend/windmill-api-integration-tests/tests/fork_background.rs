@@ -108,7 +108,7 @@ async fn test_fork_created_in_background(db: Pool<Postgres>) -> anyhow::Result<(
     sqlx::query(
         "INSERT INTO workspace_fork_creation
              (fork_workspace_id, parent_workspace_id, created_by, creation_id, heartbeat_at)
-         VALUES ('wm-fork-gone', 'test-workspace', 'test@windmill.dev', $1::uuid,
+         VALUES ('wm-fork-gone', 'test-workspace', 'test@example.com', $1::uuid,
                  now() - interval '2 minutes')",
     )
     .bind(abandoned)

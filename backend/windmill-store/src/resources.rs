@@ -1319,7 +1319,7 @@ async fn create_resource(
         .await?;
         if nb_resources.unwrap_or(0) >= 10000 {
             return Err(Error::BadRequest(
-                    "You have reached the maximum number of resources (10000) on cloud. Check your usage in Workspace Settings > General > Cloud Quotas. Contact support@windmill.dev to increase the limit"
+                    "You have reached the maximum number of resources (10000) on cloud. Check your usage in Workspace Settings > General > Cloud Quotas. Contact support@example.com to increase the limit"
                         .to_string(),
                 ));
         }
@@ -5219,7 +5219,7 @@ mod tests {
     async fn test_transform_json_value_mutual_resource_recursion_terminates(pool: DB) {
         let w_id = format!("dostest{}", Uuid::new_v4().simple());
 
-        sqlx::query("INSERT INTO workspace (id, name, owner) VALUES ($1, $1, 'test@windmill.dev')")
+        sqlx::query("INSERT INTO workspace (id, name, owner) VALUES ($1, $1, 'test@example.com')")
             .bind(&w_id)
             .execute(&pool)
             .await

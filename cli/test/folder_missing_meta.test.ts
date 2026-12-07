@@ -233,7 +233,7 @@ describe("folder push", () => {
       await mkdir(join(tempDir, "f", folderName), { recursive: true });
       await writeFile(
         join(tempDir, "f", folderName, "folder.meta.yaml"),
-        `summary: "pushed"\ndisplay_name: "${folderName}"\nowners:\n  - "admin@windmill.dev"\nextra_perms: {}\n`,
+        `summary: "pushed"\ndisplay_name: "${folderName}"\nowners:\n  - "admin@example.com"\nextra_perms: {}\n`,
         "utf-8"
       );
 

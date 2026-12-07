@@ -417,7 +417,7 @@ mod tests {
         let w = "w";
         let path = "u/test/conn";
         sqlx::query(
-            "INSERT INTO workspace (id, name, owner) VALUES ('w', 'w', 'test@windmill.dev')",
+            "INSERT INTO workspace (id, name, owner) VALUES ('w', 'w', 'test@example.com')",
         )
         .execute(&db)
         .await

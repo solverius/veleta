@@ -3948,7 +3948,7 @@ export async function pull(
       gitSyncDeployPush({
         items: deployItems,
         authorName: process.env["WM_USERNAME"] || "windmill",
-        authorEmail: process.env["WM_EMAIL"] || "windmill@windmill.dev",
+        authorEmail: process.env["WM_EMAIL"] || "windmill@example.com",
         committerName: opts.gitCommitterName,
         committerEmail: opts.gitCommitterEmail,
         onlyCreateBranch: true,

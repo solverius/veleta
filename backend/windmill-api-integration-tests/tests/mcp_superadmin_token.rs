@@ -149,7 +149,7 @@ async fn test_mcp_token_super_admin_is_opt_in(db: Pool<Postgres>) -> anyhow::Res
         "nor one that withholds them: an older server would mint it with them during an upgrade"
     );
 
-    http.post(format!("{base}/users/update/test@windmill.dev"))
+    http.post(format!("{base}/users/update/test@example.com"))
         .bearer_auth("SECRET_TOKEN")
         .json(&json!({ "is_super_admin": true }))
         .send()

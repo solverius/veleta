@@ -27,7 +27,7 @@ mod schedule_push {
             is_flow: false,
             args: None,
             extra_perms: serde_json::json!({}),
-            email: "test@windmill.dev".to_string(),
+            email: "test@example.com".to_string(),
             permissioned_as: "u/test-user".to_string(),
             error: None,
             on_failure: None,
@@ -57,7 +57,7 @@ mod schedule_push {
 
     fn make_authed() -> Authed {
         Authed {
-            email: "test@windmill.dev".to_string(),
+            email: "test@example.com".to_string(),
             username: "test-user".to_string(),
             is_admin: true,
             is_operator: false,
@@ -213,7 +213,7 @@ mod schedule_push {
         )
         .fetch_one(&db)
         .await?;
-        assert_eq!(email, "obo@windmill.dev");
+        assert_eq!(email, "obo@example.com");
         Ok(())
     }
 
@@ -240,7 +240,7 @@ mod schedule_push {
         )
         .fetch_one(&db)
         .await?;
-        assert_eq!(email, "obo@windmill.dev");
+        assert_eq!(email, "obo@example.com");
         Ok(())
     }
 
@@ -715,7 +715,7 @@ mod schedule_push {
         )
         .fetch_one(&db)
         .await?;
-        assert_eq!(email, "obo@windmill.dev");
+        assert_eq!(email, "obo@example.com");
         Ok(())
     }
 
@@ -728,7 +728,7 @@ mod schedule_push {
     async fn test_handle_push_failure_disables_schedule(db: Pool<Postgres>) -> anyhow::Result<()> {
         sqlx::query(
             "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-             VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+             VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@example.com', '{}', false, false, 'u/test-user')"
         )
         .execute(&db)
         .await?;
@@ -767,7 +767,7 @@ mod schedule_push {
     async fn test_success_atomic_with_commit(db: Pool<Postgres>) -> anyhow::Result<()> {
         sqlx::query(
             "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-             VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+             VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@example.com', '{}', false, false, 'u/test-user')"
         )
         .execute(&db)
         .await?;
@@ -826,7 +826,7 @@ mod schedule_push {
     async fn test_failure_disable_rolls_back_on_drop(db: Pool<Postgres>) -> anyhow::Result<()> {
         sqlx::query(
             "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-             VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+             VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@example.com', '{}', false, false, 'u/test-user')"
         )
         .execute(&db)
         .await?;
@@ -899,7 +899,7 @@ mod schedule_push {
     async fn test_tx_usable_after_failure(db: Pool<Postgres>) -> anyhow::Result<()> {
         sqlx::query(
             "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-             VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+             VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@example.com', '{}', false, false, 'u/test-user')"
         )
         .execute(&db)
         .await?;
@@ -1009,7 +1009,7 @@ mod schedule_push {
     async fn test_push_failure_stores_error_message(db: Pool<Postgres>) -> anyhow::Result<()> {
         sqlx::query(
             "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-             VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+             VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@example.com', '{}', false, false, 'u/test-user')"
         )
         .execute(&db)
         .await?;
@@ -1050,7 +1050,7 @@ mod schedule_push {
     ) -> anyhow::Result<()> {
         sqlx::query(
             "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as, cron_version)
-             VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 9 1 1 * 2020', 'UTC', true, 'f/system/test_script', false, 'test@windmill.dev', '{}', false, false, 'u/test-user', 'v1')"
+             VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 9 1 1 * 2020', 'UTC', true, 'f/system/test_script', false, 'test@example.com', '{}', false, false, 'u/test-user', 'v1')"
         )
         .execute(&db)
         .await?;
@@ -1089,7 +1089,7 @@ mod schedule_push {
     async fn test_disabled_schedule_no_side_effects(db: Pool<Postgres>) -> anyhow::Result<()> {
         sqlx::query(
             "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-             VALUES ('test-workspace', 'f/system/disabled_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', false, 'f/system/test_script', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+             VALUES ('test-workspace', 'f/system/disabled_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', false, 'f/system/test_script', false, 'test@example.com', '{}', false, false, 'u/test-user')"
         )
         .execute(&db)
         .await?;
@@ -1129,7 +1129,7 @@ mod schedule_push {
     async fn test_path_mismatch_no_side_effects(db: Pool<Postgres>) -> anyhow::Result<()> {
         sqlx::query(
             "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-             VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+             VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@example.com', '{}', false, false, 'u/test-user')"
         )
         .execute(&db)
         .await?;
@@ -1191,7 +1191,7 @@ mod schedule_push {
     async fn test_invariant_success_means_tick_committed(db: Pool<Postgres>) -> anyhow::Result<()> {
         sqlx::query(
             "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-             VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+             VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@example.com', '{}', false, false, 'u/test-user')"
         )
         .execute(&db)
         .await?;
@@ -1232,7 +1232,7 @@ mod schedule_push {
     ) -> anyhow::Result<()> {
         sqlx::query(
             "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-             VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+             VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@example.com', '{}', false, false, 'u/test-user')"
         )
         .execute(&db)
         .await?;
@@ -1276,7 +1276,7 @@ mod schedule_push {
     ) -> anyhow::Result<()> {
         sqlx::query(
             "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-             VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+             VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@example.com', '{}', false, false, 'u/test-user')"
         )
         .execute(&db)
         .await?;
@@ -1327,7 +1327,7 @@ mod schedule_push {
         ) -> anyhow::Result<()> {
             sqlx::query(
                 "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-                 VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+                 VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@example.com', '{}', false, false, 'u/test-user')"
             )
             .execute(&db)
             .await?;
@@ -1364,7 +1364,7 @@ mod schedule_push {
         async fn test_failpoint_push_disables(db: Pool<Postgres>) -> anyhow::Result<()> {
             sqlx::query(
                 "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-                 VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+                 VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@example.com', '{}', false, false, 'u/test-user')"
             )
             .execute(&db)
             .await?;
@@ -1403,7 +1403,7 @@ mod schedule_push {
         ) -> anyhow::Result<()> {
             sqlx::query(
                 "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-                 VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+                 VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@example.com', '{}', false, false, 'u/test-user')"
             )
             .execute(&db)
             .await?;
@@ -1442,7 +1442,7 @@ mod schedule_push {
         ) -> anyhow::Result<()> {
             sqlx::query(
                 "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-                 VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+                 VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@example.com', '{}', false, false, 'u/test-user')"
             )
             .execute(&db)
             .await?;
@@ -1473,7 +1473,7 @@ mod schedule_push {
         async fn test_failpoint_disable_failure_rollback(db: Pool<Postgres>) -> anyhow::Result<()> {
             sqlx::query(
                 "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-                 VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+                 VALUES ('test-workspace', 'f/system/bad_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/nonexistent', false, 'test@example.com', '{}', false, false, 'u/test-user')"
             )
             .execute(&db)
             .await?;
@@ -1515,7 +1515,7 @@ mod schedule_push {
         ) -> anyhow::Result<()> {
             sqlx::query(
                 "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-                 VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+                 VALUES ('test-workspace', 'f/system/test_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_script', false, 'test@example.com', '{}', false, false, 'u/test-user')"
             )
             .execute(&db)
             .await?;
@@ -1554,7 +1554,7 @@ mod schedule_push {
         async fn test_failpoint_push_quota_exceeded_flow(db: Pool<Postgres>) -> anyhow::Result<()> {
             sqlx::query(
                 "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-                 VALUES ('test-workspace', 'f/system/flow_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_flow', true, 'test@windmill.dev', '{}', false, false, 'u/test-user')"
+                 VALUES ('test-workspace', 'f/system/flow_schedule', 'test-user', now(), '0 0 */5 * * *', 'UTC', true, 'f/system/test_flow', true, 'test@example.com', '{}', false, false, 'u/test-user')"
             )
             .execute(&db)
             .await?;
@@ -1739,7 +1739,7 @@ mod schedule_push {
             &current,
             &previous,
             "test-user",
-            "test@windmill.dev",
+            "test@example.com",
         )
         .await?;
         tx.commit().await?;
@@ -1770,7 +1770,7 @@ mod schedule_push {
     async fn insert_schedule(db: &Pool<Postgres>, path: &str, script_path: &str, enabled: bool) {
         sqlx::query(
             "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, extra_perms, ws_error_handler_muted, no_flow_overlap, permissioned_as)
-             VALUES ('test-workspace', $1, 'test-user', now(), '0 0 */5 * * *', 'UTC', $3, $2, false, 'test@windmill.dev', '{}', false, true, 'u/test-user')",
+             VALUES ('test-workspace', $1, 'test-user', now(), '0 0 */5 * * *', 'UTC', $3, $2, false, 'test@example.com', '{}', false, true, 'u/test-user')",
         )
         .bind(path)
         .bind(script_path)

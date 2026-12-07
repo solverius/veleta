@@ -4233,7 +4233,7 @@ mod tests {
         let is_admin = false;
         let is_operator = false;
         let authed = crate::db::AuthedRef {
-            email: "alice@windmill.dev",
+            email: "alice@example.com",
             username: "alice",
             is_admin: &is_admin,
             is_operator: &is_operator,
@@ -4272,7 +4272,7 @@ mod tests {
         let is_admin = true;
         let is_operator = false;
         let admin = crate::db::AuthedRef {
-            email: "alice@windmill.dev",
+            email: "alice@example.com",
             username: "alice",
             is_admin: &is_admin,
             is_operator: &is_operator,

@@ -184,7 +184,7 @@ that backend needs:
   SQL tools, and `WMILL_AI_EVAL_DATATABLE_PG_URL` (default
   `postgres://postgres:changeme@localhost:5432/postgres`) naming a Postgres the worker can
   reach, where each datatable fixture gets a scratch database;
-- a superadmin login (the default `admin@windmill.dev`), since it creates and deletes
+- a superadmin login (the default `admin@example.com`), since it creates and deletes
   workspaces. `WMILL_AI_EVAL_BACKEND_WORKSPACE` does not apply to global mode. A CE backend
   allows two workspaces besides `admins`, so attempts past that wait for a free slot;
 - `WMILL_AI_EVAL_DATABASE_URL`, the eval backend's own database, for fixtures whose `user` is
@@ -328,7 +328,7 @@ Supported backend env vars:
 
 - `WMILL_AI_EVAL_BACKEND_VALIDATION=preview`
 - `WMILL_AI_EVAL_BACKEND_URL=http://127.0.0.1:8000`
-- `WMILL_AI_EVAL_BACKEND_EMAIL=admin@windmill.dev`
+- `WMILL_AI_EVAL_BACKEND_EMAIL=admin@example.com`
 - `WMILL_AI_EVAL_BACKEND_PASSWORD=changeme`
 - `WMILL_AI_EVAL_BACKEND_WORKSPACE=integration-tests` to reuse an existing workspace on CE installs with low workspace limits
 

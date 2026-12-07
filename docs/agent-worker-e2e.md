@@ -49,7 +49,7 @@ DATABASE_URL=<this worktree's db> PORT=8420 MODE=server ./target/debug/windmill
 
 ```bash
 TOK=$(curl -s -X POST localhost:8420/api/auth/login -H 'Content-Type: application/json' \
-  -d '{"email":"admin@windmill.dev","password":"changeme"}')
+  -d '{"email":"admin@example.com","password":"changeme"}')
 
 AT=$(curl -s -X POST localhost:8420/api/agent_workers/create_agent_token \
   -H "Authorization: Bearer $TOK" -H 'Content-Type: application/json' \

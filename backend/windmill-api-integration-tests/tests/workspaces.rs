@@ -508,7 +508,7 @@ async fn test_workspace_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
     // --- add_user ---
     let resp = authed(client().post(format!("{base}/add_user")))
         .json(&json!({
-            "email": "newuser@windmill.dev",
+            "email": "newuser@example.com",
             "is_admin": false,
             "operator": false
         }))
@@ -1148,7 +1148,7 @@ async fn test_create_service_account_drops_orphaned_group_memberships(
     .await?;
     sqlx::query(
         "INSERT INTO usr (workspace_id, email, username, is_admin, role)
-         VALUES ('other-workspace', 'other@windmill.dev', 'svc_acct', false, 'User')",
+         VALUES ('other-workspace', 'other@example.com', 'svc_acct', false, 'User')",
     )
     .execute(&db)
     .await?;
@@ -1287,7 +1287,7 @@ async fn test_admin_and_operator_are_exclusive(db: Pool<Postgres>) -> anyhow::Re
     assert_eq!(flags().await?, (false, true));
 
     let resp = authed(client().post(format!("{api}/workspaces/add_user")))
-        .json(&json!({"email": "both@windmill.dev", "is_admin": true, "operator": true}))
+        .json(&json!({"email": "both@example.com", "is_admin": true, "operator": true}))
         .send()
         .await?;
     assert_eq!(resp.status(), 400, "{}", resp.text().await?);
@@ -1400,7 +1400,7 @@ async fn recreated_workspace_id_does_not_inherit_cached_identity(
     db: Pool<Postgres>,
 ) -> anyhow::Result<()> {
     initialize_tracing().await;
-    sqlx::query("UPDATE password SET username = 'test-user-2' WHERE email = 'test2@windmill.dev'")
+    sqlx::query("UPDATE password SET username = 'test-user-2' WHERE email = 'test2@example.com'")
         .execute(&db)
         .await?;
     let server = ApiServer::start(db.clone()).await?;
@@ -1415,7 +1415,7 @@ async fn recreated_workspace_id_does_not_inherit_cached_identity(
                 .await?;
             assert_eq!(resp.status(), 200, "{}", resp.text().await?);
             let resp = authed(client().post(format!("{api}/w/{w_id}/workspaces/add_user")))
-                .json(&json!({"email": "test2@windmill.dev", "is_admin": is_admin, "operator": false}))
+                .json(&json!({"email": "test2@example.com", "is_admin": is_admin, "operator": false}))
                 .send()
                 .await?;
             assert_eq!(resp.status(), 201, "{}", resp.text().await?);

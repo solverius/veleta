@@ -1493,7 +1493,7 @@ pub async fn create_token_internal(
                 .await?;
         if nb_tokens.unwrap_or(0) >= 10000 {
             return Err(Error::BadRequest(
-                "You have reached the maximum number of tokens (10000) on cloud. Contact support@windmill.dev to increase the limit"
+                "You have reached the maximum number of tokens (10000) on cloud. Contact support@example.com to increase the limit"
                     .to_string(),
             ));
         }

@@ -9,4 +9,4 @@ UPDATE
 SET
     first_time_user = true
 WHERE
-    email = 'admin@windmill.dev';
+    email = 'admin@example.com';

@@ -35,7 +35,7 @@ class WindmillClient:
             response = unauth_client.post(
                 "/api/auth/login",
                 json={
-                    "email": "admin@windmill.dev",
+                    "email": "admin@example.com",
                     "password": "changeme",
                 },
             )
@@ -613,7 +613,7 @@ GITEA_HOST_URL = os.environ.get("GITEA_HOST_URL", "http://localhost:3000")
 GITEA_DOCKER_URL = os.environ.get("GITEA_DOCKER_URL", "http://gitea:3000")
 GITEA_ADMIN_USER = "windmill"
 GITEA_ADMIN_PASSWORD = "password123!"
-GITEA_ADMIN_EMAIL = "windmill@windmill.dev"
+GITEA_ADMIN_EMAIL = "windmill@example.com"
 
 
 class GiteaClient:

@@ -997,7 +997,7 @@
 					{#if cloudHosted}
 						<p class="text-xs text-secondary pb-6">
 							To get credentials without the OAuth providers above, send an email at
-							contact@windmill.dev
+							contact@example.com
 						</p>
 					{/if}
 					<div bind:this={fieldsEl} class="space-y-2 {shake ? 'motion-safe:animate-shake' : ''}">

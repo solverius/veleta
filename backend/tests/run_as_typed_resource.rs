@@ -137,7 +137,7 @@ async fn references_resolve_within_the_caller_scopes(db: Pool<Postgres>) -> anyh
         |scopes: &[&str], job_id: Option<Uuid>, key: &'static str, reference: &'static str| {
             let db = db.clone();
             let authed = windmill_api_auth::ApiAuthed {
-                email: "test2@windmill.dev".into(),
+                email: "test2@example.com".into(),
                 username: "test-user-2".into(),
                 scopes: Some(scopes.iter().map(|s| s.to_string()).collect()),
                 job_id,
@@ -145,7 +145,7 @@ async fn references_resolve_within_the_caller_scopes(db: Pool<Postgres>) -> anyh
             };
             async move {
                 let run_as = windmill_common::jobs::OnBehalfOf {
-                    email: "test@windmill.dev".into(),
+                    email: "test@example.com".into(),
                     permissioned_as: "u/test-user".into(),
                 };
                 let mut run_query = windmill_api::jobs::RunJobQuery::default();

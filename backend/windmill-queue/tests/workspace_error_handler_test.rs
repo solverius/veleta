@@ -28,7 +28,7 @@ mod workspace_error_handler {
             permissioned_as: username_to_permissioned_as("test-user"),
             created_by: "test-user".to_string(),
             script_lang: Some(ScriptLang::Deno),
-            permissioned_as_email: "test@windmill.dev".to_string(),
+            permissioned_as_email: "test@example.com".to_string(),
             flow_step_id: None,
             trigger_kind: Some(trigger_kind.into()),
             trigger: None,

@@ -83,14 +83,14 @@ describe('deployDraft preserves on_behalf_of', () => {
 	it('script: forwards the flag when the draft carries an on_behalf_of_email', async () => {
 		vi.mocked(ScriptService.getScriptByPath).mockResolvedValueOnce({
 			hash: 'v1',
-			draft: { path: 'f/admin/send_email', on_behalf_of_email: 'alice@windmill.dev' }
+			draft: { path: 'f/admin/send_email', on_behalf_of_email: 'alice@example.com' }
 		} as any)
 
 		expect(await deployDraft('script', 'f/admin/send_email', 'ws')).toEqual({ success: true })
 		expect(ScriptService.createScript).toHaveBeenCalledWith(
 			expect.objectContaining({
 				requestBody: expect.objectContaining({
-					on_behalf_of_email: 'alice@windmill.dev',
+					on_behalf_of_email: 'alice@example.com',
 					preserve_on_behalf_of: true
 				})
 			})
@@ -113,14 +113,14 @@ describe('deployDraft preserves on_behalf_of', () => {
 
 	it('flow: forwards the flag when the draft carries an on_behalf_of_email', async () => {
 		vi.mocked(FlowService.getFlowByPath).mockResolvedValueOnce({
-			draft: { path: 'f/admin/notify', value: {}, on_behalf_of_email: 'alice@windmill.dev' }
+			draft: { path: 'f/admin/notify', value: {}, on_behalf_of_email: 'alice@example.com' }
 		} as any)
 
 		expect(await deployDraft('flow', 'f/admin/notify', 'ws')).toEqual({ success: true })
 		expect(FlowService.updateFlow).toHaveBeenCalledWith(
 			expect.objectContaining({
 				requestBody: expect.objectContaining({
-					on_behalf_of_email: 'alice@windmill.dev',
+					on_behalf_of_email: 'alice@example.com',
 					preserve_on_behalf_of: true
 				})
 			})

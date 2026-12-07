@@ -7,7 +7,7 @@ use windmill_common::auth::fetch_authed_from_permissioned_as;
 /// stale one would run the new holder's job with the previous holder's instance privileges.
 #[sqlx::test(migrations = "../migrations", fixtures("base"))]
 async fn test_stale_address_cannot_carry_the_previous_holders_privileges(db: Pool<Postgres>) {
-    // `test-user` in the fixture is a superadmin with the address `test@windmill.dev`. Free the
+    // `test-user` in the fixture is a superadmin with the address `test@example.com`. Free the
     // username and hand it to somebody who is not, exactly as an offboard-then-onboard would.
     sqlx::query("DELETE FROM usr WHERE workspace_id = 'test-workspace' AND username = 'test-user'")
         .execute(&db)
@@ -15,14 +15,14 @@ async fn test_stale_address_cannot_carry_the_previous_holders_privileges(db: Poo
         .expect("free the username");
     sqlx::query(
         "INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-         VALUES ('newcomer@windmill.dev', 'x', 'password', false, true, 'Newcomer')",
+         VALUES ('newcomer@example.com', 'x', 'password', false, true, 'Newcomer')",
     )
     .execute(&db)
     .await
     .expect("create the new account");
     sqlx::query(
         "INSERT INTO usr(workspace_id, email, username, is_admin, role)
-         VALUES ('test-workspace', 'newcomer@windmill.dev', 'test-user', false, 'User')",
+         VALUES ('test-workspace', 'newcomer@example.com', 'test-user', false, 'User')",
     )
     .execute(&db)
     .await
@@ -32,7 +32,7 @@ async fn test_stale_address_cannot_carry_the_previous_holders_privileges(db: Poo
     // reassigned username, the address is the one it cached for the previous holder.
     let authed = fetch_authed_from_permissioned_as(
         "u/test-user",
-        "test@windmill.dev",
+        "test@example.com",
         "test-workspace",
         &db,
     )
@@ -40,7 +40,7 @@ async fn test_stale_address_cannot_carry_the_previous_holders_privileges(db: Poo
     .expect("should authenticate the current holder");
 
     assert_eq!(
-        authed.email, "newcomer@windmill.dev",
+        authed.email, "newcomer@example.com",
         "the principal's live address must win over the one supplied"
     );
     assert!(
@@ -62,13 +62,13 @@ async fn test_disabled_member_never_resolves_to_a_same_named_superadmin(db: Pool
     .expect("disable the member");
     sqlx::query(
         "INSERT INTO password(email, password_hash, login_type, super_admin, verified, name, username)
-         VALUES ('other-superadmin@windmill.dev', 'x', 'password', true, true, 'Other', 'test-user-2')",
+         VALUES ('other-superadmin@example.com', 'x', 'password', true, true, 'Other', 'test-user-2')",
     )
     .execute(&db)
     .await
     .expect("create the same-named superadmin");
 
-    for supplied in ["test2@windmill.dev", "other-superadmin@windmill.dev"] {
+    for supplied in ["test2@example.com", "other-superadmin@example.com"] {
         let authed =
             fetch_authed_from_permissioned_as("u/test-user-2", supplied, "test-workspace", &db)
                 .await;

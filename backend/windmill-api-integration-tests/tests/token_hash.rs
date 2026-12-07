@@ -48,7 +48,7 @@ async fn test_hash_consistency(db: Pool<Postgres>) -> anyhow::Result<()> {
 
     // Also verify it matches what's stored in the fixture
     let stored_hash: String = sqlx::query_scalar!(
-        "SELECT token_hash FROM token WHERE email = 'test@windmill.dev' AND label = 'test token'"
+        "SELECT token_hash FROM token WHERE email = 'test@example.com' AND label = 'test token'"
     )
     .fetch_one(&db)
     .await?;
@@ -85,7 +85,7 @@ async fn test_create_token_and_auth(db: Pool<Postgres>) -> anyhow::Result<()> {
         .await?;
     assert_eq!(resp.status(), 200, "newly created token must authenticate");
     let body = resp.json::<serde_json::Value>().await?;
-    assert_eq!(body["email"], "test@windmill.dev");
+    assert_eq!(body["email"], "test@example.com");
 
     // Verify the hash is stored correctly in DB
     let expected_hash = hash_token(&new_token);
@@ -255,7 +255,7 @@ async fn test_plaintext_backward_compat(db: Pool<Postgres>) -> anyhow::Result<()
     .flatten();
     assert_eq!(
         old_style_email.as_deref(),
-        Some("test@windmill.dev"),
+        Some("test@example.com"),
         "old-style WHERE token = $1 must find the token"
     );
 
@@ -269,7 +269,7 @@ async fn test_plaintext_backward_compat(db: Pool<Postgres>) -> anyhow::Result<()
     .flatten();
     assert_eq!(
         new_style_email.as_deref(),
-        Some("test@windmill.dev"),
+        Some("test@example.com"),
         "new-style WHERE token_hash = $1 must also work"
     );
 
@@ -335,7 +335,7 @@ async fn test_rotate_webhook_token(db: Pool<Postgres>) -> anyhow::Result<()> {
 
     sqlx::query!(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin)
-         VALUES ($1, $2, $3, 'test@windmill.dev', 'webhook-test', false)",
+         VALUES ($1, $2, $3, 'test@example.com', 'webhook-test', false)",
         original_hash,
         original_prefix,
         original_token,

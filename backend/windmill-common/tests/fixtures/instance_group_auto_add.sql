@@ -38,7 +38,7 @@ VALUES
     ('bob@example.com', 'hash2', 'password', false, true, 'Bob'),
     ('charlie@example.com', 'hash3', 'password', false, true, 'Charlie'),
     ('dave@example.com', 'hash4', 'password', false, true, 'Dave'),
-    ('admin@windmill.dev', 'hash5', 'password', true, true, 'Admin')
+    ('admin@example.com', 'hash5', 'password', true, true, 'Admin')
 ON CONFLICT DO NOTHING;
 
 -- Add users to instance groups
@@ -54,9 +54,9 @@ ON CONFLICT DO NOTHING;
 -- Create admin user in workspaces for running tests
 INSERT INTO usr (workspace_id, username, email, is_admin, operator)
 VALUES
-    ('ws-with-auto-add', 'admin', 'admin@windmill.dev', true, false),
-    ('ws-no-auto-add', 'admin', 'admin@windmill.dev', true, false),
-    ('ws-multi-group', 'admin', 'admin@windmill.dev', true, false)
+    ('ws-with-auto-add', 'admin', 'admin@example.com', true, false),
+    ('ws-no-auto-add', 'admin', 'admin@example.com', true, false),
+    ('ws-multi-group', 'admin', 'admin@example.com', true, false)
 ON CONFLICT DO NOTHING;
 
 -- Create the 'all' group for each workspace (required for user auto-add)

@@ -715,7 +715,7 @@
 				'/user/logout?rd=' +
 					encodeURIComponent(
 						'/user/login?email=' +
-							encodeURIComponent('admin@windmill.dev') +
+							encodeURIComponent('admin@example.com') +
 							'&password=' +
 							encodeURIComponent('changeme')
 					)
@@ -727,8 +727,8 @@
 				{ossAccountError}
 			</Alert>
 			<span>
-				Click "Continue" to finish setup and log in with the default credentials (admin@windmill.dev
-				/ changeme).
+				Click "Continue" to finish setup and log in with the admin set in
+				VELETA_ADMIN_EMAIL and VELETA_ADMIN_PASSWORD.
 			</span>
 		</div>
 	</ConfirmationModal>

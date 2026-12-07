@@ -1371,7 +1371,7 @@ async fn test_result_shape(db: Pool<Postgres>) -> anyhow::Result<()> {
     sqlx::query(
         "INSERT INTO v2_job (id, workspace_id, created_by, permissioned_as, permissioned_as_email,
              kind, script_lang, tag)
-         VALUES ($1::uuid, 'test-workspace', 'test-user', 'u/test-user', 'test@windmill.dev',
+         VALUES ($1::uuid, 'test-workspace', 'test-user', 'u/test-user', 'test@example.com',
              'script', 'bun', 'bun')",
     )
     .bind(job)

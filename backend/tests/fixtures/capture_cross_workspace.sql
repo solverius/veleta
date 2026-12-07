@@ -18,7 +18,7 @@ INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
 	('test-workspace-2', 'all', 'All users', '{}');
 
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-	('test-workspace-2', 'test@windmill.dev', 'test-user', true, 'Admin');
+	('test-workspace-2', 'test@example.com', 'test-user', true, 'Admin');
 
 INSERT INTO capture (id, workspace_id, path, created_by, main_args, is_flow, trigger_kind) VALUES
 	(1, 'test-workspace-2', 'u/test-user-2/victim', 'test-user', '{"secret": "other workspace payload"}'::jsonb, false, 'webhook'),

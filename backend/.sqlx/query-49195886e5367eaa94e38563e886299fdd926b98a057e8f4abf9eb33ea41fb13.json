@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO password(email, password_hash, login_type, super_admin, verified, name, username)\n         VALUES ('sa@example.com', 'not-a-real-hash', 'password', true, true, 'Ext', 'ext-sa')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "49195886e5367eaa94e38563e886299fdd926b98a057e8f4abf9eb33ea41fb13"
+}

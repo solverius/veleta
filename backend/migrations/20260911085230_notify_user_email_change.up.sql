@@ -23,7 +23,7 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- INSERT matters too: a lookup that resolved to nobody is cached as the synthetic
--- `{username}@unknown.windmill.dev`, so creating the row has to drop that entry.
+-- `{username}@unknown.example.com`, so creating the row has to drop that entry.
 CREATE TRIGGER usr_email_change_trigger
 AFTER INSERT OR DELETE ON usr
 FOR EACH ROW

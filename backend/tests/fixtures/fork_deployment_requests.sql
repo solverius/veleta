@@ -24,34 +24,34 @@ INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
     ('fork-ws', 'wm_deployers', 'Deployers', '{}');
 
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name, username)
-    VALUES ('fdr-admin@windmill.dev', 'x', 'password', true, true, 'FDR Admin', 'fdr-admin');
+    VALUES ('fdr-admin@example.com', 'x', 'password', true, true, 'FDR Admin', 'fdr-admin');
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-    VALUES ('fdr-deployer@windmill.dev', 'x', 'password', false, true, 'FDR Deployer');
+    VALUES ('fdr-deployer@example.com', 'x', 'password', false, true, 'FDR Deployer');
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-    VALUES ('fdr-owner@windmill.dev', 'x', 'password', false, true, 'FDR Owner');
+    VALUES ('fdr-owner@example.com', 'x', 'password', false, true, 'FDR Owner');
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-    VALUES ('fdr-random@windmill.dev', 'x', 'password', false, true, 'FDR Random');
+    VALUES ('fdr-random@example.com', 'x', 'password', false, true, 'FDR Random');
 
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-    ('parent-ws', 'fdr-admin@windmill.dev', 'fdr-admin', true, 'Admin'),
-    ('parent-ws', 'fdr-deployer@windmill.dev', 'fdr-deployer', false, 'User'),
-    ('parent-ws', 'fdr-random@windmill.dev', 'fdr-random', false, 'User'),
-    ('fork-ws', 'fdr-admin@windmill.dev', 'fdr-admin', true, 'Admin'),
-    ('fork-ws', 'fdr-owner@windmill.dev', 'fdr-owner', false, 'User'),
-    ('fork-ws', 'fdr-deployer@windmill.dev', 'fdr-deployer', false, 'User'),
-    ('fork-ws', 'fdr-random@windmill.dev', 'fdr-random', false, 'User');
+    ('parent-ws', 'fdr-admin@example.com', 'fdr-admin', true, 'Admin'),
+    ('parent-ws', 'fdr-deployer@example.com', 'fdr-deployer', false, 'User'),
+    ('parent-ws', 'fdr-random@example.com', 'fdr-random', false, 'User'),
+    ('fork-ws', 'fdr-admin@example.com', 'fdr-admin', true, 'Admin'),
+    ('fork-ws', 'fdr-owner@example.com', 'fdr-owner', false, 'User'),
+    ('fork-ws', 'fdr-deployer@example.com', 'fdr-deployer', false, 'User'),
+    ('fork-ws', 'fdr-random@example.com', 'fdr-random', false, 'User');
 
 INSERT INTO usr_to_group(workspace_id, group_, usr) VALUES
     ('parent-ws', 'wm_deployers', 'fdr-deployer');
 
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
-    VALUES (encode(sha256('FDR_ADMIN_TOKEN'::bytea), 'hex'), 'FDR_ADMIN_', 'FDR_ADMIN_TOKEN', 'fdr-admin@windmill.dev', 't', true);
+    VALUES (encode(sha256('FDR_ADMIN_TOKEN'::bytea), 'hex'), 'FDR_ADMIN_', 'FDR_ADMIN_TOKEN', 'fdr-admin@example.com', 't', true);
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
-    VALUES (encode(sha256('FDR_DEPLOYER_TOKEN'::bytea), 'hex'), 'FDR_DEPLOY', 'FDR_DEPLOYER_TOKEN', 'fdr-deployer@windmill.dev', 't', false);
+    VALUES (encode(sha256('FDR_DEPLOYER_TOKEN'::bytea), 'hex'), 'FDR_DEPLOY', 'FDR_DEPLOYER_TOKEN', 'fdr-deployer@example.com', 't', false);
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
-    VALUES (encode(sha256('FDR_OWNER_TOKEN'::bytea), 'hex'), 'FDR_OWNER_', 'FDR_OWNER_TOKEN', 'fdr-owner@windmill.dev', 't', false);
+    VALUES (encode(sha256('FDR_OWNER_TOKEN'::bytea), 'hex'), 'FDR_OWNER_', 'FDR_OWNER_TOKEN', 'fdr-owner@example.com', 't', false);
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
-    VALUES (encode(sha256('FDR_RANDOM_TOKEN'::bytea), 'hex'), 'FDR_RANDOM', 'FDR_RANDOM_TOKEN', 'fdr-random@windmill.dev', 't', false);
+    VALUES (encode(sha256('FDR_RANDOM_TOKEN'::bytea), 'hex'), 'FDR_RANDOM', 'FDR_RANDOM_TOKEN', 'fdr-random@example.com', 't', false);
 
 GRANT ALL PRIVILEGES ON TABLE workspace_key TO windmill_admin;
 GRANT ALL PRIVILEGES ON TABLE workspace_key TO windmill_user;

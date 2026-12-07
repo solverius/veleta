@@ -22,7 +22,7 @@ const HASH: i64 = 42;
 /// is sent a share link in the first place.
 fn outsider() -> ApiAuthed {
     ApiAuthed {
-        email: "outsider@windmill.dev".to_string(),
+        email: "outsider@example.com".to_string(),
         username: "outsider".to_string(),
         is_admin: false,
         is_operator: false,

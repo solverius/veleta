@@ -2531,12 +2531,12 @@ INSERT INTO public.workspace
      VALUES ('test-workspace', 'test-workspace', 'test-user');
 
 INSERT INTO public.usr(workspace_id, email, username, is_admin, role) VALUES
-	('test-workspace', 'test@windmill.dev', 'test-user', true, 'Admin');
+	('test-workspace', 'test@example.com', 'test-user', true, 'Admin');
 
 INSERT INTO public.workspace_key(workspace_id, kind, key) VALUES
 	('test-workspace', 'cloud', 'test-key');
 
-insert INTO public.token(token_hash, token_prefix, token, email, label, super_admin) VALUES (encode(sha256('SECRET_TOKEN'::bytea), 'hex'), 'SECRET_TOK', 'SECRET_TOKEN', 'test@windmill.dev', 'test token', true);
+insert INTO public.token(token_hash, token_prefix, token, email, label, super_admin) VALUES (encode(sha256('SECRET_TOKEN'::bytea), 'hex'), 'SECRET_TOK', 'SECRET_TOKEN', 'test@example.com', 'test token', true);
 
 INSERT INTO public.script(workspace_id, created_by, content, schema, summary, description, path, hash, language, lock) VALUES (
 'test-workspace',

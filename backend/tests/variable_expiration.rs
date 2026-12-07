@@ -88,7 +88,7 @@ async fn test_dispatch_within_lead_time_once(db: Pool<Postgres>) -> anyhow::Resu
     assert_eq!(permissioned_as, "g/variable_expiration_handler");
     assert_eq!(
         permissioned_as_email,
-        "variable_expiration_handler@windmill.dev"
+        "variable_expiration_handler@example.com"
     );
 
     let args: String = sqlx::query_scalar("SELECT args::text FROM v2_job WHERE runnable_path = $1")

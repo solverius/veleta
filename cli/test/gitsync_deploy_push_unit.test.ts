@@ -17,7 +17,7 @@ async function seededClone(
   execFileSync("git", ["init", "--quiet", "--bare", "--initial-branch=main", bare]);
   const work = await mkdtemp(join(tmpdir(), "wmill_deploy_push_work_"));
   git(work, "init", "--quiet", "--initial-branch=main");
-  git(work, "config", "user.email", "seed@windmill.dev");
+  git(work, "config", "user.email", "seed@example.com");
   git(work, "config", "user.name", "seed");
   for (const [path, content] of Object.entries(files)) {
     await mkdir(join(work, path, ".."), { recursive: true });
@@ -37,7 +37,7 @@ function deployPushIn(work: string, path: string) {
     return gitSyncDeployPush({
       items: [{ path_type: "script", path, commit_msg: `deploy ${path}` }],
       authorName: "windmill",
-      authorEmail: "windmill@windmill.dev",
+      authorEmail: "windmill@example.com",
     });
   } finally {
     process.chdir(cwd);

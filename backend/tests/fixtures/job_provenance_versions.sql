@@ -17,31 +17,31 @@ WHERE workspace_id = 'test-workspace' AND path = 'f/t/agent';
 INSERT INTO v2_job (id, workspace_id, kind, runnable_path, runnable_id, parent_job, created_by, permissioned_as, permissioned_as_email)
 VALUES
     -- the past tool version, run under the current flow version
-    ('3bb0c0de-0000-4000-8000-000000000101', 'test-workspace', 'script', 'f/t/tool', 1111111110, '3bb0c0de-0000-4000-8000-000000000001', 'test-user', 'u/test-user', 'test@windmill.dev'),
+    ('3bb0c0de-0000-4000-8000-000000000101', 'test-workspace', 'script', 'f/t/tool', 1111111110, '3bb0c0de-0000-4000-8000-000000000001', 'test-user', 'u/test-user', 'test@example.com'),
     -- the current tool version, run under the past flow version
-    ('3bb0c0de-0000-4000-8000-000000000102', 'test-workspace', 'flow', 'f/t/agent', 2222222221, NULL, 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000103', 'test-workspace', 'script', 'f/t/tool', 1111111111, '3bb0c0de-0000-4000-8000-000000000102', 'test-user', 'u/test-user', 'test@windmill.dev'),
+    ('3bb0c0de-0000-4000-8000-000000000102', 'test-workspace', 'flow', 'f/t/agent', 2222222221, NULL, 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000103', 'test-workspace', 'script', 'f/t/tool', 1111111111, '3bb0c0de-0000-4000-8000-000000000102', 'test-user', 'u/test-user', 'test@example.com'),
     -- the deleted tool version
-    ('3bb0c0de-0000-4000-8000-000000000104', 'test-workspace', 'script', 'f/t/tool', 1111111109, NULL, 'test-user', 'u/test-user', 'test@windmill.dev'),
+    ('3bb0c0de-0000-4000-8000-000000000104', 'test-workspace', 'script', 'f/t/tool', 1111111109, NULL, 'test-user', 'u/test-user', 'test@example.com'),
     -- under the current flow version: an inline step, a loop body and a step of that body
-    ('3bb0c0de-0000-4000-8000-000000000105', 'test-workspace', 'flowscript', 'f/t/agent/a', 4444444442, '3bb0c0de-0000-4000-8000-000000000001', 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000106', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444444, '3bb0c0de-0000-4000-8000-000000000001', 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000107', 'test-workspace', 'flowscript', 'f/t/agent/loop-0/b', 4444444446, '3bb0c0de-0000-4000-8000-000000000106', 'test-user', 'u/test-user', 'test@windmill.dev'),
+    ('3bb0c0de-0000-4000-8000-000000000105', 'test-workspace', 'flowscript', 'f/t/agent/a', 4444444442, '3bb0c0de-0000-4000-8000-000000000001', 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000106', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444444, '3bb0c0de-0000-4000-8000-000000000001', 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000107', 'test-workspace', 'flowscript', 'f/t/agent/loop-0/b', 4444444446, '3bb0c0de-0000-4000-8000-000000000106', 'test-user', 'u/test-user', 'test@example.com'),
     -- an inline step under the past flow version
-    ('3bb0c0de-0000-4000-8000-000000000108', 'test-workspace', 'flowscript', 'f/t/agent/a', 4444444441, '3bb0c0de-0000-4000-8000-000000000102', 'test-user', 'u/test-user', 'test@windmill.dev'),
+    ('3bb0c0de-0000-4000-8000-000000000108', 'test-workspace', 'flowscript', 'f/t/agent/a', 4444444441, '3bb0c0de-0000-4000-8000-000000000102', 'test-user', 'u/test-user', 'test@example.com'),
     -- a loop body restarted on its own, and a step of it
-    ('3bb0c0de-0000-4000-8000-000000000109', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444443, NULL, 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000110', 'test-workspace', 'flowscript', 'f/t/agent/loop-0/b', 4444444449, '3bb0c0de-0000-4000-8000-000000000109', 'test-user', 'u/test-user', 'test@windmill.dev'),
+    ('3bb0c0de-0000-4000-8000-000000000109', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444443, NULL, 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000110', 'test-workspace', 'flowscript', 'f/t/agent/loop-0/b', 4444444449, '3bb0c0de-0000-4000-8000-000000000109', 'test-user', 'u/test-user', 'test@example.com'),
     -- a body kept by a nested restart under the current flow version, and a step of it
-    ('3bb0c0de-0000-4000-8000-000000000111', 'test-workspace', 'flownode', 'f/t/agent/branchone-1', 4444444445, '3bb0c0de-0000-4000-8000-000000000001', 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000112', 'test-workspace', 'flowscript', 'f/t/agent/branchone-1/c', 4444444447, '3bb0c0de-0000-4000-8000-000000000111', 'test-user', 'u/test-user', 'test@windmill.dev');
+    ('3bb0c0de-0000-4000-8000-000000000111', 'test-workspace', 'flownode', 'f/t/agent/branchone-1', 4444444445, '3bb0c0de-0000-4000-8000-000000000001', 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000112', 'test-workspace', 'flowscript', 'f/t/agent/branchone-1/c', 4444444447, '3bb0c0de-0000-4000-8000-000000000111', 'test-user', 'u/test-user', 'test@example.com');
 
 -- An inline body (a flow deployed before flow nodes runs it as a preview) kept by a nested
 -- restart under the current flow version, and a step of it.
 INSERT INTO v2_job (id, workspace_id, kind, runnable_path, parent_job, created_by, permissioned_as, permissioned_as_email)
 VALUES
-    ('3bb0c0de-0000-4000-8000-000000000113', 'test-workspace', 'flowpreview', 'f/t/agent/branchone-0', '3bb0c0de-0000-4000-8000-000000000001', 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000114', 'test-workspace', 'preview', 'f/t/agent/branchone-0/c', '3bb0c0de-0000-4000-8000-000000000113', 'test-user', 'u/test-user', 'test@windmill.dev');
+    ('3bb0c0de-0000-4000-8000-000000000113', 'test-workspace', 'flowpreview', 'f/t/agent/branchone-0', '3bb0c0de-0000-4000-8000-000000000001', 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000114', 'test-workspace', 'preview', 'f/t/agent/branchone-0/c', '3bb0c0de-0000-4000-8000-000000000113', 'test-user', 'u/test-user', 'test@example.com');
 
 -- The restarted bodies: two still running, one completed.
 INSERT INTO v2_job_queue (id, workspace_id, scheduled_for, running)
@@ -64,12 +64,12 @@ VALUES ('3bb0c0de-0000-4000-8000-000000000109', 'test-workspace', 0, 'success',
 -- one of the past version, and one that was itself a restart; with a step of the first.
 INSERT INTO v2_job (id, workspace_id, kind, runnable_path, runnable_id, parent_job, created_by, permissioned_as, permissioned_as_email)
 VALUES
-    ('3bb0c0de-0000-4000-8000-000000000115', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444444, '3bb0c0de-0000-4000-8000-000000000001', 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000116', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444444, NULL, 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000117', 'test-workspace', 'flowscript', 'f/t/agent/loop-0/b', 4444444446, '3bb0c0de-0000-4000-8000-000000000116', 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000118', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444443, '3bb0c0de-0000-4000-8000-000000000102', 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000119', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444443, NULL, 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000120', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444443, NULL, 'test-user', 'u/test-user', 'test@windmill.dev');
+    ('3bb0c0de-0000-4000-8000-000000000115', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444444, '3bb0c0de-0000-4000-8000-000000000001', 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000116', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444444, NULL, 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000117', 'test-workspace', 'flowscript', 'f/t/agent/loop-0/b', 4444444446, '3bb0c0de-0000-4000-8000-000000000116', 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000118', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444443, '3bb0c0de-0000-4000-8000-000000000102', 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000119', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444443, NULL, 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000120', 'test-workspace', 'flownode', 'f/t/agent/loop-0', 4444444443, NULL, 'test-user', 'u/test-user', 'test@example.com');
 
 INSERT INTO v2_job_completed (id, workspace_id, duration_ms, status)
 VALUES
@@ -100,14 +100,14 @@ WHERE workspace_id = 'test-workspace' AND path = 'f/t/agent';
 
 INSERT INTO v2_job (id, workspace_id, kind, runnable_path, runnable_id, raw_code, raw_lock, script_lang, args, created_by, permissioned_as, permissioned_as_email)
 VALUES
-    ('3bb0c0de-0000-4000-8000-000000000201', 'test-workspace', 'preview', 'f/t/agent', NULL, 'export function f() { return 2222222222 }', NULL, 'bun', '{"_ENTRYPOINT_OVERRIDE": "f"}', 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000202', 'test-workspace', 'preview', 'f/t/agent', NULL, 'export function f() { return 2222222221 }', NULL, 'bun', NULL, 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000203', 'test-workspace', 'preview', 'f/t/agent', 1111111111, 'export function f() { return 2222222222 }', NULL, 'bun', NULL, 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000204', 'test-workspace', 'preview', 'f/t/agent', NULL, 'export function f() { return 2222222222 }', '{}', 'bun', NULL, 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000205', 'test-workspace', 'preview', 'f/t/agent', NULL, 'export function f() { return 2222222222 }', NULL, 'bun', '{"_TEMP_SCRIPT_REFS": {}}', 'test-user', 'u/test-user', 'test@windmill.dev'),
-    ('3bb0c0de-0000-4000-8000-000000000206', 'test-workspace', 'preview', 'f/t/agent', NULL, 'export function f() { return 1 }', NULL, 'bun', NULL, 'test-user', 'u/test-user', 'test@windmill.dev');
+    ('3bb0c0de-0000-4000-8000-000000000201', 'test-workspace', 'preview', 'f/t/agent', NULL, 'export function f() { return 2222222222 }', NULL, 'bun', '{"_ENTRYPOINT_OVERRIDE": "f"}', 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000202', 'test-workspace', 'preview', 'f/t/agent', NULL, 'export function f() { return 2222222221 }', NULL, 'bun', NULL, 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000203', 'test-workspace', 'preview', 'f/t/agent', 1111111111, 'export function f() { return 2222222222 }', NULL, 'bun', NULL, 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000204', 'test-workspace', 'preview', 'f/t/agent', NULL, 'export function f() { return 2222222222 }', '{}', 'bun', NULL, 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000205', 'test-workspace', 'preview', 'f/t/agent', NULL, 'export function f() { return 2222222222 }', NULL, 'bun', '{"_TEMP_SCRIPT_REFS": {}}', 'test-user', 'u/test-user', 'test@example.com'),
+    ('3bb0c0de-0000-4000-8000-000000000206', 'test-workspace', 'preview', 'f/t/agent', NULL, 'export function f() { return 1 }', NULL, 'bun', NULL, 'test-user', 'u/test-user', 'test@example.com');
 
 -- The current code routed to a dedicated worker (its tag hashed, as long ones are), which
 -- runs its own script.
 INSERT INTO v2_job (id, workspace_id, kind, runnable_path, raw_code, script_lang, tag, created_by, permissioned_as, permissioned_as_email)
-VALUES ('3bb0c0de-0000-4000-8000-000000000207', 'test-workspace', 'preview', 'f/t/agent', 'export function f() { return 2222222222 }', 'bun', 'test-workspace:f/t/agent#0123456789', 'test-user', 'u/test-user', 'test@windmill.dev');
+VALUES ('3bb0c0de-0000-4000-8000-000000000207', 'test-workspace', 'preview', 'f/t/agent', 'export function f() { return 2222222222 }', 'bun', 'test-workspace:f/t/agent#0123456789', 'test-user', 'u/test-user', 'test@example.com');

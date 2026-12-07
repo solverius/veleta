@@ -10,5 +10,5 @@ value:
       path: f/lib/fetch_data
 policy:
   execution_mode: viewer
-  on_behalf_of_email: admin@windmill.dev
+  on_behalf_of_email: admin@example.com
   triggerables_v2: {}

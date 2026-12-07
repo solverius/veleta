@@ -6,7 +6,7 @@ INSERT INTO workspace
      VALUES ('test-workspace', 'test-workspace', 'test-user');
 
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-	('test-workspace', 'test@windmill.dev', 'test-user', true, 'Admin');
+	('test-workspace', 'test@example.com', 'test-user', true, 'Admin');
 
 INSERT INTO workspace_key(workspace_id, kind, key) VALUES
 	('test-workspace', 'cloud', 'test-key');
@@ -19,25 +19,25 @@ INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
 	('test-workspace', 'all', 'All users', '{}');
 
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name, username)
-    VALUES ('test@windmill.dev', 'not-a-real-hash', 'password', true, true, 'Test User', 'test-user');
+    VALUES ('test@example.com', 'not-a-real-hash', 'password', true, true, 'Test User', 'test-user');
 
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-    VALUES ('test2@windmill.dev', 'not-a-real-hash', 'password', false, true, 'Test User 2');
+    VALUES ('test2@example.com', 'not-a-real-hash', 'password', false, true, 'Test User 2');
 
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-    VALUES ('test3@windmill.dev', 'not-a-real-hash', 'password', false, true, 'Test User 3');
+    VALUES ('test3@example.com', 'not-a-real-hash', 'password', false, true, 'Test User 3');
 
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-	('test-workspace', 'test2@windmill.dev', 'test-user-2', false, 'User');
+	('test-workspace', 'test2@example.com', 'test-user-2', false, 'User');
 
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-	('test-workspace', 'test3@windmill.dev', 'test-user-3', false, 'User');
+	('test-workspace', 'test3@example.com', 'test-user-3', false, 'User');
 
 -- NOTE: plaintext `token` column is included for backward compat during transition.
 -- Remove it once the `token` column is dropped from the schema.
-insert INTO token(token_hash, token_prefix, token, email, label, super_admin) VALUES (encode(sha256('SECRET_TOKEN'::bytea), 'hex'), 'SECRET_TOK', 'SECRET_TOKEN', 'test@windmill.dev', 'test token', true);
-insert INTO token(token_hash, token_prefix, token, email, label, super_admin) VALUES (encode(sha256('SECRET_TOKEN_2'::bytea), 'hex'), 'SECRET_TOK', 'SECRET_TOKEN_2', 'test2@windmill.dev', 'test token 2', false);
-insert INTO token(token_hash, token_prefix, token, email, label, super_admin) VALUES (encode(sha256('SECRET_TOKEN_3'::bytea), 'hex'), 'SECRET_TOK', 'SECRET_TOKEN_3', 'test3@windmill.dev', 'test token 3', false);
+insert INTO token(token_hash, token_prefix, token, email, label, super_admin) VALUES (encode(sha256('SECRET_TOKEN'::bytea), 'hex'), 'SECRET_TOK', 'SECRET_TOKEN', 'test@example.com', 'test token', true);
+insert INTO token(token_hash, token_prefix, token, email, label, super_admin) VALUES (encode(sha256('SECRET_TOKEN_2'::bytea), 'hex'), 'SECRET_TOK', 'SECRET_TOKEN_2', 'test2@example.com', 'test token 2', false);
+insert INTO token(token_hash, token_prefix, token, email, label, super_admin) VALUES (encode(sha256('SECRET_TOKEN_3'::bytea), 'hex'), 'SECRET_TOK', 'SECRET_TOKEN_3', 'test3@example.com', 'test token 3', false);
 
 GRANT ALL PRIVILEGES ON TABLE workspace_key TO windmill_admin;
 GRANT ALL PRIVILEGES ON TABLE workspace_key TO windmill_user;

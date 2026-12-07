@@ -29,7 +29,7 @@ async fn flow_preview_on_an_agent_tag_goes_to_the_flow_tag(db: Pool<Postgres>) {
         payload,
         PushArgs { extra: None, args: &args },
         "test-user",
-        "test@windmill.dev",
+        "test@example.com",
         "u/test-user".to_string(),
         None,
         None,

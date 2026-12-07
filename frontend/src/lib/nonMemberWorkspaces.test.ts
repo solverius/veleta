@@ -11,7 +11,7 @@ import {
 import type { Workspace } from './gen'
 
 function workspace(id: string, extra: Partial<Workspace> = {}): Workspace {
-	return { id, name: id, owner: 'admin@windmill.dev', ...extra } as Workspace
+	return { id, name: id, owner: 'admin@example.com', ...extra } as Workspace
 }
 
 beforeEach(() => {
@@ -47,7 +47,7 @@ describe('nonMemberWorkspaces', () => {
 
 	it('does not duplicate a workspace the user is a member of', () => {
 		usersWorkspaceStore.set({
-			email: 'admin@windmill.dev',
+			email: 'admin@example.com',
 			workspaces: [{ id: 'dev', name: 'dev', username: 'admin', color: '', disabled: false }]
 		} as any)
 		setNonMemberWorkspaces('dev', [workspace('dev')])

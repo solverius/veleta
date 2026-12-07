@@ -42,7 +42,7 @@ const { pushRawApp } = await import("../src/commands/app/raw_apps.ts");
 const ADMIN = {
   userCache: new Map(),
   userIsAdminOrDeployer: true,
-  userEmail: "deployer@windmill.dev",
+  userEmail: "deployer@example.com",
 };
 
 async function push(yamlTail: string, admin = true): Promise<any> {

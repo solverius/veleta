@@ -522,7 +522,7 @@ async fn test_group_permission_inheritance(db: Pool<Postgres>) -> anyhow::Result
     let charlie_token_prefix = &charlie_token[..10.min(charlie_token.len())];
     sqlx::query!(
         "INSERT INTO token (token_hash, token_prefix, email, label, super_admin, owner, workspace_id)
-         VALUES ($1, $2, 'charlie@windmill.dev', 'Charlie new token', false, 'u/charlie', 'test-workspace')",
+         VALUES ($1, $2, 'charlie@example.com', 'Charlie new token', false, 'u/charlie', 'test-workspace')",
         charlie_token_hash,
         charlie_token_prefix,
     )
@@ -730,7 +730,7 @@ async fn test_operator_cannot_create_update(db: Pool<Postgres>) -> anyhow::Resul
         "value": {"grid": []},
         "policy": {
             "on_behalf_of": "u/operator",
-            "on_behalf_of_email": "operator@windmill.dev",
+            "on_behalf_of_email": "operator@example.com",
             "execution_mode": "viewer"
         }
     });
@@ -810,7 +810,7 @@ async fn test_operator_cannot_create_update(db: Pool<Postgres>) -> anyhow::Resul
     sqlx::query!(
         r#"INSERT INTO app (id, workspace_id, path, summary, versions, policy, extra_perms)
            VALUES (3001, 'test-workspace', 'u/operator/existing_app', 'Existing app', '{}',
-                   '{"on_behalf_of": "u/admin", "on_behalf_of_email": "admin@windmill.dev", "execution_mode": "viewer"}', '{}')"#
+                   '{"on_behalf_of": "u/admin", "on_behalf_of_email": "admin@example.com", "execution_mode": "viewer"}', '{}')"#
     )
     .execute(&db)
     .await?;
@@ -834,7 +834,7 @@ async fn test_operator_cannot_create_update(db: Pool<Postgres>) -> anyhow::Resul
         "value": {"grid": []},
         "policy": {
             "on_behalf_of": "u/operator",
-            "on_behalf_of_email": "operator@windmill.dev",
+            "on_behalf_of_email": "operator@example.com",
             "execution_mode": "viewer"
         }
     });

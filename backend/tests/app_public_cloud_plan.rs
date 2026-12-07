@@ -37,7 +37,7 @@ async fn public_apps_take_a_paid_plan(db: Pool<Postgres>) -> anyhow::Result<()> 
              VALUES ('paid-fork', 'paid-fork', 'test-user', 'paid-root');
          INSERT INTO workspace_settings (workspace_id) VALUES ('paid-root'), ('paid-fork');
          INSERT INTO usr (workspace_id, email, username, is_admin, role)
-             VALUES ('paid-fork', 'test@windmill.dev', 'test-user', true, 'Admin');",
+             VALUES ('paid-fork', 'test@example.com', 'test-user', true, 'Admin');",
     )
     .execute(&db)
     .await?;

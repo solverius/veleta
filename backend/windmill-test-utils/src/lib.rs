@@ -204,7 +204,7 @@ impl From<JobPayload> for RunJob {
             args: Default::default(),
             scheduled_for_o: None,
             username: "test-user".to_string(),
-            email: "test@windmill.dev".to_string(),
+            email: "test@example.com".to_string(),
             job_id: None,
             workspace_id: "test-workspace".to_string(),
         }

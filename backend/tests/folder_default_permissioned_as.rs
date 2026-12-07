@@ -203,7 +203,7 @@ async fn test_folder_default_permissioned_as(db: Pool<Postgres>) -> anyhow::Resu
         "default_permissioned_as": [
             { "path_glob": "jobs/critical/**", "permissioned_as": "u/original-user" },
             { "path_glob": "jobs/**", "permissioned_as": "g/wm_deployers" },
-            { "path_glob": "reports/*", "permissioned_as": "original@windmill.dev" }
+            { "path_glob": "reports/*", "permissioned_as": "original@example.com" }
         ]
     }))
     .send()
@@ -231,7 +231,7 @@ async fn test_folder_default_permissioned_as(db: Pool<Postgres>) -> anyhow::Resu
     assert_eq!(rules[0]["path_glob"], "jobs/critical/**");
     assert_eq!(rules[0]["permissioned_as"], "u/original-user");
     assert_eq!(rules[1]["permissioned_as"], "g/wm_deployers");
-    assert_eq!(rules[2]["permissioned_as"], "original@windmill.dev");
+    assert_eq!(rules[2]["permissioned_as"], "original@example.com");
 
     // ========================================================================
     // 4. Schedules — the core matrix
@@ -323,7 +323,7 @@ async fn test_folder_default_permissioned_as(db: Pool<Postgres>) -> anyhow::Resu
         sched.permissioned_as, "u/test-user",
         "non-matching path falls back to acting user"
     );
-    assert_eq!(sched.email, "test@windmill.dev");
+    assert_eq!(sched.email, "test@example.com");
 
     // 4d. Deployer (non-admin in wm_deployers), matching path — default applies
     let resp = authed(
@@ -629,7 +629,7 @@ async fn test_folder_default_permissioned_as(db: Pool<Postgres>) -> anyhow::Resu
         "app policy.on_behalf_of gets folder default"
     );
     assert_eq!(
-        policy["on_behalf_of_email"], "group-wm_deployers@windmill.dev",
+        policy["on_behalf_of_email"], "group-wm_deployers@example.com",
         "the stored address is derived from that principal"
     );
 
@@ -895,7 +895,7 @@ async fn test_instance_group_permissioned_as(db: Pool<Postgres>) -> anyhow::Resu
     );
 
     let mut by_email = new_script("u/test-user/by_email");
-    by_email["on_behalf_of_email"] = json!("group-scim-group@windmill.dev");
+    by_email["on_behalf_of_email"] = json!("group-scim-group@example.com");
     by_email["preserve_on_behalf_of"] = json!(true);
     let resp = authed(
         client().post(format!("{base}/scripts/create")),

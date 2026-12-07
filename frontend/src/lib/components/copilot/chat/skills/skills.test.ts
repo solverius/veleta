@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const { session } = vi.hoisted(() => ({
-	session: { email: 'first@windmill.dev' } as { email?: string }
+	session: { email: 'first@example.com' } as { email?: string }
 }))
 
 vi.mock('$lib/stores', () => ({
@@ -17,7 +17,7 @@ import { buildSkillTree, countSkills, visibleEntries } from './skillTree'
 describe('enabledSkills', () => {
 	beforeEach(() => {
 		localStorage.clear()
-		session.email = 'first@windmill.dev'
+		session.email = 'first@example.com'
 	})
 
 	it('keeps a skill turned off separate per workspace', () => {
@@ -28,7 +28,7 @@ describe('enabledSkills', () => {
 
 	it('does not hand the next account the previous one’s choice', () => {
 		setSkillEnabled('ws_a', 'u/me/deploy', false)
-		session.email = 'second@windmill.dev'
+		session.email = 'second@example.com'
 		expect(isSkillEnabled('ws_a', 'u/me/deploy')).toBe(true)
 	})
 
@@ -42,11 +42,11 @@ describe('enabledSkills', () => {
 // were on. Nothing rewrites it, so reading it wrong is what would silently move
 // somebody's choices — in either direction, for either default.
 describe('choices stored under the older shape', () => {
-	const scope = 'ws_a:first@windmill.dev'
+	const scope = 'ws_a:first@example.com'
 
 	beforeEach(() => {
 		localStorage.clear()
-		session.email = 'first@windmill.dev'
+		session.email = 'first@example.com'
 	})
 
 	it('keeps a skill that was turned on, and defaults the rest to on', () => {

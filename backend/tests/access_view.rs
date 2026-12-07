@@ -22,7 +22,7 @@ async fn test_member_cannot_read_another_members_access(db: Pool<Postgres>) -> a
         "INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES ('test-workspace', 'ops', '', '{}');
          INSERT INTO usr_to_group (workspace_id, usr, group_) VALUES ('test-workspace', 'test-user-2', 'ops');
          INSERT INTO instance_group (name) VALUES ('sre');
-         INSERT INTO email_to_igroup (email, igroup) VALUES ('test2@windmill.dev', 'sre')",
+         INSERT INTO email_to_igroup (email, igroup) VALUES ('test2@example.com', 'sre')",
     )
     .execute(&db)
     .await?;
@@ -82,7 +82,7 @@ async fn test_browse_items_kind_and_blocked(db: Pool<Postgres>) -> anyhow::Resul
             VALUES (1, 1, '{}', 'test-user', true);
          INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin)
             VALUES (encode(sha256('BROWSE_TOKEN'::bytea), 'hex'), 'BROWSE_TOK', 'BROWSE_TOKEN',
-                    'test2@windmill.dev', 'browse', false);",
+                    'test2@example.com', 'browse', false);",
     )
     .execute(&db)
     .await?;

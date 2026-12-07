@@ -208,7 +208,7 @@ function buildSettings(
 	return {
 		mode: 'preview',
 		baseUrl: 'http://backend.test/default',
-		email: 'admin@windmill.dev',
+		email: 'admin@example.com',
 		password: 'changeme',
 		pollIntervalMs: 1,
 		maxWaitMs: 50,

@@ -1,5 +1,5 @@
 INSERT INTO workspace(id, name, owner) VALUES
-	('admins', 'Admins', 'admin@windmill.dev');
+	('admins', 'Admins', 'admin@example.com');
 
 INSERT INTO workspace_settings (workspace_id) VALUES
 	('admins');

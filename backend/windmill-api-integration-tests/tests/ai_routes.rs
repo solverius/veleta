@@ -363,7 +363,7 @@ async fn test_ai_proxy_x_resource_value(db: Pool<Postgres>) -> anyhow::Result<()
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin, scopes) \
          VALUES (encode(sha256('SCOPED_AI_TOKEN'::bytea), 'hex'), 'SCOPED_AI_', 'SCOPED_AI_TOKEN', \
-                 'test@windmill.dev', 'scoped', true, ARRAY['ai:write', 'resources:write'])",
+                 'test@example.com', 'scoped', true, ARRAY['ai:write', 'resources:write'])",
     )
     .execute(&db)
     .await?;

@@ -201,7 +201,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     )
     .json(&new_script_with_on_behalf_of(
         "u/test-user/script_admin_preserve",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     ))
     .send()
@@ -236,7 +236,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     )
     .json(&new_script_with_on_behalf_of(
         "u/deployer-user/script_deployer_preserve",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     ))
     .send()
@@ -271,7 +271,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     )
     .json(&new_script_with_on_behalf_of(
         "u/test-user-2/script_no_preserve",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     ))
     .send()
@@ -306,7 +306,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     )
     .json(&new_flow_with_on_behalf_of(
         "u/test-user/flow_admin_preserve",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     ))
     .send()
@@ -341,7 +341,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     )
     .json(&new_flow_with_on_behalf_of(
         "u/deployer-user/flow_deployer_preserve",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     ))
     .send()
@@ -376,7 +376,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     )
     .json(&new_flow_with_on_behalf_of(
         "u/test-user-2/flow_no_preserve",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     ))
     .send()
@@ -439,7 +439,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     // stored copy can only agree with it.
     assert_eq!(
         policy.get("on_behalf_of_email").and_then(|v| v.as_str()),
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         "the stored address is derived from the principal, not the one the client sent"
     );
     let resp = authed(
@@ -451,7 +451,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     let returned: serde_json::Value = resp.json().await?;
     assert_eq!(
         returned["policy"]["on_behalf_of_email"].as_str(),
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         "the response returns the address written through from the principal"
     );
 
@@ -466,7 +466,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     .json(&new_app_with_on_behalf_of(
         "u/deployer-user/app_deployer_preserve",
         Some("u/original-user"),
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     ))
     .send()
@@ -503,7 +503,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     .json(&new_app_with_on_behalf_of(
         "u/test-user-2/app_no_preserve",
         Some("u/original-user"),
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     ))
     .send()
@@ -539,7 +539,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
         .json(&new_app_with_on_behalf_of(
             "u/test-user/app_mismatched_pair",
             Some("u/original-user"),
-            Some("test2@windmill.dev"),
+            Some("test2@example.com"),
             true,
         ))
         .send()
@@ -604,7 +604,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     .fetch_one(&db)
     .await?;
     assert_eq!(
-        schedule.email, "original@windmill.dev",
+        schedule.email, "original@example.com",
         "Admin should preserve schedule email"
     );
     assert_eq!(
@@ -670,7 +670,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     .fetch_one(&db)
     .await?;
     assert_eq!(
-        schedule.email, "original@windmill.dev",
+        schedule.email, "original@example.com",
         "Deployer should preserve schedule email"
     );
     assert_eq!(
@@ -736,7 +736,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     .fetch_one(&db)
     .await?;
     assert_eq!(
-        schedule.email, "test2@windmill.dev",
+        schedule.email, "test2@example.com",
         "Non-admin should have their own email"
     );
     assert_eq!(
@@ -758,7 +758,7 @@ async fn test_preserve_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     )
     .json(&new_script_with_on_behalf_of(
         "u/test-user/script_no_flag",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         false, // preserve_on_behalf_of = false
     ))
     .send()
@@ -836,7 +836,7 @@ async fn test_script_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow
     .json(&script_json(
         "u/original-user/script_to_update",
         "export async function main() { return 1; }",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         false,
     ))
     .send()
@@ -848,7 +848,7 @@ async fn test_script_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow
     let mut update = script_json(
         "u/original-user/script_to_update",
         "export async function main() { return 2; }",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     );
     update["parent_hash"] = json!(parent_hash);
@@ -891,7 +891,7 @@ async fn test_script_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow
     .json(&script_json(
         "u/deployer-user/script_deploy_update",
         "export async function main() { return 3; }",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     ))
     .send()
@@ -903,7 +903,7 @@ async fn test_script_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow
     let mut update = script_json(
         "u/deployer-user/script_deploy_update",
         "export async function main() { return 4; }",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     );
     update["parent_hash"] = json!(parent_hash);
@@ -946,7 +946,7 @@ async fn test_script_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow
     .json(&script_json(
         "u/test-user-2/script_nonadmin_update",
         "export async function main() { return 5; }",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     ))
     .send()
@@ -958,7 +958,7 @@ async fn test_script_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow
     let mut update = script_json(
         "u/test-user-2/script_nonadmin_update",
         "export async function main() { return 6; }",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     );
     update["parent_hash"] = json!(parent_hash);
@@ -1008,7 +1008,7 @@ async fn test_flow_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow::
     )
     .json(&new_flow_with_on_behalf_of(
         "u/original-user/flow_to_update",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         false,
     ))
     .send()
@@ -1038,7 +1038,7 @@ async fn test_flow_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow::
             "properties": {},
             "required": []
         },
-        "on_behalf_of_email": "original@windmill.dev",
+        "on_behalf_of_email": "original@example.com",
         "preserve_on_behalf_of": true
     }))
     .send()
@@ -1074,7 +1074,7 @@ async fn test_flow_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow::
     )
     .json(&new_flow_with_on_behalf_of(
         "u/deployer-user/flow_deploy_update",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     ))
     .send()
@@ -1104,7 +1104,7 @@ async fn test_flow_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow::
             "properties": {},
             "required": []
         },
-        "on_behalf_of_email": "original@windmill.dev",
+        "on_behalf_of_email": "original@example.com",
         "preserve_on_behalf_of": true
     }))
     .send()
@@ -1140,7 +1140,7 @@ async fn test_flow_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow::
     )
     .json(&new_flow_with_on_behalf_of(
         "u/test-user-2/flow_nonadmin_update",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         true,
     ))
     .send()
@@ -1170,7 +1170,7 @@ async fn test_flow_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow::
             "properties": {},
             "required": []
         },
-        "on_behalf_of_email": "original@windmill.dev",
+        "on_behalf_of_email": "original@example.com",
         "preserve_on_behalf_of": true
     }))
     .send()
@@ -1215,7 +1215,7 @@ async fn test_app_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow::R
     .json(&new_app_with_on_behalf_of(
         "u/original-user/app_to_update",
         Some("u/original-user"),
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
         false,
     ))
     .send()
@@ -1238,7 +1238,7 @@ async fn test_app_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow::R
             "execution_mode": "anonymous",
             "triggerables": {},
             "on_behalf_of": "u/original-user",
-            "on_behalf_of_email": "original@windmill.dev"
+            "on_behalf_of_email": "original@example.com"
         },
         "preserve_on_behalf_of": true
     }))
@@ -1274,7 +1274,7 @@ async fn test_app_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow::R
         .json(&new_app_with_on_behalf_of(
             "u/deployer-user/app_deploy_update",
             Some("u/original-user"),
-            Some("original@windmill.dev"),
+            Some("original@example.com"),
             true,
         ))
         .send()
@@ -1299,7 +1299,7 @@ async fn test_app_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow::R
             "execution_mode": "anonymous",
             "triggerables": {},
             "on_behalf_of": "u/original-user",
-            "on_behalf_of_email": "original@windmill.dev"
+            "on_behalf_of_email": "original@example.com"
         },
         "preserve_on_behalf_of": true
     }))
@@ -1335,7 +1335,7 @@ async fn test_app_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow::R
         .json(&new_app_with_on_behalf_of(
             "u/test-user-2/app_nonadmin_update",
             Some("u/original-user"),
-            Some("original@windmill.dev"),
+            Some("original@example.com"),
             true,
         ))
         .send()
@@ -1360,7 +1360,7 @@ async fn test_app_update_preserves_on_behalf_of(db: Pool<Postgres>) -> anyhow::R
             "execution_mode": "anonymous",
             "triggerables": {},
             "on_behalf_of": "u/original-user",
-            "on_behalf_of_email": "original@windmill.dev"
+            "on_behalf_of_email": "original@example.com"
         },
         "preserve_on_behalf_of": true
     }))
@@ -1408,7 +1408,7 @@ async fn test_rename_sweeps_external_superadmin_app_identity(
         .json(&new_app_with_on_behalf_of(
             path,
             Some("u/superadmin-external"),
-            Some("superadmin-external@windmill.dev"),
+            Some("superadmin-external@example.com"),
             true,
         ))
         .send()
@@ -1422,7 +1422,7 @@ async fn test_rename_sweeps_external_superadmin_app_identity(
 
     let resp = authed(
         client().post(format!(
-            "http://localhost:{port}/api/users/rename/superadmin-external@windmill.dev"
+            "http://localhost:{port}/api/users/rename/superadmin-external@example.com"
         )),
         "SECRET_TOKEN",
     )
@@ -1505,7 +1505,7 @@ async fn test_schedule_update_preserves_email(db: Pool<Postgres>) -> anyhow::Res
     )
     .fetch_one(&db)
     .await?;
-    assert_eq!(schedule.email, "original@windmill.dev");
+    assert_eq!(schedule.email, "original@example.com");
     assert_eq!(schedule.permissioned_as, "u/original-user");
     assert_eq!(schedule.edited_by, "original-user");
 
@@ -1539,7 +1539,7 @@ async fn test_schedule_update_preserves_email(db: Pool<Postgres>) -> anyhow::Res
     .fetch_one(&db)
     .await?;
     assert_eq!(
-        schedule.email, "original@windmill.dev",
+        schedule.email, "original@example.com",
         "Admin update should preserve schedule email for backwards compat"
     );
     assert_eq!(
@@ -1628,7 +1628,7 @@ async fn test_schedule_update_preserves_email(db: Pool<Postgres>) -> anyhow::Res
     .fetch_one(&db)
     .await?;
     assert_eq!(
-        schedule.email, "original@windmill.dev",
+        schedule.email, "original@example.com",
         "Deployer update should preserve schedule email for backwards compat"
     );
     assert_eq!(
@@ -1718,7 +1718,7 @@ async fn test_schedule_update_preserves_email(db: Pool<Postgres>) -> anyhow::Res
     .await?;
     // When preserve is denied, resolve_permissioned_as uses the authed user's values
     assert_eq!(
-        schedule.email, "test2@windmill.dev",
+        schedule.email, "test2@example.com",
         "Non-admin update should overwrite schedule email with their own"
     );
     assert_eq!(
@@ -2614,12 +2614,12 @@ async fn test_schedule_permissions_normal_user(db: Pool<Postgres>) -> anyhow::Re
         )
         .await?;
 
-    assert_eq!(sched_email, "test2@windmill.dev", "schedule email");
+    assert_eq!(sched_email, "test2@example.com", "schedule email");
     assert_eq!(sched_pa, "u/test-user-2", "schedule permissioned_as");
     assert_eq!(sched_edited_by, "test-user-2", "schedule edited_by");
     assert_eq!(job_pa, "u/test-user-2", "job permissioned_as");
     assert_eq!(
-        job_pa_email, "test2@windmill.dev",
+        job_pa_email, "test2@example.com",
         "job permissioned_as_email"
     );
 
@@ -2650,7 +2650,7 @@ async fn test_schedule_permissions_normal_user(db: Pool<Postgres>) -> anyhow::Re
     )
     .fetch_one(&db)
     .await?;
-    assert_eq!(schedule.email, "test2@windmill.dev", "email after update");
+    assert_eq!(schedule.email, "test2@example.com", "email after update");
     assert_eq!(
         schedule.permissioned_as, "u/test-user-2",
         "permissioned_as after update"
@@ -2692,12 +2692,12 @@ async fn test_schedule_permissions_workspace_admin(db: Pool<Postgres>) -> anyhow
         )
         .await?;
 
-    assert_eq!(sched_email, "test@windmill.dev", "schedule email");
+    assert_eq!(sched_email, "test@example.com", "schedule email");
     assert_eq!(sched_pa, "u/test-user", "schedule permissioned_as");
     assert_eq!(sched_edited_by, "test-user", "schedule edited_by");
     assert_eq!(job_pa, "u/test-user", "job permissioned_as");
     assert_eq!(
-        job_pa_email, "test@windmill.dev",
+        job_pa_email, "test@example.com",
         "job permissioned_as_email"
     );
 
@@ -2760,7 +2760,7 @@ async fn test_schedule_permissions_workspace_admin(db: Pool<Postgres>) -> anyhow
     .fetch_one(&db)
     .await?;
     assert_eq!(
-        schedule.email, "test@windmill.dev",
+        schedule.email, "test@example.com",
         "admin edit takes over email"
     );
     assert_eq!(
@@ -2832,7 +2832,7 @@ async fn test_schedule_permissions_superadmin_not_in_workspace(
     // username (`password.username` = 'superadmin-external'), so permissioned_as is
     // `u/<derived>` rather than the raw email. The email is still stored directly.
     assert_eq!(
-        schedule.email, "superadmin-external@windmill.dev",
+        schedule.email, "superadmin-external@example.com",
         "schedule email should be superadmin email"
     );
     assert_eq!(
@@ -2897,11 +2897,11 @@ async fn test_reject_reserved_sentinel_on_behalf_of(db: Pool<Postgres>) -> anyho
     let base = format!("http://localhost:{port}/api/w/test-workspace");
 
     // Reserved internal sentinel (grants is_super_admin at execution by email).
-    const SENTINEL: &str = "superadmin_secret@windmill.dev";
+    const SENTINEL: &str = "superadmin_secret@example.com";
     // Reserved sentinel matched on permissioned_as.
-    const SYNC_SENTINEL: &str = "superadmin_sync@windmill.dev";
+    const SYNC_SENTINEL: &str = "superadmin_sync@example.com";
     // Real instance superadmin, present only in `password` (not a workspace member).
-    const REAL_SA: &str = "superadmin-external@windmill.dev";
+    const REAL_SA: &str = "superadmin-external@example.com";
 
     // App: deployer cannot pin the sentinel email.
     let resp = authed(

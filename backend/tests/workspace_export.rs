@@ -224,15 +224,15 @@ async fn test_tarball_export_gates_values_on_item_scopes(db: Pool<Postgres>) -> 
     sqlx::query(
         r#"INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin, scopes) VALUES
              (encode(sha256('WS_READ_TOKEN'::bytea), 'hex'), 'WS_READ_TO', 'WS_READ_TOKEN',
-              'test@windmill.dev', 'workspaces:read only', false, '{workspaces:read}'),
+              'test@example.com', 'workspaces:read only', false, '{workspaces:read}'),
              (encode(sha256('PATH_SCOPED_TOKEN'::bytea), 'hex'), 'PATH_SCOPE', 'PATH_SCOPED_TOKEN',
-              'test@windmill.dev', 'path-scoped item read', false,
+              'test@example.com', 'path-scoped item read', false,
               '{workspaces:read,resources:read:u/test-user/creds,variables:read:u/test-user/plain}'),
              (encode(sha256('ITEM_READ_TOKEN'::bytea), 'hex'), 'ITEM_READ_', 'ITEM_READ_TOKEN',
-              'test@windmill.dev', 'item read', false,
+              'test@example.com', 'item read', false,
               '{workspaces:read,resources:read,variables:read}'),
              (encode(sha256('WILDCARD_TOKEN'::bytea), 'hex'), 'WILDCARD_T', 'WILDCARD_TOKEN',
-              'test@windmill.dev', 'wildcard item read', false,
+              'test@example.com', 'wildcard item read', false,
               '{workspaces:read,resources:read:*,variables:read:*}')"#,
     )
     .execute(&db)
@@ -381,7 +381,7 @@ async fn test_tarball_export_settings_are_admin_only(db: Pool<Postgres>) -> anyh
     );
 
     // Git sync pushes the workspace to the repo by exporting it under
-    // `superadmin_sync@windmill.dev`, which belongs to no workspace: the job token
+    // `superadmin_sync@example.com`, which belongs to no workspace: the job token
     // it runs with is the export's only admin claim.
     let sync_email = windmill_common::users::SUPERADMIN_SYNC_EMAIL;
     let sync_token = windmill_common::auth::create_token_for_owner(

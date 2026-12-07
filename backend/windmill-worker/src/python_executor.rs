@@ -3762,7 +3762,7 @@ pub async fn start_worker(
         &Connection::Sql(db.clone()),
         w_id,
         &token,
-        "dedicated_worker@windmill.dev",
+        "dedicated_worker@example.com",
         "dedicated_worker",
         "NOT_AVAILABLE",
         "dedicated_worker",

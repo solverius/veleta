@@ -9,8 +9,8 @@ INSERT INTO draft (workspace_id, path, typ, value, email) VALUES
     ('test-workspace', 'u/test-user/draft_mirror', 'script',
      '{"path": "u/test-user/friendly", "draft_path": "u/test-user/friendly",
        "content": "x", "language": "bun", "summary": "S"}',
-     'test@windmill.dev'),
+     'test@example.com'),
     ('test-workspace', 'u/test-user/draft_plain', 'script',
      '{"path": "u/test-user/draft_plain",
        "content": "x", "language": "bun", "summary": "S"}',
-     'test@windmill.dev');
+     'test@example.com');

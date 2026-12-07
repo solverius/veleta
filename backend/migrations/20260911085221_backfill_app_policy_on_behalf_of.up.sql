@@ -39,12 +39,12 @@ RETURNS VARCHAR AS $$
            FROM password p WHERE p.email = $2 AND p.super_admin),
         (SELECT 'g/' || g.name FROM group_ g
           WHERE g.workspace_id = $1
-            AND $2 = 'group-' || g.name || '@windmill.dev')
+            AND $2 = 'group-' || g.name || '@example.com')
     );
 $$ LANGUAGE SQL STABLE;
 
 -- Mirrors `users::get_email_from_permissioned_as`, except that a `u/` principal naming nobody
--- yields NULL rather than the synthetic `@unknown.windmill.dev` address, so that row is left as
+-- yields NULL rather than the synthetic `@unknown.example.com` address, so that row is left as
 -- it is instead of losing the one address it had.
 CREATE OR REPLACE FUNCTION pg_temp.email_from_permissioned_as(w_id VARCHAR, principal VARCHAR)
 RETURNS VARCHAR AS $$
@@ -54,7 +54,7 @@ RETURNS VARCHAR AS $$
             (SELECT p.email FROM password p
               WHERE (p.username = substr($2, 3) OR p.email = substr($2, 3)) AND p.super_admin
               ORDER BY p.email LIMIT 1))
-        WHEN $2 LIKE 'g/%' THEN 'group-' || substr($2, 3) || '@windmill.dev'
+        WHEN $2 LIKE 'g/%' THEN 'group-' || substr($2, 3) || '@example.com'
         ELSE $2
     END;
 $$ LANGUAGE SQL STABLE;

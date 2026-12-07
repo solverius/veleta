@@ -4,7 +4,7 @@ const { getMcpToolsMock, callMcpToolMock, listResourceMock, session } = vi.hoist
 	getMcpToolsMock: vi.fn(),
 	callMcpToolMock: vi.fn(),
 	listResourceMock: vi.fn(),
-	session: { email: 'first@windmill.dev', workspace_id: 'test-ws', username: 'hugo', pgroups: [] }
+	session: { email: 'first@example.com', workspace_id: 'test-ws', username: 'hugo', pgroups: [] }
 }))
 
 vi.mock('../shared', () => ({
@@ -520,11 +520,11 @@ describe('loadMcpServers', () => {
 	// tools the previous one turned on.
 	it('does not carry an enabled server across accounts in the same browser', async () => {
 		setMcpEnabled('test-ws', 'f/team/shared_mcp', true)
-		session.email = 'second@windmill.dev'
+		session.email = 'second@example.com'
 		try {
 			expect(await loadMcpServers('test-ws')).toEqual([])
 		} finally {
-			session.email = 'first@windmill.dev'
+			session.email = 'first@example.com'
 		}
 	})
 })

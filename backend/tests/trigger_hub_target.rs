@@ -48,7 +48,7 @@ async fn hub_target_with_retry_runs_its_preprocessor(db: Pool<Postgres>) -> anyh
         None,
         None,
         windmill_api_auth::ApiAuthed {
-            email: "test@windmill.dev".to_string(),
+            email: "test@example.com".to_string(),
             username: "test-user".to_string(),
             is_admin: true,
             ..Default::default()

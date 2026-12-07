@@ -42,7 +42,7 @@ async fn cancel_persistent_requires_cancel_access(db: Pool<Postgres>) -> anyhow:
         "INSERT INTO v2_job (id, workspace_id, created_by, created_at, permissioned_as, \
             permissioned_as_email, kind, runnable_id, runnable_path, script_lang, tag, \
             visible_to_owner) \
-         VALUES ($1, $2, 'test-user-2', now(), 'u/test-user-2', 'test2@windmill.dev', 'script', \
+         VALUES ($1, $2, 'test-user-2', now(), 'u/test-user-2', 'test2@example.com', 'script', \
             1, $3, 'bash', 'bash', true)",
     )
     .bind(id)

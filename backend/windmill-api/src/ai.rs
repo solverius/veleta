@@ -2536,7 +2536,7 @@ mod tests {
             let key = (
                 "workspace-a".to_string(),
                 "arn:aws:iam::123456789012:role/bedrock".to_string(),
-                "someone@windmill.dev".to_string(),
+                "someone@example.com".to_string(),
             );
             BEDROCK_ASSUMED_ROLE_CACHE.insert(
                 key.clone(),

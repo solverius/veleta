@@ -516,7 +516,7 @@ default_permissioned_as: []
       await schedResp.text();
       const sched = await getSchedule(backend, `f/${folderName}/noop_sched`);
       expect(sched.permissioned_as).toBe("u/admin");
-      expect(sched.email).toBe("admin@windmill.dev");
+      expect(sched.email).toBe("admin@example.com");
 
       // Schedule at a nested path: still acting user
       const schedResp2 = await createSchedule(

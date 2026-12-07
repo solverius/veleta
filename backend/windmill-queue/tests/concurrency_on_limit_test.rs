@@ -49,7 +49,7 @@ mod concurrency_on_limit {
             payload,
             PushArgs { extra: None, args: &args },
             "test-user",
-            "test@windmill.dev",
+            "test@example.com",
             "u/test-user".to_string(),
             None,
             None,

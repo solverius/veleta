@@ -20,7 +20,7 @@ mod debounce {
     async fn insert_noop_job(db: &Pool<Postgres>, job_id: Uuid, workspace_id: &str) {
         sqlx::query!(
             "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id)
-             VALUES ($1, 'noop', 'deno', 'test-user', 'u/test-user', 'test@windmill.dev', $2)",
+             VALUES ($1, 'noop', 'deno', 'test-user', 'u/test-user', 'test@example.com', $2)",
             job_id,
             workspace_id,
         )
@@ -53,7 +53,7 @@ mod debounce {
     ) {
         sqlx::query!(
             "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id, runnable_path)
-             VALUES ($1, 'flow', 'flow', 'test-user', 'u/test-user', 'test@windmill.dev', $2, $3)",
+             VALUES ($1, 'flow', 'flow', 'test-user', 'u/test-user', 'test@example.com', $2, $3)",
             job_id,
             workspace_id,
             runnable_path,
@@ -259,7 +259,7 @@ mod debounce {
             let chunk_vec: Vec<Uuid> = chunk.to_vec();
             sqlx::query!(
                 "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id)
-                 SELECT unnest($1::uuid[]), 'noop', 'deno', 'test-user', 'u/test-user', 'test@windmill.dev', 'test-workspace'",
+                 SELECT unnest($1::uuid[]), 'noop', 'deno', 'test-user', 'u/test-user', 'test@example.com', 'test-workspace'",
                 &chunk_vec,
             )
             .execute(&db)
@@ -940,7 +940,7 @@ mod debounce {
             let chunk_vec: Vec<Uuid> = chunk.to_vec();
             sqlx::query!(
                 "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id, runnable_path)
-                 SELECT unnest($1::uuid[]), 'flow', 'flow', 'test-user', 'u/test-user', 'test@windmill.dev', 'test-workspace', 'f/test/flow'",
+                 SELECT unnest($1::uuid[]), 'flow', 'flow', 'test-user', 'u/test-user', 'test@example.com', 'test-workspace', 'f/test/flow'",
                 &chunk_vec,
             )
             .execute(&db)
@@ -1102,7 +1102,7 @@ mod debounce {
             let chunk_vec: Vec<Uuid> = chunk.to_vec();
             sqlx::query!(
                 "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id, runnable_path)
-                 SELECT unnest($1::uuid[]), 'flow', 'flow', 'test-user', 'u/test-user', 'test@windmill.dev', 'test-workspace', 'f/test/flow'",
+                 SELECT unnest($1::uuid[]), 'flow', 'flow', 'test-user', 'u/test-user', 'test@example.com', 'test-workspace', 'f/test/flow'",
                 &chunk_vec,
             )
             .execute(&db)
@@ -1191,7 +1191,7 @@ mod debounce {
             let chunk_vec: Vec<Uuid> = chunk.to_vec();
             sqlx::query!(
                 "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id, runnable_path)
-                 SELECT unnest($1::uuid[]), 'flow', 'flow', 'test-user', 'u/test-user', 'test@windmill.dev', 'test-workspace', 'f/test/flow'",
+                 SELECT unnest($1::uuid[]), 'flow', 'flow', 'test-user', 'u/test-user', 'test@example.com', 'test-workspace', 'f/test/flow'",
                 &chunk_vec,
             )
             .execute(&db)
@@ -1953,7 +1953,7 @@ mod debounce {
         let job_ws2 = Uuid::new_v4();
         sqlx::query!(
             "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id, runnable_path)
-             VALUES ($1, 'flow', 'flow', 'test-user', 'u/test-user', 'test@windmill.dev', 'ws2', 'f/test/flow')",
+             VALUES ($1, 'flow', 'flow', 'test-user', 'u/test-user', 'test@example.com', 'ws2', 'f/test/flow')",
             job_ws2,
         )
         .execute(&db)
@@ -2791,7 +2791,7 @@ mod debounce {
             let chunk_vec: Vec<Uuid> = chunk.to_vec();
             sqlx::query!(
                 "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id, runnable_path)
-                 SELECT unnest($1::uuid[]), 'flow', 'flow', 'test-user', 'u/test-user', 'test@windmill.dev', 'test-workspace', 'f/test/flow'",
+                 SELECT unnest($1::uuid[]), 'flow', 'flow', 'test-user', 'u/test-user', 'test@example.com', 'test-workspace', 'f/test/flow'",
                 &chunk_vec,
             )
             .execute(&db)
@@ -2947,7 +2947,7 @@ mod debounce {
             let chunk_vec: Vec<Uuid> = chunk.to_vec();
             sqlx::query!(
                 "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id)
-                 SELECT unnest($1::uuid[]), 'noop', 'deno', 'test-user', 'u/test-user', 'test@windmill.dev', 'test-workspace'",
+                 SELECT unnest($1::uuid[]), 'noop', 'deno', 'test-user', 'u/test-user', 'test@example.com', 'test-workspace'",
                 &chunk_vec,
             )
             .execute(&db)
@@ -3094,7 +3094,7 @@ mod debounce {
     ) {
         sqlx::query!(
             "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id, runnable_path, args)
-             VALUES ($1, 'flow', 'flow', 'test-user', 'u/test-user', 'test@windmill.dev', $2, $3, $4)",
+             VALUES ($1, 'flow', 'flow', 'test-user', 'u/test-user', 'test@example.com', $2, $3, $4)",
             job_id,
             workspace_id,
             runnable_path,
@@ -3436,7 +3436,7 @@ mod debounce {
             canceled_reason: None,
             canceled_by: None,
             permissioned_as: "u/test-user".to_string(),
-            permissioned_as_email: "test@windmill.dev".to_string(),
+            permissioned_as_email: "test@example.com".to_string(),
             flow_status: None,
             tag: "flow".to_string(),
             script_lang: None,
@@ -3557,7 +3557,7 @@ mod debounce {
     ) {
         sqlx::query!(
             "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id, runnable_path, preprocessed)
-             VALUES ($1, 'flow', 'flow', 'test-user', 'u/test-user', 'test@windmill.dev', $2, $3, $4)",
+             VALUES ($1, 'flow', 'flow', 'test-user', 'u/test-user', 'test@example.com', $2, $3, $4)",
             job_id,
             workspace_id,
             runnable_path,
@@ -3626,7 +3626,7 @@ mod debounce {
     ) {
         sqlx::query!(
             "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id, runnable_path, args)
-             VALUES ($1, 'script', 'deno', 'test-user', 'u/test-user', 'test@windmill.dev', $2, $3, $4)",
+             VALUES ($1, 'script', 'deno', 'test-user', 'u/test-user', 'test@example.com', $2, $3, $4)",
             job_id,
             workspace_id,
             runnable_path,
@@ -3680,7 +3680,7 @@ mod debounce {
             canceled_reason: None,
             canceled_by: None,
             permissioned_as: "u/test-user".to_string(),
-            permissioned_as_email: "test@windmill.dev".to_string(),
+            permissioned_as_email: "test@example.com".to_string(),
             flow_status: None,
             tag: tag.to_string(),
             script_lang: None,
@@ -6022,7 +6022,7 @@ mod debounce {
     ) {
         sqlx::query!(
             "INSERT INTO v2_job (id, kind, tag, created_by, permissioned_as, permissioned_as_email, workspace_id, parent_job)
-             VALUES ($1, 'noop', 'deno', 'test-user', 'u/test-user', 'test@windmill.dev', $2, $3)",
+             VALUES ($1, 'noop', 'deno', 'test-user', 'u/test-user', 'test@example.com', $2, $3)",
             child_id,
             workspace_id,
             parent_id,

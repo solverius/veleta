@@ -22,7 +22,7 @@
 				clearInterval(interval)
 				goto('/workspace_settings?tab=premium')
 			} else if (attempt > 10) {
-				sendUserToast('Subscription upgrade failed. Contact contact@windmill.dev', true)
+				sendUserToast('Subscription upgrade failed. Contact contact@example.com', true)
 				clearInterval(interval)
 				goto('/workspace_settings?tab=premium')
 			}

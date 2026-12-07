@@ -14,7 +14,7 @@ VALUES ('test-workspace', 7010, 'u/test-user/mvtaken_a',
 INSERT INTO draft (workspace_id, path, typ, value, email)
 VALUES ('test-workspace', 'u/test-user/mvtaken_b', 'script',
         '{"path": "u/test-user/mvtaken_b", "summary": "B", "content": ""}',
-        'test@windmill.dev');
+        'test@example.com');
 
 -- An ownerless (pre per-user drafts) row at a third path: a deploy there deletes it
 -- together with the caller's, so it occupies the path just as an own draft does.
@@ -28,10 +28,10 @@ VALUES ('test-workspace', 'u/test-user/mvtaken_legacy', 'script',
 -- app: a different item at its own path, not a second copy of anyone's.
 INSERT INTO draft (workspace_id, path, typ, value, email) VALUES
     ('test-workspace', 'u/test-user/mvtaken_app', 'app',
-     '{"summary": "classic", "value": {}}', 'test@windmill.dev'),
+     '{"summary": "classic", "value": {}}', 'test@example.com'),
     ('test-workspace', 'u/test-user/mvtaken_raw', 'raw_app',
-     '{"summary": "raw", "files": {}}', 'test@windmill.dev'),
+     '{"summary": "raw", "files": {}}', 'test@example.com'),
     ('test-workspace', 'u/test-user/mvtaken_theirs', 'raw_app',
-     '{"summary": "theirs", "files": {}}', 'test2@windmill.dev'),
+     '{"summary": "theirs", "files": {}}', 'test2@example.com'),
     ('test-workspace', 'u/test-user/mvtaken_app_theirs', 'app',
-     '{"summary": "theirs", "value": {}}', 'test2@windmill.dev');
+     '{"summary": "theirs", "value": {}}', 'test2@example.com');

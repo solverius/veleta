@@ -53,7 +53,7 @@ deno run -A benchmark_suite.ts -c suite_wac.json
 ## Interactive Benchmark Tool
 
 ```bash
-deno run -A main.ts -e admin@windmill.dev -p changeme --host http://localhost:8000
+deno run -A main.ts -e admin@example.com -p changeme --host http://localhost:8000
 ```
 
 Options: `--workers`, `--seconds`, `--maximum-throughput`, `--use-flows`, `--script-pattern`, `--export-json`, `--export-csv`

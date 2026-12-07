@@ -29,7 +29,7 @@ type WhoamiOverrides = { is_admin?: boolean; is_super_admin?: boolean; operator?
 
 function user(overrides: WhoamiOverrides) {
 	return {
-		email: 'u@windmill.dev',
+		email: 'u@example.com',
 		username: 'u',
 		is_admin: false,
 		is_super_admin: false,

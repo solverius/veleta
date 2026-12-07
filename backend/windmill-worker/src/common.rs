@@ -3041,14 +3041,14 @@ mod tests {
         // name starts.
         let mut paths = vec![];
         for (owner, viewer, as_viewer, arg) in [
-            ("u/publisher", Some("a@windmill.dev"), false, "mode"),
-            ("u/publisher", Some("a@windmill.dev"), false, "mode"),
-            ("u/publisher", Some("b@windmill.dev"), false, "mode"),
+            ("u/publisher", Some("a@example.com"), false, "mode"),
+            ("u/publisher", Some("a@example.com"), false, "mode"),
+            ("u/publisher", Some("b@example.com"), false, "mode"),
             ("u/publisher", None, false, "mode"),
             ("u/publisher", Some("a@windmill.co"), false, "mode"),
             ("u/publisher", Some("a@windmill.com"), false, "ode"),
             ("u/other", None, false, "mode"),
-            ("u/publisher", Some("a@windmill.dev"), true, "mode"),
+            ("u/publisher", Some("a@example.com"), true, "mode"),
             ("u/publisher", None, false, "viewer_data_access;mode"),
             ("u/publisher", None, true, "mode"),
         ] {
@@ -3062,7 +3062,7 @@ mod tests {
             sqlx::query(
                 "INSERT INTO job_perms (job_id, email, username, is_admin, is_operator,
                      workspace_id, groups, folders, end_user_email, viewer_data_access)
-                 VALUES ($1, 'publisher@windmill.dev', 'publisher', false, false, 'test', '{}',
+                 VALUES ($1, 'publisher@example.com', 'publisher', false, false, 'test', '{}',
                      '{}', $2, $3)",
             )
             .bind(job.id)

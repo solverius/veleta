@@ -366,7 +366,7 @@ async fn test_trigger_notify_workspace_key_change(db: Pool<Postgres>) {
 async fn test_trigger_notify_user_email_change(db: Pool<Postgres>) {
     let before_id = get_latest_event_id(&db).await.unwrap();
 
-    sqlx::query("UPDATE usr SET email = 'renamed@windmill.dev' WHERE workspace_id = 'test-workspace' AND username = 'test-user'")
+    sqlx::query("UPDATE usr SET email = 'renamed@example.com' WHERE workspace_id = 'test-workspace' AND username = 'test-user'")
         .execute(&db)
         .await
         .expect("Failed to change email");
@@ -388,24 +388,24 @@ async fn test_trigger_notify_user_email_change(db: Pool<Postgres>) {
     for (label, stmt, expected_aliases) in [
         (
             "email change",
-            "UPDATE password SET email = 'sa2@windmill.dev' WHERE email = 'test@windmill.dev'",
+            "UPDATE password SET email = 'sa2@example.com' WHERE email = 'test@example.com'",
             // old address, new address, and the username that outlives both
-            vec!["test@windmill.dev", "sa2@windmill.dev", "test-user"],
+            vec!["test@example.com", "sa2@example.com", "test-user"],
         ),
         (
             "demotion",
-            "UPDATE password SET super_admin = false WHERE email = 'sa2@windmill.dev'",
-            vec!["sa2@windmill.dev", "test-user"],
+            "UPDATE password SET super_admin = false WHERE email = 'sa2@example.com'",
+            vec!["sa2@example.com", "test-user"],
         ),
         (
             "promotion",
-            "UPDATE password SET super_admin = true WHERE email = 'sa2@windmill.dev'",
-            vec!["sa2@windmill.dev", "test-user"],
+            "UPDATE password SET super_admin = true WHERE email = 'sa2@example.com'",
+            vec!["sa2@example.com", "test-user"],
         ),
         (
             "deletion",
-            "DELETE FROM password WHERE email = 'sa2@windmill.dev'",
-            vec!["sa2@windmill.dev", "test-user"],
+            "DELETE FROM password WHERE email = 'sa2@example.com'",
+            vec!["sa2@example.com", "test-user"],
         ),
     ] {
         let before_id = get_latest_event_id(&db).await.unwrap();
@@ -487,13 +487,13 @@ async fn test_token_superadmin_follows_owner_demotion(db: Pool<Postgres>) {
         let db = db.clone();
         async move {
             let mut tx = db.begin().await.unwrap();
-            sqlx::query("DELETE FROM password WHERE email = 'test@windmill.dev'")
+            sqlx::query("DELETE FROM password WHERE email = 'test@example.com'")
                 .execute(&mut *tx)
                 .await
                 .unwrap();
             sqlx::query(
                 "INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-                 VALUES ('test@windmill.dev', 'x', 'password', $1, true, 'Test User')",
+                 VALUES ('test@example.com', 'x', 'password', $1, true, 'Test User')",
             )
             .bind(super_admin)
             .execute(&mut *tx)
@@ -511,8 +511,8 @@ async fn test_token_superadmin_follows_owner_demotion(db: Pool<Postgres>) {
 
     // SCIM's rename moves the account and leaves its tokens under the old address.
     for (from, to) in [
-        ("test@windmill.dev", "renamed@windmill.dev"),
-        ("renamed@windmill.dev", "test@windmill.dev"),
+        ("test@example.com", "renamed@example.com"),
+        ("renamed@example.com", "test@example.com"),
     ] {
         sqlx::query("UPDATE password SET email = $1 WHERE email = $2")
             .bind(to)

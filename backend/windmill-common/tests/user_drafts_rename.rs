@@ -8,19 +8,19 @@ use windmill_common::user_drafts::rename_drafts_of_email;
 async fn renaming_onto_the_same_address_keeps_the_drafts(db: Pool<Postgres>) {
     sqlx::query(
         "INSERT INTO draft(workspace_id, path, typ, value, email) \
-         VALUES ('test-workspace', 'u/test-user/s', 'script', '{}'::json, 'test@windmill.dev')",
+         VALUES ('test-workspace', 'u/test-user/s', 'script', '{}'::json, 'test@example.com')",
     )
     .execute(&db)
     .await
     .expect("failed to seed draft");
 
     let mut conn = db.acquire().await.unwrap();
-    rename_drafts_of_email(&mut conn, "test@windmill.dev", "test@windmill.dev")
+    rename_drafts_of_email(&mut conn, "test@example.com", "test@example.com")
         .await
         .unwrap();
 
     let kept: i64 =
-        sqlx::query_scalar("SELECT COUNT(*) FROM draft WHERE email = 'test@windmill.dev'")
+        sqlx::query_scalar("SELECT COUNT(*) FROM draft WHERE email = 'test@example.com'")
             .fetch_one(&db)
             .await
             .unwrap();

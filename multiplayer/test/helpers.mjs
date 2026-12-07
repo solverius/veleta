@@ -37,7 +37,7 @@ export async function freePort() {
  * `sign_multiplayer` (backend/windmill-api-debug/src/lib.rs): an EdDSA JWT with
  * claims workspace_id, email, iat, exp, purpose.
  */
-export function mintToken(privateKey, { workspaceId, email = 'test@windmill.dev', ttlSecs = 300, purpose = 'multiplayer' } = {}) {
+export function mintToken(privateKey, { workspaceId, email = 'test@example.com', ttlSecs = 300, purpose = 'multiplayer' } = {}) {
   const now = Math.floor(Date.now() / 1000)
   const header = base64url(JSON.stringify({ alg: 'EdDSA', typ: 'JWT' }))
   const claims = base64url(

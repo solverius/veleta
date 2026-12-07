@@ -15,7 +15,7 @@ async fn insert_job(db: &Pool<Postgres>, id: Uuid, parent: Option<Uuid>) -> anyh
     sqlx::query(
         "INSERT INTO v2_job (id, workspace_id, created_by, created_at, permissioned_as, \
             permissioned_as_email, kind, script_lang, runnable_path, tag, visible_to_owner, parent_job) \
-         VALUES ($1, $2, 'test-user', now(), 'u/test-user', 'test@windmill.dev', \
+         VALUES ($1, $2, 'test-user', now(), 'u/test-user', 'test@example.com', \
             'script', 'bun', 'u/test-user/wac', 'bun', true, $3)",
     )
     .bind(id)

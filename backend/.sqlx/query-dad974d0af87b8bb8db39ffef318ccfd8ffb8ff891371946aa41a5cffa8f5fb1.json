@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE password SET email = 'Legacy@example.com' WHERE email = 'renamed@example.com'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "dad974d0af87b8bb8db39ffef318ccfd8ffb8ff891371946aa41a5cffa8f5fb1"
+}

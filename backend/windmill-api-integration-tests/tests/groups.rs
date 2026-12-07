@@ -206,7 +206,7 @@ async fn test_group_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
 
     // --- adduser to instance group ---
     let resp = authed(client().post(format!("{global_base}/adduser/test_igroup")))
-        .json(&json!({"email": "test@windmill.dev"}))
+        .json(&json!({"email": "test@example.com"}))
         .send()
         .await
         .unwrap();
@@ -222,14 +222,14 @@ async fn test_group_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
     assert!(
         emails
             .iter()
-            .any(|e| e.as_str() == Some("test@windmill.dev")),
-        "expected test@windmill.dev in emails, got: {:?}",
+            .any(|e| e.as_str() == Some("test@example.com")),
+        "expected test@example.com in emails, got: {:?}",
         emails
     );
 
     // --- removeuser from instance group ---
     let resp = authed(client().post(format!("{global_base}/removeuser/test_igroup")))
-        .json(&json!({"email": "test@windmill.dev"}))
+        .json(&json!({"email": "test@example.com"}))
         .send()
         .await
         .unwrap();
@@ -507,7 +507,7 @@ async fn test_instance_group_role_revoked_on_clear_and_delete(
     let server = ApiServer::start(db.clone()).await?;
     let port = server.addr.port();
     let global_base = format!("http://localhost:{port}/api/groups");
-    let email = "test2@windmill.dev";
+    let email = "test2@example.com";
 
     let is_super_admin = || async {
         sqlx::query_scalar::<_, bool>("SELECT super_admin FROM password WHERE email = $1")
@@ -905,7 +905,7 @@ async fn test_preserve_orphaned_members_migration(db: Pool<Postgres>) -> anyhow:
     // converting first would spare them on the doomed reference and then strand them.
     sqlx::raw_sql(
         r#"
-        INSERT INTO workspace (id, name, owner) VALUES ('mig-ws', 'mig-ws', 'admin@windmill.dev');
+        INSERT INTO workspace (id, name, owner) VALUES ('mig-ws', 'mig-ws', 'admin@example.com');
         INSERT INTO workspace_settings (workspace_id, auto_invite) VALUES
           ('mig-ws', '{"instance_groups": ["gone_grp", "ghost_grp", "live_grp"], "instance_groups_roles": {"gone_grp": "admin", "ghost_grp": "developer", "live_grp": "developer"}}'::jsonb);
         INSERT INTO instance_group (name) VALUES ('live_grp');
@@ -1173,7 +1173,7 @@ async fn test_instance_group_takes_over_workspace_group(db: Pool<Postgres>) -> a
         windmill_common::auth::get_groups_for_user(
             "test-workspace",
             "test-user-2",
-            "test2@windmill.dev",
+            "test2@example.com",
             &db,
         )
     };

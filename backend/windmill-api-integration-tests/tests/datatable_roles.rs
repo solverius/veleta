@@ -295,7 +295,7 @@ async fn a_caller_who_is_not_a_member_of_the_governing_workspace_reaches_nothing
     // and the email lookup that would evaluate them as a member of it finds no row.
     sqlx::query(
         "INSERT INTO usr (workspace_id, email, username, is_admin, role)
-         VALUES ('wm-fork-dt', 'test3@windmill.dev', 'test-user-3', false, 'User')",
+         VALUES ('wm-fork-dt', 'test3@example.com', 'test-user-3', false, 'User')",
     )
     .execute(&db)
     .await?;
@@ -1708,7 +1708,7 @@ async fn an_operator_neither_writes_nor_runs_a_migration(db: Pool<Postgres>) -> 
          WHERE workspace_id = 'test-workspace' AND username = 'test-user-3';
          INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin)
          VALUES (encode(sha256('DT_OPERATOR_TOKEN'::bytea), 'hex'), 'DT_OPERATO',
-                 'DT_OPERATOR_TOKEN', 'test3@windmill.dev', 'operator', false);",
+                 'DT_OPERATOR_TOKEN', 'test3@example.com', 'operator', false);",
     )
     .execute(&db)
     .await?;
@@ -1971,9 +1971,9 @@ async fn a_connection_naming_no_role_holds_the_default_one_and_its_identitys(
 
     let connect_job = |owner: &'static str, role: Option<&'static str>, connect_as| {
         let (permissioned_as, email) = match owner {
-            "test-user" => ("u/test-user", "test@windmill.dev"),
-            "test-user-2" => ("u/test-user-2", "test2@windmill.dev"),
-            _ => ("u/test-user-3", "test3@windmill.dev"),
+            "test-user" => ("u/test-user", "test@example.com"),
+            "test-user-2" => ("u/test-user-2", "test2@example.com"),
+            _ => ("u/test-user-3", "test3@example.com"),
         };
         get_datatable_resource_from_db(
             &db,
@@ -2038,7 +2038,7 @@ async fn a_connection_naming_no_role_holds_the_default_one_and_its_identitys(
             Ok::<_, anyhow::Error>(roles)
         };
 
-        let all = connect(None, Some("test2@windmill.dev")).await?;
+        let all = connect(None, Some("test2@example.com")).await?;
         let login = all["user"].as_str().unwrap().to_string();
         assert!(login.starts_with("wm_set_"), "{login}");
         let mut expected = names.to_vec();
@@ -2048,9 +2048,9 @@ async fn a_connection_naming_no_role_holds_the_default_one_and_its_identitys(
             expected,
             "the login holds the default role and the viewer's, and not `admin`"
         );
-        assert_eq!(connect(None, Some("test2@windmill.dev")).await?, all);
+        assert_eq!(connect(None, Some("test2@example.com")).await?, all);
 
-        let two = connect(None, Some("test3@windmill.dev")).await?;
+        let two = connect(None, Some("test3@example.com")).await?;
         let mut expected = names[..2].to_vec();
         expected.sort();
         assert_eq!(
@@ -2072,7 +2072,7 @@ async fn a_connection_naming_no_role_holds_the_default_one_and_its_identitys(
             all
         );
         assert_eq!(
-            connect(None, Some("test@windmill.dev")).await?["user"],
+            connect(None, Some("test@example.com")).await?["user"],
             names[0].as_str()
         );
         // Connecting as a viewer it does not have is refused rather than made as the job.
@@ -2080,12 +2080,12 @@ async fn a_connection_naming_no_role_holds_the_default_one_and_its_identitys(
         // A named role is that role alone, whoever is viewing.
         let named: &'static str = Box::leak(names[1].clone().into_boxed_str());
         assert_eq!(
-            connect(Some(named), Some("test2@windmill.dev")).await?["user"],
+            connect(Some(named), Some("test2@example.com")).await?["user"],
             names[1].as_str()
         );
         // A default of `admin` is the connection it always was: the viewer's roles are not added.
         set_permissions("admin".to_string(), roles.clone()).await?;
-        let admin = connect(None, Some("test2@windmill.dev")).await?;
+        let admin = connect(None, Some("test2@example.com")).await?;
         assert_eq!(admin, connect(Some("admin"), None).await?);
         assert!(!admin["user"].as_str().unwrap().starts_with("wm_"));
 
@@ -2093,7 +2093,7 @@ async fn a_connection_naming_no_role_holds_the_default_one_and_its_identitys(
         // included, and a connection left with none is refused rather than resolved as anything.
         set_permissions("$none".to_string(), roles.clone()).await?;
         assert_eq!(
-            connect(None, Some("test3@windmill.dev")).await?,
+            connect(None, Some("test3@example.com")).await?,
             two,
             "no default changes nothing for a viewer the roles name"
         );
@@ -2116,7 +2116,7 @@ async fn a_connection_naming_no_role_holds_the_default_one_and_its_identitys(
             names[1].as_str()
         );
         assert_eq!(
-            connect(None, Some("test3@windmill.dev")).await?["user"],
+            connect(None, Some("test3@example.com")).await?["user"],
             names[1].as_str()
         );
         set_permissions(ids[0].clone(), roles).await?;
@@ -2139,7 +2139,7 @@ async fn a_connection_naming_no_role_holds_the_default_one_and_its_identitys(
         windmill_common::datatable_roles::sweep_unused_role_set_logins(&db).await?;
         assert!(!exists().await?, "an unused set login was kept");
         assert_eq!(
-            connect(None, Some("test2@windmill.dev")).await?["user"],
+            connect(None, Some("test2@example.com")).await?["user"],
             login.as_str()
         );
 
@@ -2159,7 +2159,7 @@ async fn a_connection_naming_no_role_holds_the_default_one_and_its_identitys(
                 .await?;
         assert!(!can_login, "{login} still logs in with a disabled role");
         assert_eq!(
-            connect(None, Some("test2@windmill.dev")).await?["user"],
+            connect(None, Some("test2@example.com")).await?["user"],
             two["user"]
         );
         Ok::<_, anyhow::Error>(())

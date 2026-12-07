@@ -54,13 +54,13 @@ async fn test_run_lineage_must_be_the_callers_own(db: Pool<Postgres>) -> anyhow:
     )
     .execute(&db)
     .await?;
-    insert_job(&db, ADMIN_JOB, "test-user", "test@windmill.dev", None).await?;
-    insert_job(&db, ROOT_JOB, "test-user-3", "test3@windmill.dev", None).await?;
+    insert_job(&db, ADMIN_JOB, "test-user", "test@example.com", None).await?;
+    insert_job(&db, ROOT_JOB, "test-user-3", "test3@example.com", None).await?;
     insert_job(
         &db,
         USER_JOB,
         "test-user-3",
-        "test3@windmill.dev",
+        "test3@example.com",
         Some(ROOT_JOB),
     )
     .await?;
@@ -73,7 +73,7 @@ async fn test_run_lineage_must_be_the_callers_own(db: Pool<Postgres>) -> anyhow:
         "u/test-user-3",
         "ephemeral-script",
         300,
-        "test3@windmill.dev",
+        "test3@example.com",
         &Uuid::parse_str(USER_JOB)?,
         None,
         None,

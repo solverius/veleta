@@ -910,7 +910,7 @@ pub async fn start_worker(
         &db.into(),
         w_id,
         &token,
-        "dedicated_worker@windmill.dev",
+        "dedicated_worker@example.com",
         "dedicated_worker",
         "NOT_AVAILABLE",
         "dedicated_worker",

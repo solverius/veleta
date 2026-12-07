@@ -417,7 +417,7 @@ async fn test_workspace_delete_removes_side_rows(db: Pool<Postgres>) -> anyhow::
     insert_job(&db, WS, job_id).await?;
     seed_side_rows(&db, WS, job_id).await?;
 
-    // SECRET_TOKEN is the base fixture's instance-superadmin token for test@windmill.dev.
+    // SECRET_TOKEN is the base fixture's instance-superadmin token for test@example.com.
     let server = ApiServer::start(db.clone()).await?;
     let port = server.addr.port();
     let resp = reqwest::Client::new()

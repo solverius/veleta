@@ -19,7 +19,7 @@ async fn test_token_allowed_ips(db: Pool<Postgres>) -> anyhow::Result<()> {
     ] {
         sqlx::query(
             "INSERT INTO token (token_hash, token_prefix, email, label, super_admin, allowed_ips)
-             VALUES (encode(sha256($1::bytea), 'hex'), substr($1, 1, 10), 'test@windmill.dev',
+             VALUES (encode(sha256($1::bytea), 'hex'), substr($1, 1, 10), 'test@example.com',
                      'ci', false, $2::cidr[])",
         )
         .bind(token)

@@ -85,7 +85,7 @@ async fn test_offboard_to_user(db: Pool<Postgres>) -> anyhow::Result<()> {
     // nothing else, so a stale one keeps running it under someone who has just been offboarded.
     sqlx::query!(
         "INSERT INTO script (workspace_id, path, hash, content, summary, description, language, created_by, created_at, on_behalf_of, on_behalf_of_email)
-         VALUES ('test-workspace', 'f/shared/obo', 1099, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'u/test-user-2', 'test2@windmill.dev')"
+         VALUES ('test-workspace', 'f/shared/obo', 1099, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'u/test-user-2', 'test2@example.com')"
     )
     .execute(&db)
     .await?;
@@ -148,7 +148,7 @@ async fn test_offboard_to_user(db: Pool<Postgres>) -> anyhow::Result<()> {
             obo.on_behalf_of.as_deref(),
             obo.on_behalf_of_email.as_deref()
         ),
-        (Some("u/test-user"), Some("test@windmill.dev")),
+        (Some("u/test-user"), Some("test@example.com")),
         "the reassignment moves the whole identity, not just the half this release reads"
     );
 
@@ -510,7 +510,7 @@ async fn test_offboard_conflicts_underscore_username(db: Pool<Postgres>) -> anyh
 
     sqlx::query(
         "INSERT INTO usr (workspace_id, email, username, is_admin, role)
-         VALUES ('test-workspace', 'underscore@windmill.dev', 'test_user', false, 'User')",
+         VALUES ('test-workspace', 'underscore@example.com', 'test_user', false, 'User')",
     )
     .execute(&db)
     .await?;
@@ -663,7 +663,7 @@ async fn test_global_offboard_preview(db: Pool<Postgres>) -> anyhow::Result<()> 
     let server = ApiServer::start(db.clone()).await?;
     let port = server.addr.port();
 
-    let resp = authed(client().get(global_url(port, "offboard_preview/test2@windmill.dev")))
+    let resp = authed(client().get(global_url(port, "offboard_preview/test2@example.com")))
         .send()
         .await?;
     assert_eq!(resp.status(), 200);
@@ -703,7 +703,7 @@ async fn test_global_offboard_execution(db: Pool<Postgres>) -> anyhow::Result<()
     .execute(&db)
     .await?;
 
-    let resp = authed(client().post(global_url(port, "offboard/test2@windmill.dev")))
+    let resp = authed(client().post(global_url(port, "offboard/test2@example.com")))
         .json(&json!({
             "reassignments": {
                 "test-workspace": {
@@ -753,7 +753,7 @@ async fn test_global_offboard_execution(db: Pool<Postgres>) -> anyhow::Result<()
 
     // Verify user deleted from both workspaces
     let ws1_user = sqlx::query_scalar!(
-        "SELECT EXISTS(SELECT 1 FROM usr WHERE email = 'test2@windmill.dev' AND workspace_id = 'test-workspace')"
+        "SELECT EXISTS(SELECT 1 FROM usr WHERE email = 'test2@example.com' AND workspace_id = 'test-workspace')"
     )
     .fetch_one(&db)
     .await?
@@ -761,7 +761,7 @@ async fn test_global_offboard_execution(db: Pool<Postgres>) -> anyhow::Result<()
     assert!(!ws1_user, "user should be removed from test-workspace");
 
     let ws2_user = sqlx::query_scalar!(
-        "SELECT EXISTS(SELECT 1 FROM usr WHERE email = 'test2@windmill.dev' AND workspace_id = 'test-workspace-2')"
+        "SELECT EXISTS(SELECT 1 FROM usr WHERE email = 'test2@example.com' AND workspace_id = 'test-workspace-2')"
     )
     .fetch_one(&db)
     .await?
@@ -770,7 +770,7 @@ async fn test_global_offboard_execution(db: Pool<Postgres>) -> anyhow::Result<()
 
     // Verify global auth deleted (password row)
     let password_exists = sqlx::query_scalar!(
-        "SELECT EXISTS(SELECT 1 FROM password WHERE email = 'test2@windmill.dev')"
+        "SELECT EXISTS(SELECT 1 FROM password WHERE email = 'test2@example.com')"
     )
     .fetch_one(&db)
     .await?
@@ -840,14 +840,14 @@ async fn test_offboard_group_prefixed_member_keeps_group_identities(
 
     sqlx::raw_sql(
         "INSERT INTO password(email, password_hash, login_type, super_admin, verified, name, username)
-         VALUES ('ops-bot@windmill.dev', 'x', 'password', false, true, 'Ops bot', 'group-ops');
+         VALUES ('ops-bot@example.com', 'x', 'password', false, true, 'Ops bot', 'group-ops');
          INSERT INTO usr(workspace_id, email, username, is_admin, role)
-         VALUES ('test-workspace', 'ops-bot@windmill.dev', 'group-ops', false, 'User');
+         VALUES ('test-workspace', 'ops-bot@example.com', 'group-ops', false, 'User');
          INSERT INTO group_(workspace_id, name, summary) VALUES ('test-workspace', 'ops', '');
          INSERT INTO app(workspace_id, path, summary, policy, versions, extra_perms)
          VALUES ('test-workspace', 'f/shared/ops_app', '',
                  '{\"execution_mode\": \"publisher\", \"on_behalf_of\": \"g/ops\",
-                   \"on_behalf_of_email\": \"group-ops@windmill.dev\"}', '{}', '{}');",
+                   \"on_behalf_of_email\": \"group-ops@example.com\"}', '{}', '{}');",
     )
     .execute(&db)
     .await?;

@@ -123,7 +123,7 @@ async fn wac_completion_spans_the_workflow_and_keeps_the_last_segment(
         "INSERT INTO v2_job (id, workspace_id, created_by, created_at, permissioned_as, \
             permissioned_as_email, kind, script_lang, runnable_path, tag, visible_to_owner) \
          VALUES ($1, 'test-workspace', 'test-user', now() - interval '2 hours', 'u/test-user', \
-            'test@windmill.dev', 'script', 'bun', 'u/test-user/wac', 'bun', true)",
+            'test@example.com', 'script', 'bun', 'u/test-user/wac', 'bun', true)",
     )
     .bind(job_id)
     .execute(&db)

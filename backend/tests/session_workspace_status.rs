@@ -52,7 +52,7 @@ async fn test_superadmin_reaches_workspaces_without_a_usr_row(
         "no-such-workspace",
     ];
 
-    // test@windmill.dev is an instance superadmin, and a member of test-workspace only.
+    // test@example.com is an instance superadmin, and a member of test-workspace only.
     let sa = status(port, "SECRET_TOKEN", &ids).await?;
     assert_eq!(sa["admins"], "active");
     assert_eq!(sa["foreign-workspace"], "active");
@@ -63,7 +63,7 @@ async fn test_superadmin_reaches_workspaces_without_a_usr_row(
     // swallow the hard-deleted case, or those sessions would linger forever.
     assert_eq!(sa["no-such-workspace"], "deleted");
 
-    // test2@windmill.dev is not a superadmin, and a member of test-workspace only.
+    // test2@example.com is not a superadmin, and a member of test-workspace only.
     let usr = status(port, "SECRET_TOKEN_2", &ids).await?;
     assert_eq!(usr["admins"], "deleted");
     assert_eq!(usr["foreign-workspace"], "deleted");
@@ -92,13 +92,13 @@ async fn test_session_retention_is_told_only_to_members_who_can_be_authed(
     .execute(&db)
     .await?;
 
-    // test@windmill.dev is a superadmin: authed into every workspace that exists.
+    // test@example.com is a superadmin: authed into every workspace that exists.
     let sa = retention(port, "SECRET_TOKEN", &ids).await?;
     assert_eq!(sa["test-workspace"], 7);
     assert_eq!(sa["foreign-workspace"], 7);
     assert!(!sa.contains_key("no-such-workspace"));
 
-    // test2@windmill.dev is a member of test-workspace only.
+    // test2@example.com is a member of test-workspace only.
     let usr = retention(port, "SECRET_TOKEN_2", &ids).await?;
     assert_eq!(usr["test-workspace"], 7);
     assert!(!usr.contains_key("foreign-workspace"));

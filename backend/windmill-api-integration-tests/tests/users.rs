@@ -32,7 +32,7 @@ async fn test_user_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
         .unwrap();
     assert_eq!(resp.status(), 200);
     let body = resp.json::<serde_json::Value>().await?;
-    assert_eq!(body["email"], "test@windmill.dev");
+    assert_eq!(body["email"], "test@example.com");
 
     // --- get_email ---
     let resp = authed(client().get(format!("{global_base}/email")))
@@ -41,17 +41,17 @@ async fn test_user_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
         .unwrap();
     assert_eq!(resp.status(), 200);
     let email = resp.text().await?;
-    assert_eq!(email, "test@windmill.dev");
+    assert_eq!(email, "test@example.com");
 
     // --- exists_email ---
-    let resp = authed(client().get(format!("{global_base}/exists/test@windmill.dev")))
+    let resp = authed(client().get(format!("{global_base}/exists/test@example.com")))
         .send()
         .await
         .unwrap();
     assert_eq!(resp.status(), 200);
     assert_eq!(resp.json::<bool>().await?, true);
 
-    let resp = authed(client().get(format!("{global_base}/exists/nonexistent@windmill.dev")))
+    let resp = authed(client().get(format!("{global_base}/exists/nonexistent@example.com")))
         .send()
         .await
         .unwrap();
@@ -140,7 +140,7 @@ async fn test_user_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
     resp.json::<Vec<serde_json::Value>>().await?;
 
     // --- username_info ---
-    let resp = authed(client().get(format!("{global_base}/username_info/test@windmill.dev")))
+    let resp = authed(client().get(format!("{global_base}/username_info/test@example.com")))
         .send()
         .await
         .unwrap();
@@ -183,7 +183,7 @@ async fn test_user_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
     assert_eq!(body["progress"], 42);
 
     // --- global update user ---
-    let resp = authed(client().post(format!("{global_base}/update/test2@windmill.dev")))
+    let resp = authed(client().post(format!("{global_base}/update/test2@example.com")))
         .json(&json!({"name": "Updated Test User 2"}))
         .send()
         .await
@@ -265,7 +265,7 @@ async fn test_user_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
     // --- create user (global, EE-gated in OSS) ---
     let resp = authed(client().post(format!("{global_base}/create")))
         .json(&json!({
-            "email": "newglobaluser@windmill.dev",
+            "email": "newglobaluser@example.com",
             "password": "test-password-123",
             "super_admin": false,
             "name": "New Global User"
@@ -283,7 +283,7 @@ async fn test_user_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
     if create_status == 201 {
         // --- rename user (only if create succeeded / EE) ---
         let resp =
-            authed(client().post(format!("{global_base}/rename/newglobaluser@windmill.dev")))
+            authed(client().post(format!("{global_base}/rename/newglobaluser@example.com")))
                 .json(&json!({"new_username": "renamed_user"}))
                 .send()
                 .await
@@ -292,7 +292,7 @@ async fn test_user_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
 
         // --- global delete user ---
         let resp =
-            authed(client().delete(format!("{global_base}/delete/newglobaluser@windmill.dev")))
+            authed(client().delete(format!("{global_base}/delete/newglobaluser@example.com")))
                 .send()
                 .await
                 .unwrap();
@@ -312,7 +312,7 @@ async fn test_user_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
     // relaying the hash parser's message to an unauthenticated caller.
     let resp = client()
         .post(format!("{auth_base}/login"))
-        .json(&json!({"email": "test@windmill.dev", "password": "wrong-password"}))
+        .json(&json!({"email": "test@example.com", "password": "wrong-password"}))
         .send()
         .await
         .unwrap();
@@ -348,7 +348,7 @@ async fn test_user_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
     // --- request_password_reset (returns 400 if SMTP not configured) ---
     let resp = client()
         .post(format!("{auth_base}/request_password_reset"))
-        .json(&json!({"email": "test@windmill.dev"}))
+        .json(&json!({"email": "test@example.com"}))
         .send()
         .await
         .unwrap();
@@ -381,7 +381,7 @@ async fn test_user_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
     assert_eq!(resp.status(), 200);
     let body = resp.json::<serde_json::Value>().await?;
     assert_eq!(body["username"], "test-user");
-    assert_eq!(body["email"], "test@windmill.dev");
+    assert_eq!(body["email"], "test@example.com");
     assert_eq!(body["is_admin"], true);
 
     // --- list ---
@@ -428,7 +428,7 @@ async fn test_user_endpoints(db: Pool<Postgres>) -> anyhow::Result<()> {
         .unwrap();
     assert_eq!(resp.status(), 200);
     let email = resp.text().await?;
-    assert_eq!(email, "test@windmill.dev");
+    assert_eq!(email, "test@example.com");
 
     // --- exists ---
     let resp = authed(client().post(format!("{base}/exists")))
@@ -525,9 +525,9 @@ async fn test_list_addable_instance_users(db: Pool<Postgres>) -> anyhow::Result<
     // The three fixture accounts are all members of test-workspace already.
     sqlx::query(
         "INSERT INTO password(email, password_hash, login_type, verified, username, disabled) VALUES
-         ('addable@windmill.dev', 'x', 'password', true, 'addable-user', false),
-         ('with_underscore@windmill.dev', 'x', 'password', true, 'underscored', false),
-         ('gone@windmill.dev', 'x', 'password', true, 'gone-user', true)"
+         ('addable@example.com', 'x', 'password', true, 'addable-user', false),
+         ('with_underscore@example.com', 'x', 'password', true, 'underscored', false),
+         ('gone@example.com', 'x', 'password', true, 'gone-user', true)"
     )
     .execute(&db)
     .await?;
@@ -557,27 +557,27 @@ async fn test_list_addable_instance_users(db: Pool<Postgres>) -> anyhow::Result<
     assert_eq!(
         emails("").await,
         vec![
-            "addable@windmill.dev",
+            "addable@example.com",
             // seeded by the migrations, not a member of test-workspace
-            "admin@windmill.dev",
-            "with_underscore@windmill.dev"
+            "admin@example.com",
+            "with_underscore@example.com"
         ]
     );
 
     // The exclusions are part of the query, so the limit counts addable accounts only — a
     // workspace whose members sort first must not swallow the whole page.
-    assert_eq!(emails("per_page=1").await, vec!["addable@windmill.dev"]);
+    assert_eq!(emails("per_page=1").await, vec!["addable@example.com"]);
 
     // Search matches the instance username as well as the email.
     assert_eq!(
         emails("search=addable-user").await,
-        vec!["addable@windmill.dev"]
+        vec!["addable@example.com"]
     );
 
     // Wildcards in the search are matched literally rather than expanded.
     assert_eq!(
         emails("search=_").await,
-        vec!["with_underscore@windmill.dev"]
+        vec!["with_underscore@example.com"]
     );
     assert!(emails("search=%25").await.is_empty());
 
@@ -606,35 +606,35 @@ async fn test_change_user_email(db: Pool<Postgres>) -> anyhow::Result<()> {
             .send()
     };
 
-    sqlx::query!("UPDATE password SET username = 'test-user-2' WHERE email = 'test2@windmill.dev'")
+    sqlx::query!("UPDATE password SET username = 'test-user-2' WHERE email = 'test2@example.com'")
         .execute(&db)
         .await?;
-    sqlx::query!("UPDATE workspace SET owner = 'test2@windmill.dev' WHERE id = 'test-workspace'")
+    sqlx::query!("UPDATE workspace SET owner = 'test2@example.com' WHERE id = 'test-workspace'")
         .execute(&db)
         .await?;
     // A user whose username is their email is stored as the bare address in `permissioned_as` and
     // in an app's policy, rather than as `u/{username}`.
     sqlx::query!(
         "INSERT INTO schedule(workspace_id, path, edited_by, schedule, timezone, enabled, script_path, is_flow, args, email, permissioned_as)
-         VALUES ('test-workspace', 'u/test-user-2/sched', 'test-user-2', '0 0 1 1 *', 'UTC', false, 'u/test-user-2/s', false, '{}'::json, 'test2@windmill.dev', 'test2@windmill.dev')"
+         VALUES ('test-workspace', 'u/test-user-2/sched', 'test-user-2', '0 0 1 1 *', 'UTC', false, 'u/test-user-2/s', false, '{}'::json, 'test2@example.com', 'test2@example.com')"
     )
     .execute(&db)
     .await?;
     sqlx::query!(
         "INSERT INTO app(workspace_id, path, summary, policy, versions)
-         VALUES ('test-workspace', 'u/test-user-2/app', '', '{\"on_behalf_of\": \"test2@windmill.dev\", \"on_behalf_of_email\": \"test2@windmill.dev\"}'::jsonb, '{}')"
+         VALUES ('test-workspace', 'u/test-user-2/app', '', '{\"on_behalf_of\": \"test2@example.com\", \"on_behalf_of_email\": \"test2@example.com\"}'::jsonb, '{}')"
     )
     .execute(&db)
     .await?;
     sqlx::query!(
         "INSERT INTO folder(workspace_id, name, display_name, owners, extra_perms, default_permissioned_as)
          VALUES ('test-workspace', 'fold', 'fold', '{}', '{}'::jsonb,
-                 '[{\"path_glob\": \"a/**\", \"permissioned_as\": \"u/other\"}, {\"path_glob\": \"**\", \"permissioned_as\": \"test2@windmill.dev\"}]'::jsonb)"
+                 '[{\"path_glob\": \"a/**\", \"permissioned_as\": \"u/other\"}, {\"path_glob\": \"**\", \"permissioned_as\": \"test2@example.com\"}]'::jsonb)"
     )
     .execute(&db)
     .await?;
 
-    let resp = change_email("test2@windmill.dev", "renamed@windmill.dev")
+    let resp = change_email("test2@example.com", "renamed@example.com")
         .await
         .unwrap();
     assert_eq!(resp.status(), 200, "change_email: {}", resp.text().await?);
@@ -642,13 +642,13 @@ async fn test_change_user_email(db: Pool<Postgres>) -> anyhow::Result<()> {
     // The account row is moved, not recreated, so the instance-wide username and the workspace
     // membership follow the new address.
     let username =
-        sqlx::query_scalar!("SELECT username FROM password WHERE email = 'renamed@windmill.dev'")
+        sqlx::query_scalar!("SELECT username FROM password WHERE email = 'renamed@example.com'")
             .fetch_one(&db)
             .await?;
     assert_eq!(username.as_deref(), Some("test-user-2"));
 
     let workspaces =
-        sqlx::query_scalar!("SELECT workspace_id FROM usr WHERE email = 'renamed@windmill.dev'")
+        sqlx::query_scalar!("SELECT workspace_id FROM usr WHERE email = 'renamed@example.com'")
             .fetch_all(&db)
             .await?;
     assert_eq!(workspaces, vec!["test-workspace".to_string()]);
@@ -656,7 +656,7 @@ async fn test_change_user_email(db: Pool<Postgres>) -> anyhow::Result<()> {
     let owner = sqlx::query_scalar!("SELECT owner FROM workspace WHERE id = 'test-workspace'")
         .fetch_one(&db)
         .await?;
-    assert_eq!(owner, "renamed@windmill.dev");
+    assert_eq!(owner, "renamed@example.com");
 
     // A `permissioned_as` (or app policy) holding the bare address is the sole identity reference
     // those rows have: left stale, the schedule tick and the deployed app run as an account that no
@@ -666,7 +666,7 @@ async fn test_change_user_email(db: Pool<Postgres>) -> anyhow::Result<()> {
     )
     .fetch_one(&db)
     .await?;
-    assert_eq!(permissioned_as, "renamed@windmill.dev");
+    assert_eq!(permissioned_as, "renamed@example.com");
 
     let policy = sqlx::query_scalar!(
         "SELECT policy::text FROM app WHERE path = 'u/test-user-2/app' AND workspace_id = 'test-workspace'"
@@ -675,7 +675,7 @@ async fn test_change_user_email(db: Pool<Postgres>) -> anyhow::Result<()> {
     .await?
     .unwrap_or_default();
     assert!(
-        !policy.contains("test2@windmill.dev") && policy.contains("renamed@windmill.dev"),
+        !policy.contains("test2@example.com") && policy.contains("renamed@example.com"),
         "app policy should carry only the new address: {policy}"
     );
 
@@ -688,52 +688,52 @@ async fn test_change_user_email(db: Pool<Postgres>) -> anyhow::Result<()> {
     .unwrap_or_default();
     let rules: serde_json::Value = serde_json::from_str(&rules)?;
     assert_eq!(rules[0]["permissioned_as"], "u/other");
-    assert_eq!(rules[1]["permissioned_as"], "renamed@windmill.dev");
+    assert_eq!(rules[1]["permissioned_as"], "renamed@example.com");
 
     let old_rows =
-        sqlx::query_scalar!("SELECT COUNT(*) FROM password WHERE email = 'test2@windmill.dev'")
+        sqlx::query_scalar!("SELECT COUNT(*) FROM password WHERE email = 'test2@example.com'")
             .fetch_one(&db)
             .await?;
     assert_eq!(old_rows, Some(0));
 
     // Moving onto an address that already has an account would merge two identities. Login
     // lowercases what it is given, so a case-only difference collides just the same.
-    let resp = change_email("test3@windmill.dev", "renamed@windmill.dev")
+    let resp = change_email("test3@example.com", "renamed@example.com")
         .await
         .unwrap();
     assert_eq!(resp.status(), 400);
 
     sqlx::query!(
-        "UPDATE password SET email = 'Legacy@windmill.dev' WHERE email = 'renamed@windmill.dev'"
+        "UPDATE password SET email = 'Legacy@example.com' WHERE email = 'renamed@example.com'"
     )
     .execute(&db)
     .await?;
-    let resp = change_email("test3@windmill.dev", "legacy@windmill.dev")
+    let resp = change_email("test3@example.com", "legacy@example.com")
         .await
         .unwrap();
     assert_eq!(resp.status(), 400);
 
-    let resp = change_email("test3@windmill.dev", "not-an-email")
+    let resp = change_email("test3@example.com", "not-an-email")
         .await
         .unwrap();
     assert_eq!(resp.status(), 400);
 
-    let resp = change_email("nobody@windmill.dev", "somebody@windmill.dev")
+    let resp = change_email("nobody@example.com", "somebody@example.com")
         .await
         .unwrap();
     assert_eq!(resp.status(), 404);
 
     // Moving your own account would leave your cached identity pointing at a deleted address.
-    let resp = change_email("test@windmill.dev", "self@windmill.dev")
+    let resp = change_email("test@example.com", "self@example.com")
         .await
         .unwrap();
     assert_eq!(resp.status(), 400);
 
     // Only super admins may move an account.
     let resp = client()
-        .post(format!("{global_base}/change_email/test3@windmill.dev"))
+        .post(format!("{global_base}/change_email/test3@example.com"))
         .header("Authorization", "Bearer SECRET_TOKEN_3")
-        .json(&json!({ "new_email": "hijacked@windmill.dev" }))
+        .json(&json!({ "new_email": "hijacked@example.com" }))
         .send()
         .await
         .unwrap();
@@ -754,13 +754,13 @@ async fn test_change_user_email_to_slash_address(db: Pool<Postgres>) -> anyhow::
 
     sqlx::query!(
         "INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-         VALUES ('ext@windmill.dev', 'not-a-real-hash', 'password', true, true, 'Ext')"
+         VALUES ('ext@example.com', 'not-a-real-hash', 'password', true, true, 'Ext')"
     )
     .execute(&db)
     .await?;
     sqlx::query!(
         "INSERT INTO script (workspace_id, path, hash, content, summary, description, language, created_by, created_at, on_behalf_of)
-         VALUES ('test-workspace', 'u/test-user/s', 93001, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'ext@windmill.dev')"
+         VALUES ('test-workspace', 'u/test-user/s', 93001, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'ext@example.com')"
     )
     .execute(&db)
     .await?;
@@ -768,8 +768,8 @@ async fn test_change_user_email_to_slash_address(db: Pool<Postgres>) -> anyhow::
     // The principal follows the address, and a job row carries it in a narrower column than the
     // runnable does, so a move that would make it unenqueueable is refused rather than silently
     // leaving runnables that look configured and cannot start.
-    let resp = authed(client().post(format!("{global_base}/change_email/ext@windmill.dev")))
-        .json(&json!({ "new_email": "a-very-long-superadmin-address-for-this-test@windmill.dev" }))
+    let resp = authed(client().post(format!("{global_base}/change_email/ext@example.com")))
+        .json(&json!({ "new_email": "a-very-long-superadmin-address-for-this-test@example.com" }))
         .send()
         .await?;
     let status = resp.status();
@@ -777,8 +777,8 @@ async fn test_change_user_email_to_slash_address(db: Pool<Postgres>) -> anyhow::
     assert_eq!(status, 400, "{body}");
     assert!(body.contains("characters a job can carry"), "{body}");
 
-    let resp = authed(client().post(format!("{global_base}/change_email/ext@windmill.dev")))
-        .json(&json!({ "new_email": "ops/alice@windmill.dev" }))
+    let resp = authed(client().post(format!("{global_base}/change_email/ext@example.com")))
+        .json(&json!({ "new_email": "ops/alice@example.com" }))
         .send()
         .await?;
     assert_eq!(resp.status(), 200, "change_email: {}", resp.text().await?);
@@ -790,14 +790,14 @@ async fn test_change_user_email_to_slash_address(db: Pool<Postgres>) -> anyhow::
         .fetch_one(&db)
         .await?
         .as_deref(),
-        Some("u/ops/alice@windmill.dev"),
-        "left bare, the new address would come back as group 'alice@windmill.dev'"
+        Some("u/ops/alice@example.com"),
+        "left bare, the new address would come back as group 'alice@example.com'"
     );
 
     Ok(())
 }
 
-/// A group's synthetic address (`group-{name}@windmill.dev`) can also be a real user's, and a
+/// A group's synthetic address (`group-{name}@example.com`) can also be a real user's, and a
 /// runnable configured for the *group* carries that address next to `g/{name}`. Moving the
 /// colliding user's account must leave it alone: rewriting one half of the pair would leave it
 /// naming two different people, which the deploy path rejects.
@@ -808,12 +808,12 @@ async fn test_change_user_email_leaves_group_identities(db: Pool<Postgres>) -> a
     let global_base = format!("http://localhost:{}/api/users", server.addr.port());
 
     sqlx::query!(
-        "UPDATE password SET email = 'group-ops@windmill.dev' WHERE email = 'test2@windmill.dev'"
+        "UPDATE password SET email = 'group-ops@example.com' WHERE email = 'test2@example.com'"
     )
     .execute(&db)
     .await?;
     sqlx::query!(
-        "UPDATE usr SET email = 'group-ops@windmill.dev' WHERE email = 'test2@windmill.dev'"
+        "UPDATE usr SET email = 'group-ops@example.com' WHERE email = 'test2@example.com'"
     )
     .execute(&db)
     .await?;
@@ -829,30 +829,30 @@ async fn test_change_user_email_leaves_group_identities(db: Pool<Postgres>) -> a
     // now holds it: rewriting one half leaves the pair naming two accounts.
     sqlx::query!(
         "INSERT INTO app(workspace_id, path, summary, policy, versions)
-         VALUES ('test-workspace', 'u/test-user/g', '', '{\"on_behalf_of\": \"g/ops\", \"on_behalf_of_email\": \"group-ops@windmill.dev\"}'::jsonb, '{}'),
-                ('test-workspace', 'u/test-user/u', '', '{\"on_behalf_of\": \"u/test-user-2\", \"on_behalf_of_email\": \"group-ops@windmill.dev\"}'::jsonb, '{}')"
+         VALUES ('test-workspace', 'u/test-user/g', '', '{\"on_behalf_of\": \"g/ops\", \"on_behalf_of_email\": \"group-ops@example.com\"}'::jsonb, '{}'),
+                ('test-workspace', 'u/test-user/u', '', '{\"on_behalf_of\": \"u/test-user-2\", \"on_behalf_of_email\": \"group-ops@example.com\"}'::jsonb, '{}')"
     )
     .execute(&db)
     .await?;
 
     sqlx::query!(
         "INSERT INTO script (workspace_id, path, hash, content, summary, description, language, created_by, created_at, on_behalf_of, on_behalf_of_email)
-         VALUES ('test-workspace', 'u/test-user/sg', 95001, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'g/ops', 'group-ops@windmill.dev'),
-                ('test-workspace', 'u/test-user/su', 95002, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'u/test-user-2', 'group-ops@windmill.dev')"
+         VALUES ('test-workspace', 'u/test-user/sg', 95001, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'g/ops', 'group-ops@example.com'),
+                ('test-workspace', 'u/test-user/su', 95002, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'u/test-user-2', 'group-ops@example.com')"
     )
     .execute(&db)
     .await?;
 
     sqlx::query!(
         "INSERT INTO draft(workspace_id, path, typ, value, email)
-         VALUES ('test-workspace', 'u/test-user/dg', 'script', '{\"on_behalf_of\": \"g/ops\", \"on_behalf_of_email\": \"group-ops@windmill.dev\"}'::json, 'test@windmill.dev'),
-                ('test-workspace', 'u/test-user/du', 'script', '{\"on_behalf_of\": \"u/test-user-2\", \"on_behalf_of_email\": \"group-ops@windmill.dev\"}'::json, 'test@windmill.dev')"
+         VALUES ('test-workspace', 'u/test-user/dg', 'script', '{\"on_behalf_of\": \"g/ops\", \"on_behalf_of_email\": \"group-ops@example.com\"}'::json, 'test@example.com'),
+                ('test-workspace', 'u/test-user/du', 'script', '{\"on_behalf_of\": \"u/test-user-2\", \"on_behalf_of_email\": \"group-ops@example.com\"}'::json, 'test@example.com')"
     )
     .execute(&db)
     .await?;
 
-    let resp = authed(client().post(format!("{global_base}/change_email/group-ops@windmill.dev")))
-        .json(&json!({ "new_email": "renamed@windmill.dev" }))
+    let resp = authed(client().post(format!("{global_base}/change_email/group-ops@example.com")))
+        .json(&json!({ "new_email": "renamed@example.com" }))
         .send()
         .await?;
     assert_eq!(resp.status(), 200, "change_email: {}", resp.text().await?);
@@ -867,8 +867,8 @@ async fn test_change_user_email_leaves_group_identities(db: Pool<Postgres>) -> a
             .map(|r| (r.path.as_str(), r.email.as_deref()))
             .collect::<Vec<_>>(),
         vec![
-            ("u/test-user/g", Some("group-ops@windmill.dev")),
-            ("u/test-user/u", Some("renamed@windmill.dev")),
+            ("u/test-user/g", Some("group-ops@example.com")),
+            ("u/test-user/u", Some("renamed@example.com")),
         ],
         "the group-owned app keeps the group's address; the user-owned one moves"
     );
@@ -884,8 +884,8 @@ async fn test_change_user_email_leaves_group_identities(db: Pool<Postgres>) -> a
             .map(|r| (r.path.as_str(), r.email.as_deref()))
             .collect::<Vec<_>>(),
         vec![
-            ("u/test-user/sg", Some("group-ops@windmill.dev")),
-            ("u/test-user/su", Some("renamed@windmill.dev")),
+            ("u/test-user/sg", Some("group-ops@example.com")),
+            ("u/test-user/su", Some("renamed@example.com")),
         ],
         "the group-owned script keeps the group's address; the user-owned one moves"
     );
@@ -904,12 +904,12 @@ async fn test_change_user_email_leaves_group_identities(db: Pool<Postgres>) -> a
             (
                 "u/test-user/dg",
                 Some("g/ops"),
-                Some("group-ops@windmill.dev")
+                Some("group-ops@example.com")
             ),
             (
                 "u/test-user/du",
                 Some("u/test-user-2"),
-                Some("renamed@windmill.dev")
+                Some("renamed@example.com")
             ),
         ],
         "a draft's pair moves as a whole or not at all — either half left behind is a 400 on deploy"
@@ -931,10 +931,10 @@ async fn test_drafts_follow_their_owner_without_a_fkey(db: Pool<Postgres>) -> an
     // an accountless principal, so `change_email`'s "address is free" check does not see it.
     sqlx::query!(
         "INSERT INTO draft(workspace_id, path, typ, value, email) VALUES
-            ('test-workspace', 'u/ext/s', 'script', '{}'::json, 'ext-jwt@windmill.dev'),
-            ('test-workspace', 'u/two/s', 'script', '{\"summary\": \"moving\"}'::json, 'test2@windmill.dev'),
-            ('test-workspace', 'u/two/s', 'script', '{\"summary\": \"displaced\"}'::json, 'renamed@windmill.dev'),
-            ('test-workspace', 'u/three/s', 'script', '{}'::json, 'test3@windmill.dev')"
+            ('test-workspace', 'u/ext/s', 'script', '{}'::json, 'ext-jwt@example.com'),
+            ('test-workspace', 'u/two/s', 'script', '{\"summary\": \"moving\"}'::json, 'test2@example.com'),
+            ('test-workspace', 'u/two/s', 'script', '{\"summary\": \"displaced\"}'::json, 'renamed@example.com'),
+            ('test-workspace', 'u/three/s', 'script', '{}'::json, 'test3@example.com')"
     )
     .execute(&db)
     .await?;
@@ -957,8 +957,8 @@ async fn test_drafts_follow_their_owner_without_a_fkey(db: Pool<Postgres>) -> an
         .expect("the accountless owner's draft is listed");
     assert_eq!(ext.get("draft_users"), None);
 
-    let resp = authed(client().post(format!("{global_base}/change_email/test2@windmill.dev")))
-        .json(&json!({ "new_email": "renamed@windmill.dev" }))
+    let resp = authed(client().post(format!("{global_base}/change_email/test2@example.com")))
+        .json(&json!({ "new_email": "renamed@example.com" }))
         .send()
         .await
         .unwrap();
@@ -973,11 +973,11 @@ async fn test_drafts_follow_their_owner_without_a_fkey(db: Pool<Postgres>) -> an
             .iter()
             .map(|r| (r.email.as_deref(), r.summary.as_deref()))
             .collect::<Vec<_>>(),
-        vec![(Some("renamed@windmill.dev"), Some("moving"))],
+        vec![(Some("renamed@example.com"), Some("moving"))],
         "the moving account's draft wins the unique index it now collides on"
     );
 
-    let resp = authed(client().delete(format!("{global_base}/delete/test3@windmill.dev")))
+    let resp = authed(client().delete(format!("{global_base}/delete/test3@example.com")))
         .send()
         .await
         .unwrap();
@@ -1009,7 +1009,7 @@ async fn test_impersonation_session_is_never_refreshed(db: Pool<Postgres>) -> an
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, email, label, expiration)
          VALUES (encode(sha256('IMPERSONATION_TOKEN'::bytea), 'hex'), 'IMPERSONAT',
-                 'test2@windmill.dev', 'impersonation:test@windmill.dev', now() + interval '1 day')",
+                 'test2@example.com', 'impersonation:test@example.com', now() + interval '1 day')",
     )
     .execute(&db)
     .await?;
@@ -1032,7 +1032,7 @@ async fn test_impersonation_session_is_never_refreshed(db: Pool<Postgres>) -> an
     assert_eq!(refreshed, "this session cannot be refreshed");
 
     let sessions: i64 = sqlx::query_scalar(
-        "SELECT count(*) FROM token WHERE email = 'test2@windmill.dev' AND label = 'session'",
+        "SELECT count(*) FROM token WHERE email = 'test2@example.com' AND label = 'session'",
     )
     .fetch_one(&db)
     .await?;
@@ -1057,18 +1057,18 @@ async fn test_set_password_revokes_mcp_oauth_grants(db: Pool<Postgres>) -> anyho
         "INSERT INTO mcp_oauth_server_client (client_id, client_name, redirect_uris)
          VALUES ('mcp-client', 'MCP client', ARRAY['http://localhost/cb']);
          INSERT INTO token (token_hash, token_prefix, email, label, expiration)
-         VALUES (encode(sha256('MCP_ACCESS_TOKEN'::bytea), 'hex'), 'MCP_ACCESS', 'test2@windmill.dev',
+         VALUES (encode(sha256('MCP_ACCESS_TOKEN'::bytea), 'hex'), 'MCP_ACCESS', 'test2@example.com',
                  'mcp-oauth-mcp-client', now() + interval '7 days'),
-                (encode(sha256('OTHER_MCP_TOKEN'::bytea), 'hex'), 'OTHER_MCP_', 'test3@windmill.dev',
+                (encode(sha256('OTHER_MCP_TOKEN'::bytea), 'hex'), 'OTHER_MCP_', 'test3@example.com',
                  'mcp-oauth-mcp-client', now() + interval '7 days');
          INSERT INTO mcp_oauth_refresh_token
              (refresh_token, access_token_hash, client_id, user_email, workspace_id, scopes, token_family, expires_at)
          VALUES ('test2-refresh', encode(sha256('MCP_ACCESS_TOKEN'::bytea), 'hex'), 'mcp-client',
-                 'test2@windmill.dev', 'test-workspace', ARRAY['mcp:all'], gen_random_uuid(), now() + interval '30 days'),
+                 'test2@example.com', 'test-workspace', ARRAY['mcp:all'], gen_random_uuid(), now() + interval '30 days'),
                 ('test3-refresh', encode(sha256('OTHER_MCP_TOKEN'::bytea), 'hex'), 'mcp-client',
-                 'test3@windmill.dev', 'test-workspace', ARRAY['mcp:all'], gen_random_uuid(), now() + interval '30 days');
+                 'test3@example.com', 'test-workspace', ARRAY['mcp:all'], gen_random_uuid(), now() + interval '30 days');
          INSERT INTO mcp_oauth_server_code (code, client_id, user_email, workspace_id, scopes, redirect_uri)
-         VALUES ('test2-code', 'mcp-client', 'test2@windmill.dev', 'test-workspace', ARRAY['mcp:all'],
+         VALUES ('test2-code', 'mcp-client', 'test2@example.com', 'test-workspace', ARRAY['mcp:all'],
                  'http://localhost/cb');",
     )
     .execute(&db)
@@ -1078,12 +1078,12 @@ async fn test_set_password_revokes_mcp_oauth_grants(db: Pool<Postgres>) -> anyho
     // password change is waiting on that lock.
     let mut grant = db.begin().await?;
     sqlx::query("SELECT 1 FROM password WHERE email = $1 FOR SHARE")
-        .bind("test2@windmill.dev")
+        .bind("test2@example.com")
         .execute(&mut *grant)
         .await?;
     let request = tokio::spawn(
         authed(client().post(format!(
-            "http://localhost:{}/api/users/set_password_of/test2@windmill.dev",
+            "http://localhost:{}/api/users/set_password_of/test2@example.com",
             server.addr.port()
         )))
         .json(&json!({"password": "new-test-password-123"}))
@@ -1108,12 +1108,12 @@ async fn test_set_password_revokes_mcp_oauth_grants(db: Pool<Postgres>) -> anyho
     );
     sqlx::raw_sql(
         "INSERT INTO token (token_hash, token_prefix, email, label, expiration)
-         VALUES (encode(sha256('MCP_ROTATED_TOKEN'::bytea), 'hex'), 'MCP_ROTATE', 'test2@windmill.dev',
+         VALUES (encode(sha256('MCP_ROTATED_TOKEN'::bytea), 'hex'), 'MCP_ROTATE', 'test2@example.com',
                  'mcp-oauth-mcp-client', now() + interval '7 days');
          INSERT INTO mcp_oauth_refresh_token
              (refresh_token, access_token_hash, client_id, user_email, workspace_id, scopes, token_family, expires_at)
          VALUES ('test2-rotated', encode(sha256('MCP_ROTATED_TOKEN'::bytea), 'hex'), 'mcp-client',
-                 'test2@windmill.dev', 'test-workspace', ARRAY['mcp:all'], gen_random_uuid(), now() + interval '30 days');",
+                 'test2@example.com', 'test-workspace', ARRAY['mcp:all'], gen_random_uuid(), now() + interval '30 days');",
     )
     .execute(&mut *grant)
     .await?;
@@ -1123,19 +1123,19 @@ async fn test_set_password_revokes_mcp_oauth_grants(db: Pool<Postgres>) -> anyho
     assert_eq!(resp.status(), 200, "{}", resp.text().await?);
 
     let labels: Vec<(String, String)> = sqlx::query_as(
-        "SELECT email, label FROM token WHERE email IN ('test2@windmill.dev', 'test3@windmill.dev') ORDER BY email, label",
+        "SELECT email, label FROM token WHERE email IN ('test2@example.com', 'test3@example.com') ORDER BY email, label",
     )
     .fetch_all(&db)
     .await?;
     assert_eq!(
         labels,
         vec![
-            ("test2@windmill.dev".to_string(), "test token 2".to_string()),
+            ("test2@example.com".to_string(), "test token 2".to_string()),
             (
-                "test3@windmill.dev".to_string(),
+                "test3@example.com".to_string(),
                 "mcp-oauth-mcp-client".to_string()
             ),
-            ("test3@windmill.dev".to_string(), "test token 3".to_string()),
+            ("test3@example.com".to_string(), "test token 3".to_string()),
         ]
     );
     let refresh: Vec<String> = sqlx::query_scalar(
@@ -1174,7 +1174,7 @@ async fn test_rename_keeps_other_workspaces_like_named_memberships(
     sqlx::raw_sql(
         "INSERT INTO workspace (id, name, owner) VALUES ('other-workspace', 'other', 'test-user');
          INSERT INTO usr (workspace_id, email, username, is_admin, role)
-             VALUES ('other-workspace', 'test3@windmill.dev', 'test-user-2', false, 'User');
+             VALUES ('other-workspace', 'test3@example.com', 'test-user-2', false, 'User');
          INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
              ('test-workspace', 'ops', '', '{}'), ('other-workspace', 'finance', '', '{}');
          INSERT INTO usr_to_group (workspace_id, group_, usr) VALUES
@@ -1185,7 +1185,7 @@ async fn test_rename_keeps_other_workspaces_like_named_memberships(
     .await?;
 
     let resp = authed(client().post(format!(
-        "http://localhost:{port}/api/users/rename/test2@windmill.dev"
+        "http://localhost:{port}/api/users/rename/test2@example.com"
     )))
     .json(&json!({ "new_username": "alice" }))
     .send()
@@ -1225,14 +1225,14 @@ async fn test_rename_from_reserved_name_keeps_system_jobs(
     let port = server.addr.port();
 
     sqlx::raw_sql(
-        "UPDATE usr SET username = 'superadmin_secret' WHERE email = 'test3@windmill.dev';
-         UPDATE password SET username = 'superadmin_secret' WHERE email = 'test3@windmill.dev';
-         UPDATE usr SET username = 'sso' WHERE email = 'test2@windmill.dev';
-         UPDATE password SET username = 'sso' WHERE email = 'test2@windmill.dev';
+        "UPDATE usr SET username = 'superadmin_secret' WHERE email = 'test3@example.com';
+         UPDATE password SET username = 'superadmin_secret' WHERE email = 'test3@example.com';
+         UPDATE usr SET username = 'sso' WHERE email = 'test2@example.com';
+         UPDATE password SET username = 'sso' WHERE email = 'test2@example.com';
          INSERT INTO password (email, password_hash, login_type, verified, username)
-         VALUES ('test4@windmill.dev', 'not-a-real-hash', 'password', true, 'anonymous');
+         VALUES ('test4@example.com', 'not-a-real-hash', 'password', true, 'anonymous');
          INSERT INTO usr (workspace_id, email, username, is_admin, role)
-         VALUES ('test-workspace', 'test4@windmill.dev', 'anonymous', false, 'User');
+         VALUES ('test-workspace', 'test4@example.com', 'anonymous', false, 'User');
          INSERT INTO v2_job (id, workspace_id, created_by, permissioned_as, kind, tag, args)
          VALUES (gen_random_uuid(), 'test-workspace', 'superadmin_secret', 'u/superadmin_secret', 'script', 'deno', '{}'::jsonb),
                 (gen_random_uuid(), 'test-workspace', 'sso', 'u/sso', 'script', 'deno', '{}'::jsonb),
@@ -1243,9 +1243,9 @@ async fn test_rename_from_reserved_name_keeps_system_jobs(
     .await?;
 
     for (email, new_username) in [
-        ("test3@windmill.dev", "former_secret"),
-        ("test2@windmill.dev", "former_sso"),
-        ("test4@windmill.dev", "former_anonymous"),
+        ("test3@example.com", "former_secret"),
+        ("test2@example.com", "former_sso"),
+        ("test4@example.com", "former_anonymous"),
     ] {
         let resp =
             authed(client().post(format!("http://localhost:{port}/api/users/rename/{email}")))
@@ -1256,7 +1256,7 @@ async fn test_rename_from_reserved_name_keeps_system_jobs(
     }
 
     let username: String =
-        sqlx::query_scalar("SELECT username FROM usr WHERE email = 'test3@windmill.dev'")
+        sqlx::query_scalar("SELECT username FROM usr WHERE email = 'test3@example.com'")
             .fetch_one(&db)
             .await?;
     assert_eq!(username, "former_secret");
@@ -1294,7 +1294,7 @@ async fn test_rename_moves_run_as_of_schedules_and_triggers(
 
     sqlx::raw_sql(
         r#"INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, permissioned_as, extra_perms)
-           VALUES ('test-workspace', 'f/ops/nightly', 'test-user-2', NOW(), '0 * * * *', 'UTC', true, 'f/ops/job', false, 'test2@windmill.dev', 'u/test-user-2', '{}');
+           VALUES ('test-workspace', 'f/ops/nightly', 'test-user-2', NOW(), '0 * * * *', 'UTC', true, 'f/ops/job', false, 'test2@example.com', 'u/test-user-2', '{}');
          INSERT INTO http_trigger (workspace_id, path, route_path, route_path_key, script_path, is_flow, edited_by, permissioned_as, edited_at, extra_perms, http_method, authentication_method, mode)
            VALUES ('test-workspace', 'u/test-user-2/hook', '/hook', 'hook', 'u/test-user-2/job', false, 'test-user-2', 'u/test-user-2', NOW(), '{"u/test-user-2": true}', 'post', 'none', 'enabled');
          INSERT INTO kafka_trigger (workspace_id, path, kafka_resource_path, topics, group_id, script_path, is_flow, edited_by, permissioned_as)
@@ -1309,7 +1309,7 @@ async fn test_rename_moves_run_as_of_schedules_and_triggers(
     .await?;
 
     let resp = authed(client().post(format!(
-        "http://localhost:{port}/api/users/rename/test2@windmill.dev"
+        "http://localhost:{port}/api/users/rename/test2@example.com"
     )))
     .json(&json!({ "new_username": "alice" }))
     .send()
@@ -1372,7 +1372,7 @@ async fn test_rename_moves_handler_paths(db: Pool<Postgres>) -> anyhow::Result<(
 
     sqlx::raw_sql(
         r#"INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, permissioned_as, extra_perms, on_failure, on_recovery, on_success, dynamic_skip)
-           VALUES ('test-workspace', 'f/ops/nightly', 'test-user', NOW(), '0 * * * *', 'UTC', true, 'f/ops/job', false, 'test@windmill.dev', 'u/test-user', '{}',
+           VALUES ('test-workspace', 'f/ops/nightly', 'test-user', NOW(), '0 * * * *', 'UTC', true, 'f/ops/job', false, 'test@example.com', 'u/test-user', '{}',
                    'script/u/test-user-2/on_fail', 'flow/u/test-user-2/on_recover', 'script/u/test-user/on_success', 'u/test-user-2/skip');
          INSERT INTO http_trigger (workspace_id, path, route_path, route_path_key, script_path, is_flow, edited_by, permissioned_as, edited_at, extra_perms, http_method, authentication_method, mode, error_handler_path)
            VALUES ('test-workspace', 'f/ops/hook', '/hook', 'hook', 'f/ops/job', false, 'test-user', 'u/test-user', NOW(), '{}', 'post', 'none', 'enabled', 'u/test-user-2/trigger_err');
@@ -1392,7 +1392,7 @@ async fn test_rename_moves_handler_paths(db: Pool<Postgres>) -> anyhow::Result<(
     .await?;
 
     let resp = authed(client().post(format!(
-        "http://localhost:{port}/api/users/rename/test2@windmill.dev"
+        "http://localhost:{port}/api/users/rename/test2@example.com"
     )))
     .json(&json!({ "new_username": "alice" }))
     .send()
@@ -1486,16 +1486,16 @@ async fn test_rename_superadmin_moves_run_as_outside_their_workspaces(
     sqlx::raw_sql(
         r#"INSERT INTO workspace (id, name, owner) VALUES ('no-member', 'no-member', 'test-user'), ('like-named', 'like-named', 'test-user');
          INSERT INTO usr (workspace_id, email, username, is_admin, role)
-           VALUES ('like-named', 'test3@windmill.dev', 'test-user', false, 'User');
+           VALUES ('like-named', 'test3@example.com', 'test-user', false, 'User');
          INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, permissioned_as, extra_perms)
-           VALUES ('no-member', 'f/ops/nightly', 'test-user', NOW(), '0 * * * *', 'UTC', true, 'f/ops/job', false, 'test@windmill.dev', 'u/test-user', '{}'),
-                  ('like-named', 'f/ops/nightly', 'test-user', NOW(), '0 * * * *', 'UTC', true, 'f/ops/job', false, 'test3@windmill.dev', 'u/test-user', '{}');"#,
+           VALUES ('no-member', 'f/ops/nightly', 'test-user', NOW(), '0 * * * *', 'UTC', true, 'f/ops/job', false, 'test@example.com', 'u/test-user', '{}'),
+                  ('like-named', 'f/ops/nightly', 'test-user', NOW(), '0 * * * *', 'UTC', true, 'f/ops/job', false, 'test3@example.com', 'u/test-user', '{}');"#,
     )
     .execute(&db)
     .await?;
 
     let resp = authed(client().post(format!(
-        "http://localhost:{port}/api/users/rename/test@windmill.dev"
+        "http://localhost:{port}/api/users/rename/test@example.com"
     )))
     .json(&json!({ "new_username": "root" }))
     .send()
@@ -1529,10 +1529,10 @@ async fn test_rename_group_prefixed_member_keeps_group_run_as(
     let port = server.addr.port();
 
     sqlx::raw_sql(
-        r#"UPDATE usr SET username = 'group-ops' WHERE email = 'test2@windmill.dev';
-         UPDATE password SET username = 'group-ops' WHERE email = 'test2@windmill.dev';
+        r#"UPDATE usr SET username = 'group-ops' WHERE email = 'test2@example.com';
+         UPDATE password SET username = 'group-ops' WHERE email = 'test2@example.com';
          INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, timezone, enabled, script_path, is_flow, email, permissioned_as, extra_perms)
-           VALUES ('test-workspace', 'f/ops/nightly', 'test-user', NOW(), '0 * * * *', 'UTC', true, 'f/ops/job', false, 'test@windmill.dev', 'g/ops', '{}');
+           VALUES ('test-workspace', 'f/ops/nightly', 'test-user', NOW(), '0 * * * *', 'UTC', true, 'f/ops/job', false, 'test@example.com', 'g/ops', '{}');
          INSERT INTO folder (workspace_id, name, display_name, owners, extra_perms, created_by, default_permissioned_as)
            VALUES ('test-workspace', 'ops', 'ops', '{}', '{}', 'test-user', '[{"path_glob": "*", "permissioned_as": "g/ops"}]');"#,
     )
@@ -1540,7 +1540,7 @@ async fn test_rename_group_prefixed_member_keeps_group_run_as(
     .await?;
 
     let resp = authed(client().post(format!(
-        "http://localhost:{port}/api/users/rename/test2@windmill.dev"
+        "http://localhost:{port}/api/users/rename/test2@example.com"
     )))
     .json(&json!({ "new_username": "alice" }))
     .send()
@@ -1574,18 +1574,18 @@ async fn test_rename_group_prefixed_member_keeps_group_runnables(
     let port = server.addr.port();
 
     sqlx::raw_sql(
-        r#"UPDATE usr SET username = 'group-ops' WHERE email = 'test2@windmill.dev';
-         UPDATE password SET username = 'group-ops' WHERE email = 'test2@windmill.dev';
+        r#"UPDATE usr SET username = 'group-ops' WHERE email = 'test2@example.com';
+         UPDATE password SET username = 'group-ops' WHERE email = 'test2@example.com';
          INSERT INTO workspace (id, name, owner) VALUES ('other-workspace', 'other-workspace', 'test-user');
          INSERT INTO script (workspace_id, path, hash, content, summary, description, language, created_by, created_at, on_behalf_of, on_behalf_of_email)
-           VALUES ('test-workspace', 'f/ops/job', 96001, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'g/ops', 'group-ops@windmill.dev');
+           VALUES ('test-workspace', 'f/ops/job', 96001, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'g/ops', 'group-ops@example.com');
          INSERT INTO flow (workspace_id, path, summary, description, value, edited_by, edited_at, schema, extra_perms, on_behalf_of, on_behalf_of_email)
-           VALUES ('test-workspace', 'f/ops/flow', '', '', '{"modules": []}', 'test-user', NOW(), '{}', '{}', 'g/ops', 'group-ops@windmill.dev');
+           VALUES ('test-workspace', 'f/ops/flow', '', '', '{"modules": []}', 'test-user', NOW(), '{}', '{}', 'g/ops', 'group-ops@example.com');
          INSERT INTO draft (workspace_id, path, typ, value, email)
-           VALUES ('test-workspace', 'f/ops/job', 'script', '{"on_behalf_of": "g/ops", "on_behalf_of_email": "group-ops@windmill.dev"}', 'test@windmill.dev'),
-                  ('test-workspace', 'f/ops/app', 'app', '{"policy": {"on_behalf_of": "g/ops", "on_behalf_of_email": "test2@windmill.dev"}}', 'test@windmill.dev');
+           VALUES ('test-workspace', 'f/ops/job', 'script', '{"on_behalf_of": "g/ops", "on_behalf_of_email": "group-ops@example.com"}', 'test@example.com'),
+                  ('test-workspace', 'f/ops/app', 'app', '{"policy": {"on_behalf_of": "g/ops", "on_behalf_of_email": "test2@example.com"}}', 'test@example.com');
          INSERT INTO app (workspace_id, path, summary, policy, versions)
-           VALUES ('test-workspace', 'f/ops/app', '', '{"on_behalf_of": "g/ops", "on_behalf_of_email": "test2@windmill.dev"}', '{}');
+           VALUES ('test-workspace', 'f/ops/app', '', '{"on_behalf_of": "g/ops", "on_behalf_of_email": "test2@example.com"}', '{}');
          INSERT INTO resource (workspace_id, path, value, resource_type, created_by)
            VALUES ('other-workspace', 'f/ops/agent', '{"run_on_behalf_of": true, "on_behalf_of": "g/ops"}', 'ai_agent', 'test-user');"#,
     )
@@ -1593,7 +1593,7 @@ async fn test_rename_group_prefixed_member_keeps_group_runnables(
     .await?;
 
     let resp = authed(client().post(format!(
-        "http://localhost:{port}/api/users/rename/test2@windmill.dev"
+        "http://localhost:{port}/api/users/rename/test2@example.com"
     )))
     .json(&json!({ "new_username": "alice" }))
     .send()
@@ -1682,7 +1682,7 @@ async fn test_list_tokens_reports_carried_rights(db: Pool<Postgres>) -> anyhow::
     // list as such rather than break the list.
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, email, label, super_admin)
-         VALUES (encode(sha256('UNLABELED'::bytea), 'hex'), 'UNLABELED0', 'test@windmill.dev', NULL, false)",
+         VALUES (encode(sha256('UNLABELED'::bytea), 'hex'), 'UNLABELED0', 'test@example.com', NULL, false)",
     )
     .execute(&db)
     .await?;
@@ -1702,7 +1702,7 @@ async fn test_list_tokens_reports_carried_rights(db: Pool<Postgres>) -> anyhow::
 
     // Withheld admin is reported as such even for an admin owner.
     sqlx::query(
-        "UPDATE token SET admin = false, super_admin = false WHERE email = 'test@windmill.dev'",
+        "UPDATE token SET admin = false, super_admin = false WHERE email = 'test@example.com'",
     )
     .execute(&db)
     .await?;

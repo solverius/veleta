@@ -17,7 +17,7 @@ async fn insert_job(db: &Pool<Postgres>, parent: Option<Uuid>, tag: &str) -> any
         "INSERT INTO v2_job (id, workspace_id, tag, created_by, permissioned_as, \
          permissioned_as_email, kind, parent_job, same_worker, visible_to_owner) \
          VALUES ($1, 'test-workspace', $3, 'test-user', 'u/test-user', \
-         'test@windmill.dev', 'script', $2, false, true)",
+         'test@example.com', 'script', $2, false, true)",
     )
     .bind(id)
     .bind(parent)
@@ -163,7 +163,7 @@ async fn test_list_run_assets_scopes_descendants_by_tag(db: Pool<Postgres>) -> a
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin, scopes) \
          VALUES (encode(sha256('TAG_TOKEN'::bytea), 'hex'), 'TAG_TOK', 'TAG_TOKEN', \
-         'test@windmill.dev', 'tag-only', true, ARRAY['if_jobs:filter_tags:other'])",
+         'test@example.com', 'tag-only', true, ARRAY['if_jobs:filter_tags:other'])",
     )
     .execute(&db)
     .await?;

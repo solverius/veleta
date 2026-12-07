@@ -110,7 +110,7 @@ are for a plain checkout with nothing running.
 - **Backend**: `cargo run` from `backend/` (API at http://localhost:8000)
 - **Frontend**: `REMOTE=http://localhost:8000 npm run dev` from `frontend/` (port 3000+)
 - **DB**: `psql postgres://postgres:changeme@localhost:5432/windmill`
-- **Login**: `admin@windmill.dev` / `changeme`
+- **Login**: `admin@example.com` / `changeme`
 - **Instance settings**: navigate to `/#superadmin-settings`
 - **Migrations**: use `cargo sqlx migrate add -r <name>` from `backend/` to create new migrations (never generate timestamps manually)
 - **Resource types ship through the hub, not migrations.** A new type, a provider's credential
@@ -137,7 +137,7 @@ In a plain checkout, fall back to `.env` / `.env.local` (repo root) and `backend
 
 Each worktree gets a **brand-new database**, created and migrated from scratch by the post-create
 hook. It is not a copy of the main dev instance: you get the `admins` workspace, the
-`admin@windmill.dev` superadmin, the license key copied from the base database, and whatever the
+`admin@example.com` superadmin, the license key copied from the base database, and whatever the
 migrations seed — and none of your own workspaces, scripts, flows or apps. Create whatever a test
 needs. Cloning the base `windmill` database instead is
 opt-in via `WM_CLONE_DB` (the `windmill.worktree` plugin's `config.env` under herdr, or

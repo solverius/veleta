@@ -83,7 +83,7 @@ export class CargoBackend {
       features: allFeatures,
       release: config.release ?? false,
       workspace: config.workspace || "test",
-      username: config.username || "admin@windmill.dev",
+      username: config.username || "admin@example.com",
       password: config.password || "changeme",
       timeout: config.timeout || 120000,
       testConfigDir: config.testConfigDir || "",

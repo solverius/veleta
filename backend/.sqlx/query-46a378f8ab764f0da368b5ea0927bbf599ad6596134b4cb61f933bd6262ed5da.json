@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE usr SET email = 'group-ops@example.com' WHERE workspace_id = 'test-workspace' AND username = 'test-user-2'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "46a378f8ab764f0da368b5ea0927bbf599ad6596134b4cb61f933bd6262ed5da"
+}

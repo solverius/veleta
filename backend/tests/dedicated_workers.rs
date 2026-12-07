@@ -1429,7 +1429,7 @@ export async function main() {
             debouncing_settings: Default::default(),
             job_token_scopes: None,
         })
-        .as_user("test-user-2", "test2@windmill.dev")
+        .as_user("test-user-2", "test2@example.com")
         .push(&db)
         .await;
         let listener = listen_for_completed_jobs(&db).await;
@@ -1443,7 +1443,7 @@ export async function main() {
         let job = completed_job(uuid, &db).await;
         assert_eq!(
             job.json_result().unwrap(),
-            json!(["of-test-user", false, "test2@windmill.dev"])
+            json!(["of-test-user", false, "test2@example.com"])
         );
         assert_ran_on_dedicated_worker(&db, uuid, "bun").await;
         Ok(())
@@ -1765,8 +1765,8 @@ def main(x = None):
         .execute(&db)
         .await?;
 
-        let admin = ("test-user", "test@windmill.dev");
-        let other = ("test-user-2", "test2@windmill.dev");
+        let admin = ("test-user", "test@example.com");
+        let other = ("test-user-2", "test2@example.com");
         let path = format!("f/system/identity_{name}");
         let mut jobs = vec![];
         for (user, arg) in [
@@ -1957,7 +1957,7 @@ export function main(c: any) {
                 "INSERT INTO flow(workspace_id, summary, description, path, versions, schema,
                     value, edited_by, on_behalf_of, on_behalf_of_email)
                  VALUES ('test-workspace', '', '', $1, ARRAY[$2], '{}', $3, 'system', $4,
-                    CASE WHEN $4 IS NOT NULL THEN 'test@windmill.dev' END)",
+                    CASE WHEN $4 IS NOT NULL THEN 'test@example.com' END)",
             )
             .bind(path)
             .bind(version)
@@ -1983,10 +1983,10 @@ export function main(c: any) {
             version: 3000000000000202,
             job_token_scopes: None,
         })
-        .as_user("test-user-2", "test2@windmill.dev")
+        .as_user("test-user-2", "test2@example.com")
         .run_until_complete(&db, false, port)
         .await;
-        let (called, caller) = (json!(["called", "test@windmill.dev"]), "test2@windmill.dev");
+        let (called, caller) = (json!(["called", "test@example.com"]), "test2@example.com");
         let iteration = json!([called, caller, caller, "b", true, true]);
         assert_eq!(job.json_result().unwrap(), json!([iteration, iteration]));
         assert_ran_on_dedicated_worker(&db, job.id, "bun").await;
@@ -2012,7 +2012,7 @@ export function main(c: any) {
                 "INSERT INTO script(workspace_id, created_by, content, schema, summary, description,
                     path, hash, language, lock, on_behalf_of, on_behalf_of_email)
                  VALUES ('test-workspace', 'test-user', $1, '{}', '', '', $2, $3, 'bun', $4, $5,
-                    CASE WHEN $5 IS NOT NULL THEN 'test@windmill.dev' END)",
+                    CASE WHEN $5 IS NOT NULL THEN 'test@example.com' END)",
             )
             .bind(content)
             .bind(format!("f/system/{name}"))
@@ -2056,7 +2056,7 @@ export function main(c: any) {
             version: 3000000000000301,
             job_token_scopes: None,
         })
-        .as_user("test-user-2", "test2@windmill.dev")
+        .as_user("test-user-2", "test2@example.com")
         .run_until_complete(&db, false, port)
         .await;
         let steps: Vec<(String, bool, Option<serde_json::Value>)> = sqlx::query_as(
@@ -2075,8 +2075,8 @@ export function main(c: any) {
                 result.as_ref().unwrap()[0].as_str().unwrap().to_string(),
             )
         };
-        assert_eq!(ran(0), ("plain", true, "test2@windmill.dev".to_string()));
-        assert_eq!(ran(1), ("as_other", false, "test@windmill.dev".to_string()));
+        assert_eq!(ran(0), ("plain", true, "test2@example.com".to_string()));
+        assert_eq!(ran(1), ("as_other", false, "test@example.com".to_string()));
         assert_eq!(
             (steps[2].0.as_str(), steps[2].1),
             ("sandboxed", false),

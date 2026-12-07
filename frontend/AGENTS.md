@@ -41,7 +41,7 @@ Two MCP servers are registered in `.mcp.json`:
 
 Typical flow:
 1. Ensure backend (`cargo run`) and frontend (`REMOTE=http://localhost:8000 npm run dev`) are running
-2. `mcp__playwright__browser_navigate` to the relevant page (login at `admin@windmill.dev` / `changeme`)
+2. `mcp__playwright__browser_navigate` to the relevant page (login at `admin@example.com` / `changeme`)
 3. `mcp__playwright__browser_snapshot` to inspect the accessibility tree (preferred over screenshots for reading the DOM)
 4. `mcp__playwright__browser_click` / `browser_fill_form` / `browser_type` to interact
 5. `mcp__playwright__browser_take_screenshot` for visual confirmation

@@ -260,7 +260,7 @@ async fn test_a_teammates_draft_follows_with_its_base(db: Pool<Postgres>) -> any
     let row: (String, String, Option<String>) = sqlx::query_as(
         "SELECT value::jsonb ->> 'path', value::jsonb ->> 'draft_path', base
          FROM draft WHERE workspace_id = 'test-workspace' AND typ = 'script'
-           AND email = 'test2@windmill.dev'",
+           AND email = 'test2@example.com'",
     )
     .fetch_one(&db)
     .await?;
@@ -363,7 +363,7 @@ async fn test_a_poisoned_draft_follows_a_rename(db: Pool<Postgres>) -> anyhow::R
     sqlx::query(
         r#"UPDATE draft SET value = '{"path": "u/test-user/follow_a", "draft_path": "u/test-user/follow_a",
              "parent_hash": "0000000000001b76", "summary": "A", "content": "a\u0000b"}'
-           WHERE email = 'test2@windmill.dev'"#,
+           WHERE email = 'test2@example.com'"#,
     )
     .execute(&db)
     .await?;
@@ -372,7 +372,7 @@ async fn test_a_poisoned_draft_follows_a_rename(db: Pool<Postgres>) -> anyhow::R
 
     let row: (String, String, String) = sqlx::query_as(
         "SELECT value::jsonb ->> 'path', value::jsonb ->> 'draft_path', value::jsonb ->> 'content'
-         FROM draft WHERE email = 'test2@windmill.dev'",
+         FROM draft WHERE email = 'test2@example.com'",
     )
     .fetch_one(&db)
     .await?;

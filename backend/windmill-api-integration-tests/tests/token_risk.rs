@@ -39,8 +39,8 @@ async fn risks(db: &Pool<Postgres>, prefix: &str) -> Vec<String> {
 #[sqlx::test(migrations = "../migrations", fixtures("base"))]
 async fn test_token_risk_rules(db: Pool<Postgres>) -> anyhow::Result<()> {
     // test@ is an admin of test-workspace, test2@ only a member.
-    let admin = "test@windmill.dev";
-    let member = "test2@windmill.dev";
+    let admin = "test@example.com";
+    let member = "test2@example.com";
     let cases: &[(&str, &str, &str, &[&str])] = &[
         ("clean", admin, "read_only = false", &[]),
         ("never", admin, "expiration = NULL", &["never_expires"]),
@@ -121,7 +121,7 @@ async fn test_token_review_cursor_survives_use(db: Pool<Postgres>) -> anyhow::Re
 
     // Flagged (no expiration) and staler than the fixture's tokens, in this order.
     for (prefix, days) in [("page-a", 12), ("page-b", 11), ("page-c", 10)] {
-        insert_token(&db, prefix, "test@windmill.dev").await;
+        insert_token(&db, prefix, "test@example.com").await;
         update(
             &db,
             prefix,
@@ -168,7 +168,7 @@ async fn test_token_review_list_is_ee(db: Pool<Postgres>) -> anyhow::Result<()> 
     let server = ApiServer::start(db.clone()).await?;
     let base = format!("http://localhost:{}/api/users/tokens", server.addr.port());
     let http = reqwest::Client::new();
-    insert_token(&db, "victim", "test2@windmill.dev").await;
+    insert_token(&db, "victim", "test2@example.com").await;
 
     let counts = http
         .get(format!("{base}/risk_counts_as_super_admin"))
@@ -183,7 +183,7 @@ async fn test_token_review_list_is_ee(db: Pool<Postgres>) -> anyhow::Result<()> 
         .await?;
     assert_eq!(list.status(), 400);
     let delete = http
-        .delete(format!("{base}/delete_as_super_admin/test2@windmill.dev/victim"))
+        .delete(format!("{base}/delete_as_super_admin/test2@example.com/victim"))
         .bearer_auth("SECRET_TOKEN")
         .send()
         .await?;

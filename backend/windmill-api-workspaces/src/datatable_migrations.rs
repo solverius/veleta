@@ -2467,7 +2467,7 @@ mod tests {
     #[sqlx::test(migrations = "../migrations")]
     async fn cascade_renames_and_deletes_datatable_migrations(pool: DB) {
         let w_id = format!("dtmig{}", uuid::Uuid::new_v4().simple());
-        sqlx::query("INSERT INTO workspace (id, name, owner) VALUES ($1, $1, 'test@windmill.dev')")
+        sqlx::query("INSERT INTO workspace (id, name, owner) VALUES ($1, $1, 'test@example.com')")
             .bind(&w_id)
             .execute(&pool)
             .await
@@ -2526,7 +2526,7 @@ mod tests {
         let dst = format!("dst{}", uuid::Uuid::new_v4().simple());
         for w in [&src, &dst] {
             sqlx::query(
-                "INSERT INTO workspace (id, name, owner) VALUES ($1, $1, 'test@windmill.dev')",
+                "INSERT INTO workspace (id, name, owner) VALUES ($1, $1, 'test@example.com')",
             )
             .bind(w)
             .execute(&pool)

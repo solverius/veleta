@@ -150,7 +150,7 @@ async fn insert_singlestepflow(
         "INSERT INTO v2_job (id, workspace_id, tag, created_by, permissioned_as, \
          permissioned_as_email, kind, runnable_path, raw_flow, same_worker, visible_to_owner) \
          VALUES ($1, 'test-workspace', 'flow', 'test-user', 'u/test-user', \
-         'test@windmill.dev', 'singlestepflow', 'f/test/scheduled', $2, false, true)",
+         'test@example.com', 'singlestepflow', 'f/test/scheduled', $2, false, true)",
     )
     .bind(id)
     .bind(sqlx::types::Json(&raw_flow))

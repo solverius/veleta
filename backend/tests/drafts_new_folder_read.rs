@@ -17,7 +17,7 @@ async fn test_draft_read_in_folder_created_through_another_token(
     sqlx::query(
         "INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
          VALUES (encode(sha256('SECOND_TOKEN_2'::bytea), 'hex'), 'SECOND_TOK', 'SECOND_TOKEN_2',
-                 'test2@windmill.dev', 'second token', false)",
+                 'test2@example.com', 'second token', false)",
     )
     .execute(&db)
     .await?;

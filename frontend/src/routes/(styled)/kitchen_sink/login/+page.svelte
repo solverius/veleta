@@ -94,7 +94,7 @@
 			title: 'Deep link with the email prefilled',
 			note: '/user/login?email=… opens the form even though providers are configured.',
 			preview: { logins: [google, github], smtpConfigured: true },
-			email: 'someone@windmill.dev'
+			email: 'someone@example.com'
 		},
 		{
 			title: 'Last used: Google',

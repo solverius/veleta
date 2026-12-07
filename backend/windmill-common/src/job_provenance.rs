@@ -49,7 +49,7 @@ pub enum RunAsType {
     ServiceAccount,
     Group,
     /// No member of the workspace: a superadmin outside it, a built-in identity
-    /// (`superadmin_secret@windmill.dev`, ...) or a user since removed.
+    /// (`superadmin_secret@example.com`, ...) or a user since removed.
     NonMember,
 }
 

@@ -13,9 +13,9 @@ const SAME_WS_TOKEN: &str = "SECRET_TOKEN";
 const OTHER_WS_TOKEN: &str = "OTHER_WS_TOKEN";
 const NO_WS_TOKEN: &str = "NO_WS_TOKEN";
 
-const SAME_WS_EMAIL: &str = "test@windmill.dev";
-const OTHER_WS_EMAIL: &str = "other-ws@windmill.dev";
-const NO_WS_EMAIL: &str = "no-ws@windmill.dev";
+const SAME_WS_EMAIL: &str = "test@example.com";
+const OTHER_WS_EMAIL: &str = "other-ws@example.com";
+const NO_WS_EMAIL: &str = "no-ws@example.com";
 
 const GET_EMAIL_CONTENT: &str =
     "export function main() { return process.env.WM_END_USER_EMAIL || \"\"; }";
@@ -343,7 +343,7 @@ async fn test_job_token_run_keeps_end_user_email(db: Pool<Postgres>) -> anyhow::
     let calling_job = queued_job_id(&db).await;
     sqlx::query(
         "INSERT INTO job_perms (job_id, email, username, is_admin, is_operator, folders, groups, workspace_id, end_user_email)
-         VALUES ($1, 'test2@windmill.dev', 'test-user-2', false, false, '{}', '{}', 'test-workspace', $2)",
+         VALUES ($1, 'test2@example.com', 'test-user-2', false, false, '{}', '{}', 'test-workspace', $2)",
     )
     .bind(calling_job)
     .bind(SAME_WS_EMAIL)
@@ -351,7 +351,7 @@ async fn test_job_token_run_keeps_end_user_email(db: Pool<Postgres>) -> anyhow::
     .await?;
     let wm_token = windmill_common::auth::create_jwt_token(
         windmill_common::db::Authed {
-            email: "test2@windmill.dev".to_string(),
+            email: "test2@example.com".to_string(),
             username: "test-user-2".to_string(),
             is_admin: false,
             is_operator: false,

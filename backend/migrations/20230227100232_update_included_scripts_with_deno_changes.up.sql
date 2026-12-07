@@ -14,7 +14,7 @@ VALUES
                 workspace_id = 'admins'
                 AND path = 'g/all/setup_app'
         ),
-        'admin@windmill.dev',
+        'admin@example.com',
         '2023-01-01 00:00:00.000000 +00:00',
         '{
     "grid": [

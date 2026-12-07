@@ -1,8 +1,8 @@
 -- Fixture for WM_END_USER_EMAIL tests
 -- Sets up 3 users with different workspace memberships:
---   1. test@windmill.dev - in test-workspace (from base.sql)
---   2. other-ws@windmill.dev - in other-workspace only
---   3. no-ws@windmill.dev - not in any workspace
+--   1. test@example.com - in test-workspace (from base.sql)
+--   2. other-ws@example.com - in other-workspace only
+--   3. no-ws@example.com - not in any workspace
 
 -- Second workspace for cross-workspace user
 INSERT INTO workspace (id, name, owner)
@@ -19,22 +19,22 @@ VALUES ('other-workspace', 'all', 'All users', '{}');
 
 -- User in other-workspace only (not in test-workspace)
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-VALUES ('other-ws@windmill.dev', 'hash', 'password', false, true, 'Other WS User');
+VALUES ('other-ws@example.com', 'hash', 'password', false, true, 'Other WS User');
 
 INSERT INTO usr(workspace_id, email, username, is_admin, role)
-VALUES ('other-workspace', 'other-ws@windmill.dev', 'other-ws-user', true, 'Admin');
+VALUES ('other-workspace', 'other-ws@example.com', 'other-ws-user', true, 'Admin');
 
 -- NOTE: plaintext `token` column is included for backward compat during transition.
 -- Remove it once the `token` column is dropped from the schema.
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
-VALUES (encode(sha256('OTHER_WS_TOKEN'::bytea), 'hex'), 'OTHER_WS_T', 'OTHER_WS_TOKEN', 'other-ws@windmill.dev', 'other ws token', false);
+VALUES (encode(sha256('OTHER_WS_TOKEN'::bytea), 'hex'), 'OTHER_WS_T', 'OTHER_WS_TOKEN', 'other-ws@example.com', 'other ws token', false);
 
 -- User not in any workspace
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-VALUES ('no-ws@windmill.dev', 'hash', 'password', false, true, 'No WS User');
+VALUES ('no-ws@example.com', 'hash', 'password', false, true, 'No WS User');
 
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
-VALUES (encode(sha256('NO_WS_TOKEN'::bytea), 'hex'), 'NO_WS_TOKE', 'NO_WS_TOKEN', 'no-ws@windmill.dev', 'no ws token', false);
+VALUES (encode(sha256('NO_WS_TOKEN'::bytea), 'hex'), 'NO_WS_TOKE', 'NO_WS_TOKEN', 'no-ws@example.com', 'no ws token', false);
 
 -- Script that returns WM_END_USER_EMAIL (public via extra_perms)
 INSERT INTO script (workspace_id, created_by, content, schema, summary, description, path, hash, language, lock, kind, extra_perms)

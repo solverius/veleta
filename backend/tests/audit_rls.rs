@@ -22,7 +22,7 @@ async fn non_admin_writes_an_audit_row_for_another_user(db: Pool<Postgres>) -> a
     sqlx::query(
         "INSERT INTO audit_partitioned
         (workspace_id, username, operation, action_kind, resource, parameters, email)
-        VALUES ('admins', 'alice', 'redacted', 'execute', 'EE only', '{\"redacted\": \"-\"}', 'alice@windmill.dev')",
+        VALUES ('admins', 'alice', 'redacted', 'execute', 'EE only', '{\"redacted\": \"-\"}', 'alice@example.com')",
     )
     .execute(&mut *tx)
     .await?;

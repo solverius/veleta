@@ -208,4 +208,4 @@ This gets written to `.env.local` by the `post_create` hook (`scripts/worktree-e
 
 ## Login
 
-Default credentials: `admin@windmill.dev` / `changeme`
+Default credentials: `admin@example.com` / `changeme`

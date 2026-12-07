@@ -22,7 +22,7 @@ async function setupWorkspaceProfile(backend: any): Promise<void> {
 }
 
 // The ContainerizedBackend already creates test data we can use:
-// - admin user (admin@windmill.dev)
+// - admin user (admin@example.com)
 // - test_group (created by seedTestData())
 // - workspace encryption key
 // - test apps, resources, variables via seedTestData()
@@ -63,7 +63,7 @@ includeKey: false`, "utf-8");
     // Assert that special files are included despite restrictive path filtering
     // Normalize paths for cross-platform comparison (Windows uses backslashes)
     const normalizedPaths = changePaths.map((p: string) => p.replace(/\\/g, '/'));
-    const hasUser = normalizedPaths.some((path: string) => path.includes('admin@windmill.dev.user.yaml'));
+    const hasUser = normalizedPaths.some((path: string) => path.includes('admin@example.com.user.yaml'));
     const hasGroup = normalizedPaths.some((path: string) => path.includes('groups/test_group.group.yaml'));
     const hasSettings = changePaths.some((path: string) => path === 'settings.yaml');
     const hasEncryptionKey = changePaths.some((path: string) => path === 'encryption_key.yaml');
@@ -103,7 +103,7 @@ includeGroups: false`, "utf-8");
 
     // Normalize paths for cross-platform comparison (Windows uses backslashes)
     const normalizedPaths = changePaths.map((p: string) => p.replace(/\\/g, '/'));
-    const hasUser = normalizedPaths.some((path: string) => path.includes('admin@windmill.dev.user.yaml'));
+    const hasUser = normalizedPaths.some((path: string) => path.includes('admin@example.com.user.yaml'));
     const hasGroup = normalizedPaths.some((path: string) => path.includes('groups/test_group.group.yaml'));
 
     expect(hasUser).toBe(true);
@@ -145,7 +145,7 @@ includeUsers: true`, "utf-8");
     const hasApp = changePaths.some((path: string) => path.includes('test_dashboard') || path.endsWith('.app.yaml'));
 
     // Users should still be included
-    const hasUser = changePaths.some((path: string) => path.includes('admin@windmill.dev.user.yaml'));
+    const hasUser = changePaths.some((path: string) => path.includes('admin@example.com.user.yaml'));
 
     expect(hasScript).toBe(false);
     expect(hasScriptLock).toBe(false);
@@ -186,7 +186,7 @@ includeSettings: false`, "utf-8");
     );
 
     // Users should be included (CLI override)
-    const hasUser = changePaths.some((path: string) => path.includes('admin@windmill.dev.user.yaml'));
+    const hasUser = changePaths.some((path: string) => path.includes('admin@example.com.user.yaml'));
 
     // Settings should be excluded (no CLI override, restrictive path filtering)
     const hasSettings = changePaths.some((path: string) => path === 'settings.yaml');

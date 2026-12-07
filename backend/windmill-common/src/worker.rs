@@ -567,7 +567,7 @@ lazy_static::lazy_static! {
     pub static ref CLOUD_PRODUCTION_HOST: &'static str = "app.windmill.dev";
 
     /// `--no-auth` mode: when set, every API request is treated as
-    /// authenticated as the `admin@windmill.dev` superadmin and no login is
+    /// authenticated as the `admin@example.com` superadmin and no login is
     /// ever required. Meant for self-hosted deployments that front Windmill
     /// with their own authenticating gateway. Never honored on the managed
     /// cloud (`CLOUD_HOSTED`), which must always enforce real authentication.

@@ -9,7 +9,7 @@ import { mockServices } from "./mock_services.ts";
 
 mockServices({
   whoami: async () => ({
-    email: "super@windmill.dev",
+    email: "super@example.com",
     username: "super",
     is_admin: false,
     is_super_admin: true,

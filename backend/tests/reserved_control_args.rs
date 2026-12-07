@@ -76,7 +76,7 @@ async fn job_args_and_entrypoint(
 
 fn trigger_authed() -> windmill_api_auth::ApiAuthed {
     windmill_api_auth::ApiAuthed {
-        email: "test@windmill.dev".to_string(),
+        email: "test@example.com".to_string(),
         username: "test-user".to_string(),
         is_admin: true,
         is_operator: false,
@@ -196,7 +196,7 @@ async fn an_authenticated_push_keeps_the_entrypoint_override(
             },
             PushArgs { args: &args, extra: None },
             "test-user",
-            "test@windmill.dev",
+            "test@example.com",
             "u/test-user".to_string(),
             None,
             None,

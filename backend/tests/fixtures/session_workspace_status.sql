@@ -1,4 +1,4 @@
--- Extends base.sql with two workspaces `test@windmill.dev` (the instance superadmin) has no
+-- Extends base.sql with two workspaces `test@example.com` (the instance superadmin) has no
 -- `usr` row in: one live, one soft-deleted. The third no-membership case, `admins`, is
 -- created by migration with no `usr` rows at all and needs no fixture.
 

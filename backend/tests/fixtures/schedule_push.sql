@@ -4,13 +4,13 @@
 -- Password entries for auth resolution
 INSERT INTO password (email, password_hash, login_type, super_admin, verified, name)
 VALUES
-    ('test@windmill.dev', 'dummy_hash', 'password', false, true, 'Test User'),
-    ('obo@windmill.dev', 'dummy_hash', 'password', false, true, 'OBO User')
+    ('test@example.com', 'dummy_hash', 'password', false, true, 'Test User'),
+    ('obo@example.com', 'dummy_hash', 'password', false, true, 'OBO User')
 ON CONFLICT (email) DO NOTHING;
 
 -- OBO user in workspace
 INSERT INTO usr (workspace_id, email, username, is_admin, role)
-VALUES ('test-workspace', 'obo@windmill.dev', 'obo-user', false, 'Developer')
+VALUES ('test-workspace', 'obo@example.com', 'obo-user', false, 'Developer')
 ON CONFLICT (workspace_id, username) DO NOTHING;
 
 -- A simple script

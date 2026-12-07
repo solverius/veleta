@@ -128,7 +128,7 @@ const ctx = await browser.newContext({
   recordVideo: { dir: 'bvideo', size: { width: 900, height: 820 } }
 })
 const page = await ctx.newPage()
-await page.request.post(`${BASE}/api/auth/login`, { data: { email: 'admin@windmill.dev', password: 'changeme' } })
+await page.request.post(`${BASE}/api/auth/login`, { data: { email: 'admin@example.com', password: 'changeme' } })
 await page.goto(`${BASE}/some/page`)
 const [link] = await waitForOutput(/https:\/\/[^\s"\\]+\/the-page\?[^\s"\\]+/, { agent: 'codex', since })
 await page.goto(link)

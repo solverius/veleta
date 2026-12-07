@@ -88,7 +88,7 @@ async fn answer(db: Pool<Postgres>, approved: bool) -> anyhow::Result<Value> {
             "u/test-user",
             "approval-test",
             100,
-            "test@windmill.dev",
+            "test@example.com",
             &agent,
             None,
             None,

@@ -9,7 +9,7 @@ INSERT INTO workspace
      VALUES ('test-workspace', 'test-workspace', 'test-user');
 
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-	('test-workspace', 'test@windmill.dev', 'test-user', true, 'Admin');
+	('test-workspace', 'test@example.com', 'test-user', true, 'Admin');
 
 INSERT INTO workspace_key(workspace_id, kind, key) VALUES
 	('test-workspace', 'cloud', 'test-key');
@@ -21,7 +21,7 @@ INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
 	('test-workspace', 'all', 'All users', '{}');
 
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name, username)
-    VALUES ('test@windmill.dev', 'not-a-real-hash', 'password', true, true, 'Test User', 'test-user');
+    VALUES ('test@example.com', 'not-a-real-hash', 'password', true, true, 'Test User', 'test-user');
 
 -- Second workspace, same admin user. Lets us deploy the same app path to
 -- two workspaces, which is what triggered the custom_path conflict.
@@ -29,7 +29,7 @@ INSERT INTO workspace (id, name, owner) VALUES
 	('test-workspace-2', 'test-workspace-2', 'test-user');
 
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-	('test-workspace-2', 'test@windmill.dev', 'test-user', true, 'Admin');
+	('test-workspace-2', 'test@example.com', 'test-user', true, 'Admin');
 
 INSERT INTO workspace_key(workspace_id, kind, key) VALUES
 	('test-workspace-2', 'cloud', 'test-key-2');
@@ -42,7 +42,7 @@ INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
 
 -- super_admin token so custom_path edits pass require_admin in both workspaces.
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
-VALUES (encode(sha256('SECRET_TOKEN'::bytea), 'hex'), 'SECRET_TOK', 'SECRET_TOKEN', 'test@windmill.dev', 'test token', true);
+VALUES (encode(sha256('SECRET_TOKEN'::bytea), 'hex'), 'SECRET_TOK', 'SECRET_TOKEN', 'test@example.com', 'test token', true);
 
 GRANT ALL PRIVILEGES ON TABLE workspace_key TO windmill_admin;
 GRANT ALL PRIVILEGES ON TABLE workspace_key TO windmill_user;

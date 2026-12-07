@@ -43,7 +43,7 @@ export class ContainerizedBackend {
       baseUrl: config.baseUrl || 'http://localhost:8001',
       workspace: config.workspace || 'test', // Use test workspace
       token: config.token || '',
-      username: config.username || 'admin@windmill.dev',
+      username: config.username || 'admin@example.com',
       password: config.password || 'changeme',
       timeout: config.timeout || 120000, // 2 minutes
       testConfigDir: config.testConfigDir || '' // Will be created if empty
@@ -1126,18 +1126,18 @@ export async function main(
     const initSQL = `
       -- Create the test workspace if it doesn't exist (using INSERT ... WHERE NOT EXISTS)
       INSERT INTO workspace (id, name, owner, deleted, premium)
-      SELECT '${this.config.workspace}', 'Test Workspace', 'admin@windmill.dev', false, false
+      SELECT '${this.config.workspace}', 'Test Workspace', 'admin@example.com', false, false
       WHERE NOT EXISTS (SELECT 1 FROM workspace WHERE id = '${this.config.workspace}');
 
       -- Create admin user for the test workspace
       INSERT INTO usr (workspace_id, email, username, is_admin, created_at)
-      SELECT '${this.config.workspace}', 'admin@windmill.dev', 'admin', true, NOW()
-      WHERE NOT EXISTS (SELECT 1 FROM usr WHERE workspace_id = '${this.config.workspace}' AND email = 'admin@windmill.dev');
+      SELECT '${this.config.workspace}', 'admin@example.com', 'admin', true, NOW()
+      WHERE NOT EXISTS (SELECT 1 FROM usr WHERE workspace_id = '${this.config.workspace}' AND email = 'admin@example.com');
 
       -- Create a test token for CLI authentication
-      DELETE FROM token WHERE workspace_id = '${this.config.workspace}' AND owner = 'admin@windmill.dev' AND label = 'CLI Test Token';
+      DELETE FROM token WHERE workspace_id = '${this.config.workspace}' AND owner = 'admin@example.com' AND label = 'CLI Test Token';
       INSERT INTO token (workspace_id, owner, label, token, created_at, expiration)
-      VALUES ('${this.config.workspace}', 'admin@windmill.dev', 'CLI Test Token', '${this.config.token}', NOW(), NOW() + INTERVAL '1 year');
+      VALUES ('${this.config.workspace}', 'admin@example.com', 'CLI Test Token', '${this.config.token}', NOW(), NOW() + INTERVAL '1 year');
 
       -- Set up workspace settings with git-sync configuration for testing
       INSERT INTO workspace_settings (workspace_id, git_sync)
@@ -1164,15 +1164,15 @@ export async function main(
 
       -- Create test folders for proper structure  
       INSERT INTO folder (workspace_id, name, display_name, owners)
-      SELECT '${this.config.workspace}', 'f', 'Scripts and Flows', ARRAY['admin@windmill.dev']
+      SELECT '${this.config.workspace}', 'f', 'Scripts and Flows', ARRAY['admin@example.com']
       WHERE NOT EXISTS (SELECT 1 FROM folder WHERE workspace_id = '${this.config.workspace}' AND name = 'f');
       
       INSERT INTO folder (workspace_id, name, display_name, owners)
-      SELECT '${this.config.workspace}', 'g', 'General Scripts', ARRAY['admin@windmill.dev']
+      SELECT '${this.config.workspace}', 'g', 'General Scripts', ARRAY['admin@example.com']
       WHERE NOT EXISTS (SELECT 1 FROM folder WHERE workspace_id = '${this.config.workspace}' AND name = 'g');
       
       INSERT INTO folder (workspace_id, name, display_name, owners)
-      SELECT '${this.config.workspace}', 'u', 'User Scripts', ARRAY['admin@windmill.dev']
+      SELECT '${this.config.workspace}', 'u', 'User Scripts', ARRAY['admin@example.com']
       WHERE NOT EXISTS (SELECT 1 FROM folder WHERE workspace_id = '${this.config.workspace}' AND name = 'u');
 
       -- Create the 'all' group if it doesn't exist
@@ -1182,8 +1182,8 @@ export async function main(
 
       -- Grant all permissions to admin user
       INSERT INTO usr_to_group (workspace_id, usr, group_)
-      SELECT '${this.config.workspace}', 'admin@windmill.dev', 'all'
-      WHERE NOT EXISTS (SELECT 1 FROM usr_to_group WHERE workspace_id = '${this.config.workspace}' AND usr = 'admin@windmill.dev' AND group_ = 'all');
+      SELECT '${this.config.workspace}', 'admin@example.com', 'all'
+      WHERE NOT EXISTS (SELECT 1 FROM usr_to_group WHERE workspace_id = '${this.config.workspace}' AND usr = 'admin@example.com' AND group_ = 'all');
 
       -- Add test resource for git repository (mocked)
       INSERT INTO resource (workspace_id, path, description, resource_type, value, extra_perms)

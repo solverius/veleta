@@ -122,7 +122,7 @@ async fn seed_producer_job(db: &Pool<Postgres>, args: serde_json::Value) -> anyh
         r#"INSERT INTO v2_job (id, workspace_id, kind, runnable_path, args, created_by,
                                 permissioned_as, permissioned_as_email, tag, script_lang)
            VALUES ($1, $2, 'script'::job_kind, $3, $4, 'test-user',
-                   'u/test-user', 'test@windmill.dev', 'deno', 'bash'::script_lang)"#,
+                   'u/test-user', 'test@example.com', 'deno', 'bash'::script_lang)"#,
         id,
         WS,
         PRODUCER,
@@ -145,7 +145,7 @@ async fn seed_producer_job_path(
         r#"INSERT INTO v2_job (id, workspace_id, kind, runnable_path, args, created_by,
                                 permissioned_as, permissioned_as_email, tag, script_lang)
            VALUES ($1, $2, 'script'::job_kind, $3, $4, 'test-user',
-                   'u/test-user', 'test@windmill.dev', 'deno', 'bash'::script_lang)"#,
+                   'u/test-user', 'test@example.com', 'deno', 'bash'::script_lang)"#,
         id,
         WS,
         path,
@@ -234,7 +234,7 @@ fn make_mini(id: Uuid, runnable_path: &str) -> MiniCompletedJob {
         permissioned_as: "u/test-user".to_string(),
         created_by: "test-user".to_string(),
         script_lang: Some(ScriptLang::Bash),
-        permissioned_as_email: "test@windmill.dev".to_string(),
+        permissioned_as_email: "test@example.com".to_string(),
         flow_step_id: None,
         trigger_kind: None,
         trigger: None,

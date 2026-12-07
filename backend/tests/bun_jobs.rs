@@ -1346,7 +1346,7 @@ export const main = workflow(async (n: number) => {
         tag: None,
     }))
     .arg("n", serde_json::json!(5))
-    .as_user("test-user-2", "test2@windmill.dev")
+    .as_user("test-user-2", "test2@example.com")
     .run_until_complete(&db, false, port)
     .await;
 

@@ -580,7 +580,7 @@ describe("user commands", () => {
 
       expect(result.code).toEqual(0);
       // The admin user is always created by the test backend
-      expect(result.stdout).toContain("admin@windmill.dev");
+      expect(result.stdout).toContain("admin@example.com");
       // Table headers
       expect(result.stdout).toContain("email");
     });

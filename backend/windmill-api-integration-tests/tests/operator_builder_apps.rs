@@ -357,7 +357,7 @@ async fn test_operator_builder_apps_boundary(db: Pool<Postgres>) -> anyhow::Resu
         (json!({}), json!(null), 403),
         (
             json!({}),
-            json!({"sandbox": true, "on_behalf_of": "u/alice", "on_behalf_of_email": "alice@windmill.dev"}),
+            json!({"sandbox": true, "on_behalf_of": "u/alice", "on_behalf_of_email": "alice@example.com"}),
             403,
         ),
         (

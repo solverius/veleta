@@ -21,8 +21,8 @@
 //! dedicated API token (which only a real superadmin can create), not
 //! `$WM_TOKEN`.
 //!
-//! The fixture provides `test@windmill.dev` (instance superadmin, token
-//! `SECRET_TOKEN`) and `test2@windmill.dev` (non-superadmin, `SECRET_TOKEN_2`).
+//! The fixture provides `test@example.com` (instance superadmin, token
+//! `SECRET_TOKEN`) and `test2@example.com` (non-superadmin, `SECRET_TOKEN_2`).
 
 use serde_json::json;
 use sqlx::{Pool, Postgres};
@@ -81,9 +81,9 @@ async fn test_wm_token_is_confined_to_its_workspace(db: Pool<Postgres>) -> anyho
 
     // A superadmin-capable WM_TOKEN — the exact thing a deployer obtains via an
     // app on_behalf_of pointed at a superadmin.
-    let sa_wm = wm_token(&db, "test@windmill.dev", true).await;
+    let sa_wm = wm_token(&db, "test@example.com", true).await;
     // ...and one for a plain user: neither may leave its workspace.
-    let user_wm = wm_token(&db, "test2@windmill.dev", false).await;
+    let user_wm = wm_token(&db, "test2@example.com", false).await;
 
     // 1. Cannot mint a (superadmin) token.
     let resp = authed(client().post(format!("{base}/tokens/create")), &sa_wm)
@@ -99,7 +99,7 @@ async fn test_wm_token_is_confined_to_its_workspace(db: Pool<Postgres>) -> anyho
 
     // 2. Cannot impersonate (mint a token as another user).
     let resp = authed(client().post(format!("{base}/tokens/impersonate")), &sa_wm)
-        .json(&json!({ "impersonate_email": "test2@windmill.dev" }))
+        .json(&json!({ "impersonate_email": "test2@example.com" }))
         .send()
         .await?;
     assert_eq!(
@@ -111,7 +111,7 @@ async fn test_wm_token_is_confined_to_its_workspace(db: Pool<Postgres>) -> anyho
 
     // 3. Cannot promote a user to superadmin.
     let resp = authed(
-        client().post(format!("{base}/update/test2@windmill.dev")),
+        client().post(format!("{base}/update/test2@example.com")),
         &sa_wm,
     )
     .json(&json!({ "is_super_admin": true }))
@@ -138,7 +138,7 @@ async fn test_wm_token_is_confined_to_its_workspace(db: Pool<Postgres>) -> anyho
 
     // 4b. Cannot delete a user.
     let resp = authed(
-        client().delete(format!("{base}/delete/test2@windmill.dev")),
+        client().delete(format!("{base}/delete/test2@example.com")),
         &sa_wm,
     )
     .send()
@@ -152,7 +152,7 @@ async fn test_wm_token_is_confined_to_its_workspace(db: Pool<Postgres>) -> anyho
 
     // 4c. Cannot change a user's login type.
     let resp = authed(
-        client().post(format!("{base}/set_login_type/test2@windmill.dev")),
+        client().post(format!("{base}/set_login_type/test2@example.com")),
         &sa_wm,
     )
     .json(&json!({ "login_type": "password" }))
@@ -168,7 +168,7 @@ async fn test_wm_token_is_confined_to_its_workspace(db: Pool<Postgres>) -> anyho
     // 4d. Cannot offboard a global user (deletes user, tokens, password, invites,
     //     instance-group membership and reassigns their assets).
     let resp = authed(
-        client().post(format!("{base}/offboard/test2@windmill.dev")),
+        client().post(format!("{base}/offboard/test2@example.com")),
         &sa_wm,
     )
     .json(&json!({}))
@@ -432,7 +432,7 @@ async fn test_wm_token_rejected_by_require_super_admin(db: Pool<Postgres>) -> an
     let base = format!("http://localhost:{port}/api");
 
     // The exact token a deployer obtains via an app on_behalf_of pointed at a superadmin.
-    let sa_wm = wm_token(&db, "test@windmill.dev", true).await;
+    let sa_wm = wm_token(&db, "test@example.com", true).await;
     let resp = authed(client().get(format!("{base}/settings/list_global")), &sa_wm)
         .send()
         .await?;
@@ -505,7 +505,7 @@ async fn test_wm_token_rejected_by_direct_super_admin_gates(
     let port = server.addr.port();
     let base = format!("http://localhost:{port}/api");
 
-    let sa_wm = wm_token(&db, "test@windmill.dev", true).await;
+    let sa_wm = wm_token(&db, "test@example.com", true).await;
 
     // 1. Global workspace deletion (destructive) — must be forbidden.
     let resp = authed(
@@ -564,7 +564,7 @@ async fn test_wm_token_rejected_by_require_devops_role(db: Pool<Postgres>) -> an
     let port = server.addr.port();
     let base = format!("http://localhost:{port}/api");
 
-    let sa_wm = wm_token(&db, "test@windmill.dev", true).await;
+    let sa_wm = wm_token(&db, "test@example.com", true).await;
     let resp = authed(
         client().get(format!("{base}/service_logs/list_files")),
         &sa_wm,
@@ -629,7 +629,7 @@ async fn test_wm_token_rejected_by_admin_or_devops_gate(db: Pool<Postgres>) -> a
 
     // superadmin-external is a superadmin but not a member of test-workspace, so
     // its workspace-level is_admin is false — the exact exploit precondition.
-    let sa_wm = wm_token(&db, "superadmin-external@windmill.dev", false).await;
+    let sa_wm = wm_token(&db, "superadmin-external@example.com", false).await;
     let resp = authed(client().get(format!("{base}/critical_alerts")), &sa_wm)
         .send()
         .await?;
@@ -679,7 +679,7 @@ async fn test_wm_token_rejected_by_instance_admin_gates(db: Pool<Postgres>) -> a
 
     // The exact token a deployer obtains via an app on_behalf_of pointed at a
     // superadmin: is_admin=true, but carrying a job_id.
-    let sa_wm = wm_token(&db, "test@windmill.dev", true).await;
+    let sa_wm = wm_token(&db, "test@example.com", true).await;
 
     // 1. Arbitrary workspace unarchive (mutation on any workspace by id).
     let resp = authed(
@@ -782,7 +782,7 @@ async fn test_wm_token_cannot_mint_a_provenance_free_credential(
 
     // 1. Session refresh: a superadmin-identity job token must not obtain a session
     //    token, which would authenticate with no job provenance at all.
-    let sa_wm = wm_token(&db, "test@windmill.dev", true).await;
+    let sa_wm = wm_token(&db, "test@example.com", true).await;
     let resp = authed(client().get(format!("{base}/refresh_token")), &sa_wm)
         .send()
         .await?;
@@ -809,7 +809,7 @@ async fn test_wm_token_cannot_mint_a_provenance_free_credential(
 
     // 2. Token mint, devops tier: `require_devops_role` rejects this job token, so
     //    minting one that would pass it by email must be refused too.
-    let devops_wm = wm_token(&db, "devops@windmill.dev", false).await;
+    let devops_wm = wm_token(&db, "devops@example.com", false).await;
     let resp = authed(client().post(format!("{base}/tokens/create")), &devops_wm)
         .json(&json!({ "label": "from-script" }))
         .send()
@@ -864,7 +864,7 @@ async fn test_wm_token_cannot_mint_via_mcp_oauth_approval(
         "code_challenge_method": "S256",
     });
 
-    let sa_wm = wm_token(&db, "test@windmill.dev", true).await;
+    let sa_wm = wm_token(&db, "test@example.com", true).await;
     let resp = authed(
         client().post(format!("{base}/w/test-workspace/mcp/oauth/server/approve")),
         &sa_wm,
@@ -932,7 +932,7 @@ async fn test_wm_token_cannot_mint_or_widen_an_app_embed_token(
     let port = server.addr.port();
     let base = format!("http://localhost:{port}/api");
 
-    let sa_wm = wm_token(&db, "test@windmill.dev", true).await;
+    let sa_wm = wm_token(&db, "test@example.com", true).await;
     let resp = authed(
         client().get(format!(
             "{base}/w/test-workspace/apps/embed_token/p/u/test-user/embedded"
@@ -981,7 +981,7 @@ async fn test_wm_token_cannot_destroy_its_on_behalf_account(
     let base = format!("http://localhost:{port}/api/users");
 
     // An ordinary member's identity: the cap here does not depend on elevation.
-    let user_wm = wm_token(&db, "test2@windmill.dev", false).await;
+    let user_wm = wm_token(&db, "test2@example.com", false).await;
 
     let resp = authed(client().post(format!("{base}/leave_instance")), &user_wm)
         .send()
@@ -1028,7 +1028,7 @@ async fn test_wm_token_cannot_destroy_its_on_behalf_account(
         );
     }
     let membership: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM usr WHERE workspace_id = 'test-workspace' AND email = 'test2@windmill.dev'",
+        "SELECT COUNT(*) FROM usr WHERE workspace_id = 'test-workspace' AND email = 'test2@example.com'",
     )
     .fetch_one(&db)
     .await?;
@@ -1036,12 +1036,12 @@ async fn test_wm_token_cannot_destroy_its_on_behalf_account(
 
     // The account and its credentials are untouched, not merely the response refused.
     let account_rows: i64 =
-        sqlx::query_scalar("SELECT COUNT(*) FROM password WHERE email = 'test2@windmill.dev'")
+        sqlx::query_scalar("SELECT COUNT(*) FROM password WHERE email = 'test2@example.com'")
             .fetch_one(&db)
             .await?;
     assert_eq!(account_rows, 1, "the password row must survive");
     let token_rows: i64 =
-        sqlx::query_scalar("SELECT COUNT(*) FROM token WHERE email = 'test2@windmill.dev'")
+        sqlx::query_scalar("SELECT COUNT(*) FROM token WHERE email = 'test2@example.com'")
             .fetch_one(&db)
             .await?;
     assert!(token_rows > 0, "the identity's tokens must survive");
@@ -1071,7 +1071,7 @@ async fn test_wm_token_gets_no_admin_claim_in_a_foreign_workspace(
     let port = server.addr.port();
     let base = format!("http://localhost:{port}/api");
 
-    let sa_wm = wm_token(&db, "test@windmill.dev", true).await;
+    let sa_wm = wm_token(&db, "test@example.com", true).await;
     let resp = authed(
         client().get(format!(
             "{base}/w/test-workspace/workspaces/compare/other-workspace"
@@ -1137,8 +1137,8 @@ async fn test_privilege_gates_reject_a_job_token_directly(
         }
     }
 
-    let job = authed_as("test@windmill.dev", Some(uuid::Uuid::new_v4()));
-    let not_job = authed_as("test@windmill.dev", None);
+    let job = authed_as("test@example.com", Some(uuid::Uuid::new_v4()));
+    let not_job = authed_as("test@example.com", None);
 
     assert!(
         windmill_api_auth::require_devops_role(&db, &job)
@@ -1194,7 +1194,7 @@ async fn test_privilege_gates_reject_a_job_token_directly(
     assert!(
         windmill_api_auth::forbid_superadmin_job_token(
             &db,
-            "test2@windmill.dev",
+            "test2@example.com",
             Some(uuid::Uuid::new_v4())
         )
         .await
@@ -1208,7 +1208,7 @@ async fn test_privilege_gates_reject_a_job_token_directly(
     // into a blanket job-token refusal would be caught here rather than by whoever next
     // creates a token from a script.
     assert!(
-        windmill_api_auth::forbid_elevated_job_token(&db, "devops@windmill.dev", job.job_id)
+        windmill_api_auth::forbid_elevated_job_token(&db, "devops@example.com", job.job_id)
             .await
             .is_err(),
         "a devops job token must not mint a credential"
@@ -1222,7 +1222,7 @@ async fn test_privilege_gates_reject_a_job_token_directly(
     assert!(
         windmill_api_auth::forbid_elevated_job_token(
             &db,
-            "test2@windmill.dev",
+            "test2@example.com",
             Some(uuid::Uuid::new_v4())
         )
         .await

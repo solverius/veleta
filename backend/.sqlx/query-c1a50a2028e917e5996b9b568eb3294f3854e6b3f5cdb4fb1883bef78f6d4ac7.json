@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO draft(workspace_id, path, typ, value, email) VALUES\n            ('test-workspace', 'u/ext/s', 'script', '{}'::json, 'ext-jwt@example.com'),\n            ('test-workspace', 'u/two/s', 'script', '{}'::json, 'test2@example.com'),\n            ('test-workspace', 'u/three/s', 'script', '{}'::json, 'test3@example.com')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "c1a50a2028e917e5996b9b568eb3294f3854e6b3f5cdb4fb1883bef78f6d4ac7"
+}

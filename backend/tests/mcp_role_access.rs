@@ -77,7 +77,7 @@ async fn role_setting_caps_every_token(db: Pool<Postgres>) -> anyhow::Result<()>
     .execute(&db)
     .await?;
     // test-user is a workspace admin: the setting of the role they hold applies to them too.
-    let admin = "test@windmill.dev";
+    let admin = "test@example.com";
     token(&db, "ROLEPLAIN_TOKEN", admin, &["mcp:all"], true).await;
     token(
         &db,
@@ -175,7 +175,7 @@ async fn role_setting_caps_every_token(db: Pool<Postgres>) -> anyhow::Result<()>
         "INSERT INTO script (workspace_id, created_by, content, schema, summary, description, path, hash, language, lock) VALUES
             ('test-workspace', 'test-user-2', 'export function main() { return 1 }', '{}', '', '', 'u/test-user-2/private', 7788403, 'bun', '');
          INSERT INTO token (token_hash, token_prefix, email, label, super_admin, admin)
-         VALUES (encode(sha256('NOADMIN_TOKEN'::bytea), 'hex'), 'NOADMIN_TO', 'test@windmill.dev', 'mcp', false, false);",
+         VALUES (encode(sha256('NOADMIN_TOKEN'::bytea), 'hex'), 'NOADMIN_TO', 'test@example.com', 'mcp', false, false);",
     )
     .execute(&db)
     .await?;
@@ -353,7 +353,7 @@ async fn mcp_tokens_reach_mcp_alone(db: Pool<Postgres>) -> anyhow::Result<()> {
     token(
         &db,
         "MCPONLY_TOKEN",
-        "test@windmill.dev",
+        "test@example.com",
         &["mcp:all", "mcp:session"],
         true,
     )
@@ -408,7 +408,7 @@ async fn consent_access_matches_what_a_connection_gets(db: Pool<Postgres>) -> an
          INSERT INTO workspace_settings (workspace_id) VALUES ('mcp-cmp');
          INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES ('mcp-cmp', 'all', 'All users', '{}');
          INSERT INTO usr (workspace_id, email, username, is_admin, role, operator)
-         VALUES ('mcp-cmp', 'test@windmill.dev', 'test-user', true, 'Admin', true);",
+         VALUES ('mcp-cmp', 'test@example.com', 'test-user', true, 'Admin', true);",
     )
     .execute(&db)
     .await?;
@@ -447,7 +447,7 @@ async fn consent_access_matches_what_a_connection_gets(db: Pool<Postgres>) -> an
             let name = format!("CMP_{i}_{admin}_TOKEN");
             sqlx::query(
                 "INSERT INTO token (token_hash, token_prefix, email, label, super_admin, scopes, workspace_id, admin)
-                 VALUES (encode(sha256($1::text::bytea), 'hex'), left($1::text, 10), 'test@windmill.dev', 'mcp', false,
+                 VALUES (encode(sha256($1::text::bytea), 'hex'), left($1::text, 10), 'test@example.com', 'mcp', false,
                          ARRAY['mcp:all', 'mcp:session'], 'mcp-cmp', $2)",
             )
             .bind(&name)

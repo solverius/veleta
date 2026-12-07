@@ -94,7 +94,7 @@ test.skipIf(shouldSkipOnCI())(
       execFileSync("git", ["init", "--bare", "--initial-branch=main", bareDir]);
       const seedDir = await mkdtemp(join(tmpdir(), "wmill_promo_seed_"));
       git(seedDir, "init", "--initial-branch=main");
-      git(seedDir, "config", "user.email", "seed@windmill.dev");
+      git(seedDir, "config", "user.email", "seed@example.com");
       git(seedDir, "config", "user.name", "seed");
       await writeFile(join(seedDir, "README.md"), "# promo test\n");
       git(seedDir, "add", "-A");
@@ -156,7 +156,7 @@ test.skipIf(shouldSkipOnCI())(
       // current branch (which the CLI just checked out), and push. Mirrors
       // what the hub script does in production after `wmill sync git-deploy`.
       const commitAndPush = (work: string) => {
-        git(work, "config", "user.email", "test@windmill.dev");
+        git(work, "config", "user.email", "test@example.com");
         git(work, "config", "user.name", "test");
         git(work, "add", "-A");
         try {
@@ -258,7 +258,7 @@ test.skipIf(shouldSkipOnCI())(
       execFileSync("git", ["init", "--bare", "--initial-branch=main", bareDir]);
       const seedDir = await mkdtemp(join(tmpdir(), "wmill_devpromo_seed_"));
       git(seedDir, "init", "--initial-branch=main");
-      git(seedDir, "config", "user.email", "seed@windmill.dev");
+      git(seedDir, "config", "user.email", "seed@example.com");
       git(seedDir, "config", "user.name", "seed");
       await writeFile(join(seedDir, "README.md"), "# dev promo\n");
       git(seedDir, "add", "-A");
@@ -309,7 +309,7 @@ test.skipIf(shouldSkipOnCI())(
       // The dev flags the backend passes with every dev-workspace deploy.
       const devFlags = ["--dev-workspace-label", "dev", "--parent-workspace-id", "prod"];
       const commitAndPush = (work: string) => {
-        git(work, "config", "user.email", "test@windmill.dev");
+        git(work, "config", "user.email", "test@example.com");
         git(work, "config", "user.name", "test");
         git(work, "add", "-A");
         try {
@@ -403,7 +403,7 @@ test.skipIf(shouldSkipOnCI())(
       execFileSync("git", ["init", "--bare", "--initial-branch=main", bareDir]);
       const seedDir = await mkdtemp(join(tmpdir(), "wmill_promo_trig_seed_"));
       git(seedDir, "init", "--initial-branch=main");
-      git(seedDir, "config", "user.email", "seed@windmill.dev");
+      git(seedDir, "config", "user.email", "seed@example.com");
       git(seedDir, "config", "user.name", "seed");
       await writeFile(join(seedDir, "README.md"), "# promo trigger test\n");
       git(seedDir, "add", "-A");
@@ -511,7 +511,7 @@ test.skipIf(shouldSkipOnCI())(
 
       // Caller-half (mirrors the hub script): stage what the pull wrote, commit
       // on the checked-out wm_deploy branch, push.
-      git(work, "config", "user.email", "test@windmill.dev");
+      git(work, "config", "user.email", "test@example.com");
       git(work, "config", "user.name", "test");
       git(work, "add", "-A");
       try {
@@ -574,7 +574,7 @@ test.skipIf(shouldSkipOnCI())(
       execFileSync("git", ["init", "--bare", "--initial-branch=main", bareDir]);
       const seedDir = await mkdtemp(join(tmpdir(), "wmill_promo_sched_seed_"));
       git(seedDir, "init", "--initial-branch=main");
-      git(seedDir, "config", "user.email", "seed@windmill.dev");
+      git(seedDir, "config", "user.email", "seed@example.com");
       git(seedDir, "config", "user.name", "seed");
       await writeFile(join(seedDir, "README.md"), "# promo schedule test\n");
       git(seedDir, "add", "-A");
@@ -676,7 +676,7 @@ test.skipIf(shouldSkipOnCI())(
 
       // Caller-half (mirrors the hub script): stage what the pull wrote, commit
       // on the checked-out wm_deploy branch, push.
-      git(work, "config", "user.email", "test@windmill.dev");
+      git(work, "config", "user.email", "test@example.com");
       git(work, "config", "user.name", "test");
       git(work, "add", "-A");
       try {
@@ -747,7 +747,7 @@ test.skipIf(shouldSkipOnCI())(
       execFileSync("git", ["init", "--bare", "--initial-branch=main", bareDir]);
       const seedDir = await mkdtemp(join(tmpdir(), "wmill_promo_mod_seed_"));
       git(seedDir, "init", "--initial-branch=main");
-      git(seedDir, "config", "user.email", "seed@windmill.dev");
+      git(seedDir, "config", "user.email", "seed@example.com");
       git(seedDir, "config", "user.name", "seed");
       await writeFile(join(seedDir, "README.md"), "# promo module test\n");
       git(seedDir, "add", "-A");
@@ -846,7 +846,7 @@ test.skipIf(shouldSkipOnCI())(
 
       // Caller-half (mirrors the hub script): stage what the pull wrote, commit
       // on the checked-out wm_deploy branch, push.
-      git(work, "config", "user.email", "test@windmill.dev");
+      git(work, "config", "user.email", "test@example.com");
       git(work, "config", "user.name", "test");
       git(work, "add", "-A");
       try {
@@ -901,7 +901,7 @@ test.skipIf(shouldSkipOnCI())(
       execFileSync("git", ["init", "--bare", "--initial-branch=main", bareDir]);
       const seedDir = await mkdtemp(join(tmpdir(), "wmill_fork_seed_"));
       git(seedDir, "init", "--initial-branch=main");
-      git(seedDir, "config", "user.email", "seed@windmill.dev");
+      git(seedDir, "config", "user.email", "seed@example.com");
       git(seedDir, "config", "user.name", "seed");
       await writeFile(join(seedDir, "README.md"), "# fork test\n");
       git(seedDir, "add", "-A");

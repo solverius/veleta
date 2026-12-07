@@ -62,7 +62,7 @@ async fn seed_completed_run(
                                 created_by, permissioned_as, permissioned_as_email, tag)
            VALUES ($1, $2, $3, 'script'::job_kind,
                    now() - ($4::bigint::text || ' seconds')::interval,
-                   'test-user', 'u/test-user', 'test@windmill.dev', 'bash')"#,
+                   'test-user', 'u/test-user', 'test@example.com', 'bash')"#,
     )
     .bind(id)
     .bind(WS)

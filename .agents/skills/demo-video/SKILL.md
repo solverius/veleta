@@ -44,7 +44,7 @@ export default {
   // Runs unrecorded; its cookies carry into the recording. Log in here.
   setup: async ({ page }) => {
     const r = await page.request.post('/api/auth/login',
-      { data: { email: 'admin@windmill.dev', password: 'changeme' } })
+      { data: { email: 'admin@example.com', password: 'changeme' } })
     if (!r.ok()) throw new Error(`login: ${r.status()}`)
   },
   steps: [

@@ -7581,7 +7581,7 @@ async fn handle_zombie_flows(db: &DB) -> error::Result<()> {
             cancel_zombie_flow_job(db, flow.id, &flow.workspace_id,
                 format!(r#"{reason}
 This would happen if a worker was interrupted, killed or crashed while doing a state transition at the end of a job which is always an unexpected behavior that should never happen.
-Please check your worker logs for more details and feel free to report it to the Windmill team on our Discord or support@windmill.dev (response for non EE customers will be best effort) with as much context as possible, ideally:
+Please check your worker logs for more details and feel free to report it to the Windmill team on our Discord or support@example.com (response for non EE customers will be best effort) with as much context as possible, ideally:
 - Windmill version
 - Worker logs right after the job referenced has finished running
 - Is the error consistent when running the same flow
@@ -8599,7 +8599,7 @@ mod canceled_zombie_flow_tests {
         sqlx::query(
             "INSERT INTO v2_job (id, workspace_id, created_by, permissioned_as, permissioned_as_email,
                 kind, tag, parent_job, flow_step_id)
-             VALUES ($1, 'admins', 'admin', 'u/admin', 'admin@windmill.dev', 'flowpreview', 'flow',
+             VALUES ($1, 'admins', 'admin', 'u/admin', 'admin@example.com', 'flowpreview', 'flow',
                 $2, CASE WHEN $2 IS NOT NULL THEN 'sf' END)",
         )
         .bind(id)

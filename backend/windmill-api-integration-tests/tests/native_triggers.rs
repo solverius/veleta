@@ -53,7 +53,7 @@ async fn insert_test_script(db: &Pool<Postgres>, path: &str) -> anyhow::Result<i
 
 fn test_authed() -> ApiAuthed {
     ApiAuthed {
-        email: "test@windmill.dev".to_string(),
+        email: "test@example.com".to_string(),
         username: "test-user".to_string(),
         is_admin: true,
         is_operator: false,
@@ -206,7 +206,7 @@ async fn test_workspace_connection_usable_by_members(db: Pool<Postgres>) -> anyh
     let path = "u/test-user/native_nextcloud";
     setup_oauth_integration(&db, ServiceName::Nextcloud, path, "a", "r", None).await?;
     let member = ApiAuthed {
-        email: "test2@windmill.dev".to_string(),
+        email: "test2@example.com".to_string(),
         username: "test-user-2".to_string(),
         is_admin: false,
         ..test_authed()
@@ -1171,7 +1171,7 @@ async fn test_update_requires_writer_on_current_runnable(db: Pool<Postgres>) -> 
     .await?;
 
     let bob = ApiAuthed {
-        email: "bob@windmill.dev".to_string(),
+        email: "bob@example.com".to_string(),
         username: "bob".to_string(),
         is_admin: false,
         ..test_authed()

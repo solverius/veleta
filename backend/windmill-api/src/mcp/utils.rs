@@ -384,7 +384,7 @@ fn get_original_name(renamed_key: &str, field_renames: &Option<Value>) -> String
 ///
 /// Only structural escapes are rejected — not every character the backend
 /// happens not to use. Windmill paths legitimately contain spaces (app paths)
-/// and `@` (email-style usernames, e.g. `u/admin@windmill.dev/...`); those are
+/// and `@` (email-style usernames, e.g. `u/admin@example.com/...`); those are
 /// ordinary path-segment data in an absolute URL and cannot redirect the
 /// request, so rejecting them would regress valid MCP calls.
 fn validate_path_param_value(param_name: &str, value: &str) -> BackendResult<()> {
@@ -1285,7 +1285,7 @@ mod tests {
             "01h00000-0000-0000-0000-000000000000",
             "123",
             "u/admin/My App",         // app paths legitimately contain spaces
-            "u/admin@windmill.dev/x", // email-style usernames contain '@'
+            "u/admin@example.com/x", // email-style usernames contain '@'
             "f/folder/tag:v1",        // ':' is valid path-segment data
         ] {
             assert!(
@@ -1487,7 +1487,7 @@ mod tests {
 
     fn test_api_authed(job_id: Option<uuid::Uuid>) -> ApiAuthed {
         ApiAuthed {
-            email: "admin@windmill.dev".to_string(),
+            email: "admin@example.com".to_string(),
             username: "admin".to_string(),
             is_admin: true,
             is_operator: false,

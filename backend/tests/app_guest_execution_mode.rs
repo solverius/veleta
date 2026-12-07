@@ -245,7 +245,7 @@ async fn a_self_declared_guest_scope_grants_nothing(db: Pool<Postgres>) -> anyho
     .await?;
     assert_eq!(resp.status(), 201, "{}", resp.text().await?);
     let prefix: String = sqlx::query_scalar(
-        "SELECT token_prefix FROM token WHERE email = 'test@windmill.dev' AND label = 'mine'",
+        "SELECT token_prefix FROM token WHERE email = 'test@example.com' AND label = 'mine'",
     )
     .fetch_one(&db)
     .await?;
@@ -449,7 +449,7 @@ async fn a_scope_metacharacter_in_the_app_path_is_refused(
             "{path}: {minted:?}"
         );
     }
-    for path in ["u/test-user/My App", "u/admin@windmill.dev/x"] {
+    for path in ["u/test-user/My App", "u/admin@example.com/x"] {
         let minted = mint(path).await?;
         assert!(
             !matches!(minted, Err(windmill_common::error::Error::BadRequest(ref m)) if m.contains("cannot be scoped")),

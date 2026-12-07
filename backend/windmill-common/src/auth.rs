@@ -1107,7 +1107,7 @@ mod tests {
         assert!(!is_user_token(Some("mcp-oauth-client")));
         assert!(!is_user_token(Some("embed_app:f/team/dashboard")));
         assert!(!is_user_token(Some("sdk_app:u/admin/raw app")));
-        assert!(!is_user_token(Some("impersonation:admin@windmill.dev")));
+        assert!(!is_user_token(Some("impersonation:admin@example.com")));
         assert!(!is_user_token(Some("cli-login:admin")));
         assert!(!is_user_token(Some("remote-deploy:windmill.example.com")));
     }

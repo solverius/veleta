@@ -15,7 +15,7 @@
 -- the 'deno' tag, so it must NOT be able to mint a share token for the 'flow' job.
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin, scopes) VALUES (
     encode(sha256('SCOPED_DENO_TOKEN'::bytea), 'hex'), 'SCOPED_DEN', 'SCOPED_DENO_TOKEN',
-    'test2@windmill.dev', 'scoped deno token', false,
+    'test2@example.com', 'scoped deno token', false,
     ARRAY['jobs:read', 'if_jobs:filter_tags:deno']
 );
 
@@ -25,14 +25,14 @@ INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin, sc
 -- `f/shared/flow1`.
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin, scopes) VALUES (
     encode(sha256('RUN_SCOPED_TOKEN'::bytea), 'hex'), 'RUN_SCOPE', 'RUN_SCOPED_TOKEN',
-    'test2@windmill.dev', 'flow webhook token', false,
+    'test2@example.com', 'flow webhook token', false,
     ARRAY['jobs:run:flows:f/shared/flow1']
 );
 
 -- A path-scoped read token for test-user-2: it reads the runs of `f/shared/flow1` only.
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin, scopes) VALUES (
     encode(sha256('READ_SCOPED_TOKEN'::bytea), 'hex'), 'READ_SCOP', 'READ_SCOPED_TOKEN',
-    'test2@windmill.dev', 'flow history token', false,
+    'test2@example.com', 'flow history token', false,
     ARRAY['jobs:read:f/shared/flow1']
 );
 
@@ -42,7 +42,7 @@ INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin, sc
 -- rather than onto the wrapper's own `kind`.
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin, scopes) VALUES (
     encode(sha256('RUN_SCOPED_SCRIPT_TOKEN'::bytea), 'hex'), 'RUN_SCRIP', 'RUN_SCOPED_SCRIPT_TOKEN',
-    'test2@windmill.dev', 'script webhook token', false,
+    'test2@example.com', 'script webhook token', false,
     ARRAY['jobs:run:scripts:u/test-user-2/wrapped_script']
 );
 
@@ -51,7 +51,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner, raw_flow
 ) VALUES (
     '14141414-1414-1414-1414-141414141414', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'singlestepflow', 'deno', 'u/test-user-2/wrapped_script', 'deno', true,
     '{"modules": [{"id": "a", "value": {"type": "script", "path": "u/test-user-2/wrapped_script"}}]}'
 );
@@ -64,7 +64,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner, raw_flow
 ) VALUES (
     '15151515-1515-1515-1515-151515151515', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'singlestepflow', 'deno', 'f/shared/flow1', 'flow', true,
     '{"modules": [{"id": "a", "value": {"type": "flow", "path": "f/shared/flow1"}}]}'
 );
@@ -76,7 +76,7 @@ INSERT INTO public.v2_job_completed (id, workspace_id, duration_ms, status, resu
 -- (step `__wm_agent_root`), filed under the agent's path, or `<path>.chat` for a chat turn.
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin, scopes) VALUES (
     encode(sha256('RUN_SCOPED_AGENT_TOKEN'::bytea), 'hex'), 'RUN_AGENT', 'RUN_SCOPED_AGENT_TOKEN',
-    'test2@windmill.dev', 'agent token', false,
+    'test2@example.com', 'agent token', false,
     ARRAY['jobs:run:agents:f/shared/agent1']
 );
 
@@ -85,11 +85,11 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner, raw_flow
 ) VALUES
     ('17171717-1717-1717-1717-171717171717', 'test-workspace', 'test-user-2',
-     '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+     '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
      'flowpreview', 'deno', 'f/shared/agent1', 'flow', true,
      '{"modules": [{"id": "__wm_agent_root", "value": {"type": "aiagent", "tools": []}}]}'),
     ('18181818-1818-1818-1818-181818181818', 'test-workspace', 'test-user-2',
-     '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+     '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
      'flowpreview', 'deno', 'f/shared/agent1.chat', 'flow', true,
      '{"modules": [{"id": "__wm_agent_root", "value": {"type": "aiagent", "tools": []}}]}');
 INSERT INTO public.v2_job_completed (id, workspace_id, duration_ms, status, result) VALUES
@@ -102,7 +102,7 @@ INSERT INTO public.v2_job_completed (id, workspace_id, duration_ms, status, resu
 -- token CI would lock with.
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin, scopes) VALUES (
     encode(sha256('RUN_SCOPED_DEPS_TOKEN'::bytea), 'hex'), 'RUN_DEPS_', 'RUN_SCOPED_DEPS_TOKEN',
-    'test2@windmill.dev', 'lock token', false,
+    'test2@example.com', 'lock token', false,
     ARRAY['jobs:run:dependencies:f/shared/*']
 );
 INSERT INTO public.v2_job (
@@ -110,12 +110,12 @@ INSERT INTO public.v2_job (
     kind, runnable_path, tag, visible_to_owner
 ) VALUES (
     '19191919-1919-1919-1919-191919191919', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'flowdependencies', 'f/shared/flow1', 'dependency', true
 ), (
     -- Queued by a broader token with `*` as its path, which the request body allows.
     '20202020-2020-2020-2020-202020202020', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'dependencies', '*', 'dependency', true
 );
 INSERT INTO public.v2_job_completed (id, workspace_id, duration_ms, status, result) VALUES
@@ -129,7 +129,7 @@ INSERT INTO public.v2_job_completed (id, workspace_id, duration_ms, status, resu
 -- `jobs:run` scope can name its kind, so only the `apps:run` half puts it in reach.
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin, scopes) VALUES (
     encode(sha256('APP_RUNNER_TOKEN'::bytea), 'hex'), 'APP_RUNNE', 'APP_RUNNER_TOKEN',
-    'test2@windmill.dev', 'app runner token', false,
+    'test2@example.com', 'app runner token', false,
     ARRAY['apps:run:u/test-user-2/dash', 'jobs:run:scripts:u/test-user-2/wrapped_script']
 );
 
@@ -140,7 +140,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner, trigger_kind, trigger, args
 ) VALUES (
     '16161616-1616-1616-1616-161616161616', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'appscript', 'deno', NULL, 'deno', false, 'app', 'u/test-user-2/dash',
     '{"component": "arg"}'
 );
@@ -154,7 +154,7 @@ INSERT INTO public.v2_job_completed (id, workspace_id, duration_ms, status, resu
 -- the (admin) viewer could otherwise read.
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin, scopes) VALUES (
     encode(sha256('EMBED_APP_TOKEN'::bytea), 'hex'), 'EMBED_APP_', 'EMBED_APP_TOKEN',
-    'test@windmill.dev', 'app embed token', false,
+    'test@example.com', 'app embed token', false,
     ARRAY['apps:run', 'jobs:read', 'app_embed', 'resources:run', 'users:read', 'folders:read']
 );
 
@@ -166,7 +166,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner, args
 ) VALUES (
     '12121212-1212-1212-1212-121212121212', 'test-workspace', 'test-user',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'script', 'deno', 'u/test-user-2/app_component', 'deno', false,
     '{"own": "arg"}'
 );
@@ -181,7 +181,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner
 ) VALUES (
     '13131313-1313-1313-1313-131313131313', 'test-workspace', 'test-user',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'script', 'deno', 'u/test-user-2/app_component', 'deno', false
 );
 INSERT INTO public.v2_job_queue (id, workspace_id, scheduled_for, running, tag) VALUES
@@ -195,7 +195,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner
 ) VALUES (
     '77777777-7777-7777-7777-777777777777', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'script', 'deno', 'u/test-user-2/running_secret', 'deno', true
 );
 INSERT INTO public.v2_job_queue (id, workspace_id, scheduled_for, running, tag) VALUES
@@ -211,7 +211,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner, args
 ) VALUES (
     'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'script', 'deno', 'u/test-user-2/secret_script', 'deno', true,
     '{"secret": "LEAK_TEST_ARGS"}'
 );
@@ -235,7 +235,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner, args
 ) VALUES (
     'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', 'test-workspace', 'test-user-3',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'script', 'deno', 'u/test-user-2/app_component', 'deno', false,
     '{"app_arg": "ok"}'
 );
@@ -253,7 +253,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner, args
 ) VALUES (
     'cccccccc-cccc-cccc-cccc-cccccccccccc', 'test-workspace', 'anonymous',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'script', 'deno', 'u/test-user-2/public_trigger', 'deno', true,
     '{"public": "arg"}'
 );
@@ -280,7 +280,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner
 ) VALUES (
     'dddddddd-dddd-dddd-dddd-dddddddddddd', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'flow', 'deno', 'f/shared/flow1', 'flow', true
 );
 INSERT INTO public.v2_job_completed (
@@ -296,7 +296,7 @@ INSERT INTO public.v2_job (
     parent_job, root_job, flow_innermost_root_job, args
 ) VALUES (
     'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'script', 'deno', 'u/test-user-2/inner_secret', 'deno', true,
     'dddddddd-dddd-dddd-dddd-dddddddddddd', 'dddddddd-dddd-dddd-dddd-dddddddddddd',
     'dddddddd-dddd-dddd-dddd-dddddddddddd', '{"step_arg": "x"}'
@@ -324,7 +324,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner
 ) VALUES (
     'ffffffff-ffff-ffff-ffff-ffffffffffff', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'flow', 'deno', 'f/secret/top', 'flow', true
 );
 -- intermediate sub-flow (visible via folder `shared`), child of top
@@ -334,7 +334,7 @@ INSERT INTO public.v2_job (
     parent_job, root_job, flow_innermost_root_job
 ) VALUES (
     '99999999-9999-9999-9999-999999999999', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'flow', 'deno', 'f/shared/mid', 'flow', true,
     'ffffffff-ffff-ffff-ffff-ffffffffffff', 'ffffffff-ffff-ffff-ffff-ffffffffffff',
     'ffffffff-ffff-ffff-ffff-ffffffffffff'
@@ -346,7 +346,7 @@ INSERT INTO public.v2_job (
     parent_job, root_job, flow_innermost_root_job
 ) VALUES (
     '88888888-8888-8888-8888-888888888888', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'script', 'deno', 'u/test-user-2/deep_secret', 'deno', true,
     '99999999-9999-9999-9999-999999999999', 'ffffffff-ffff-ffff-ffff-ffffffffffff',
     '99999999-9999-9999-9999-999999999999'
@@ -368,7 +368,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner
 ) VALUES (
     '66666666-6666-6666-6666-666666666666', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'flow', 'deno', 'f/secret/qtop', 'flow', true
 );
 INSERT INTO public.v2_job (
@@ -377,7 +377,7 @@ INSERT INTO public.v2_job (
     parent_job, root_job, flow_innermost_root_job
 ) VALUES (
     '55555555-5555-5555-5555-555555555555', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'flow', 'deno', 'f/shared/qmid', 'flow', true,
     '66666666-6666-6666-6666-666666666666', '66666666-6666-6666-6666-666666666666',
     '66666666-6666-6666-6666-666666666666'
@@ -392,7 +392,7 @@ INSERT INTO public.v2_job (
     kind, runnable_path, tag, visible_to_owner, args
 ) VALUES (
     '9a9a9a9a-9a9a-9a9a-9a9a-9a9a9a9a9a9a', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'flow', 'u/test-user-2/approval_flow', 'flow', true,
     '{"secret": "LEAK_TEST_ARGS"}'
 );
@@ -409,7 +409,7 @@ INSERT INTO public.v2_job (
     kind, runnable_path, tag, visible_to_owner, args
 ) VALUES (
     '9c9c9c9c-9c9c-9c9c-9c9c-9c9c9c9c9c9c', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'flow', 'u/test-user-2/approval_flow', 'flow', true,
     '{"secret": "LEAK_TEST_ARGS"}'
 );
@@ -427,7 +427,7 @@ INSERT INTO public.v2_job (
     kind, runnable_path, tag, visible_to_owner
 ) VALUES (
     '9e9e9e9e-9e9e-9e9e-9e9e-9e9e9e9e9e9e', 'test-workspace', 'test-user-3',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'flow', 'u/test-user-2/approval_flow', 'flow', false
 );
 INSERT INTO public.v2_job_queue (id, workspace_id, scheduled_for, running, tag, suspend) VALUES
@@ -444,7 +444,7 @@ INSERT INTO public.v2_job (
     kind, runnable_path, tag, visible_to_owner, parent_job, root_job, flow_innermost_root_job
 ) VALUES (
     '8e8e8e8e-8e8e-8e8e-8e8e-8e8e8e8e8e8e', 'test-workspace', 'test-user-2',
-    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user-2', 'test2@example.com',
     'flow', 'f/shared/review', 'flow', true,
     '66666666-6666-6666-6666-666666666666', '66666666-6666-6666-6666-666666666666',
     '66666666-6666-6666-6666-666666666666'

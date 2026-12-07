@@ -980,7 +980,7 @@ pub async fn create_variable_with_account(
         .await?;
         if nb_variables.unwrap_or(0) >= 10000 {
             return Err(Error::BadRequest(
-                    "You have reached the maximum number of variables (10000) on cloud. Check your usage in Workspace Settings > General > Cloud Quotas. Contact support@windmill.dev to increase the limit"
+                    "You have reached the maximum number of variables (10000) on cloud. Check your usage in Workspace Settings > General > Cloud Quotas. Contact support@example.com to increase the limit"
                         .to_string(),
                 ));
         }

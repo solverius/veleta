@@ -21,15 +21,15 @@ INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
     ('sfc-leaf', 'all', 'All users', '{}');
 
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name, username)
-    VALUES ('sfc-admin@windmill.dev', 'x', 'password', true, true, 'SFC Admin', 'sfc-admin');
+    VALUES ('sfc-admin@example.com', 'x', 'password', true, true, 'SFC Admin', 'sfc-admin');
 
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-    ('sfc-root', 'sfc-admin@windmill.dev', 'sfc-admin', true, 'Admin'),
-    ('sfc-mid',  'sfc-admin@windmill.dev', 'sfc-admin', true, 'Admin'),
-    ('sfc-leaf', 'sfc-admin@windmill.dev', 'sfc-admin', true, 'Admin');
+    ('sfc-root', 'sfc-admin@example.com', 'sfc-admin', true, 'Admin'),
+    ('sfc-mid',  'sfc-admin@example.com', 'sfc-admin', true, 'Admin'),
+    ('sfc-leaf', 'sfc-admin@example.com', 'sfc-admin', true, 'Admin');
 
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
-    VALUES (encode(sha256('SFC_ADMIN_TOKEN'::bytea), 'hex'), 'SFC_ADMIN_', 'SFC_ADMIN_TOKEN', 'sfc-admin@windmill.dev', 't', true);
+    VALUES (encode(sha256('SFC_ADMIN_TOKEN'::bytea), 'hex'), 'SFC_ADMIN_', 'SFC_ADMIN_TOKEN', 'sfc-admin@example.com', 't', true);
 
 -- Enabling pushes the next run, which needs the scheduled script to exist.
 INSERT INTO script (workspace_id, created_by, content, schema, summary, description, path, hash, language, lock) VALUES
@@ -37,10 +37,10 @@ INSERT INTO script (workspace_id, created_by, content, schema, summary, descript
 
 INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, enabled, script_path, args, is_flow, email, timezone, extra_perms, permissioned_as)
 VALUES
-    ('sfc-root', 'f/shared/nightly', 'sfc-admin', NOW(), '0 0 0 * * *', true,  'f/shared/job', '{}', false, 'sfc-admin@windmill.dev', 'UTC', '{}', 'u/sfc-admin'),
-    ('sfc-leaf', 'f/shared/nightly', 'sfc-admin', NOW(), '0 0 0 * * *', false, 'f/shared/job', '{}', false, 'sfc-admin@windmill.dev', 'UTC', '{}', 'u/sfc-admin'),
+    ('sfc-root', 'f/shared/nightly', 'sfc-admin', NOW(), '0 0 0 * * *', true,  'f/shared/job', '{}', false, 'sfc-admin@example.com', 'UTC', '{}', 'u/sfc-admin'),
+    ('sfc-leaf', 'f/shared/nightly', 'sfc-admin', NOW(), '0 0 0 * * *', false, 'f/shared/job', '{}', false, 'sfc-admin@example.com', 'UTC', '{}', 'u/sfc-admin'),
     -- A path only the leaf has: nothing above shares it.
-    ('sfc-leaf', 'f/shared/own',     'sfc-admin', NOW(), '0 0 0 * * *', false, 'f/shared/job', '{}', false, 'sfc-admin@windmill.dev', 'UTC', '{}', 'u/sfc-admin');
+    ('sfc-leaf', 'f/shared/own',     'sfc-admin', NOW(), '0 0 0 * * *', false, 'f/shared/job', '{}', false, 'sfc-admin@example.com', 'UTC', '{}', 'u/sfc-admin');
 
 GRANT ALL PRIVILEGES ON TABLE workspace_key TO windmill_admin;
 GRANT ALL PRIVILEGES ON TABLE workspace_key TO windmill_user;

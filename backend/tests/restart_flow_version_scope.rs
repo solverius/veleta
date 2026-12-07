@@ -32,7 +32,7 @@ async fn push_restart(
         },
         windmill_queue::PushArgs::from(&args),
         "test-user",
-        "test@windmill.dev",
+        "test@example.com",
         "u/test-user".to_string(),
         None,
         None,
@@ -74,7 +74,7 @@ async fn test_restart_rejects_flow_version_of_another_path(
         "INSERT INTO v2_job (id, workspace_id, kind, runnable_path, runnable_id, created_by,
                              permissioned_as, permissioned_as_email, tag)
          VALUES ($1, $2, 'flow', 'f/system/hello_flow', $3, 'test-user', 'u/test-user',
-                 'test@windmill.dev', 'flow')",
+                 'test@example.com', 'flow')",
     )
     .bind(completed_job_id)
     .bind(WS)

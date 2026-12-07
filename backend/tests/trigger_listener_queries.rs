@@ -165,7 +165,7 @@ async fn test_listener_query_gcp(db: Pool<Postgres>) -> anyhow::Result<()> {
 
 fn make_authed() -> windmill_api_auth::ApiAuthed {
     windmill_api_auth::ApiAuthed {
-        email: "test@windmill.dev".to_string(),
+        email: "test@example.com".to_string(),
         username: "test-user".to_string(),
         is_admin: true,
         is_operator: false,

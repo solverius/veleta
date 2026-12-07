@@ -36,7 +36,7 @@ describe("resolveWindmillBackendSettings", () => {
 
     expect(resolveWindmillBackendSettings()).toEqual({
       baseUrl: "http://127.0.0.1:8000",
-      email: "admin@windmill.dev",
+      email: "admin@example.com",
       password: "changeme",
       workspaceOverride: "shared-evals",
     });
@@ -49,7 +49,7 @@ describe("resolveWindmillBackendSettings", () => {
 
     expect(settings).toEqual({
       baseUrl: "http://backend.test",
-      email: "admin@windmill.dev",
+      email: "admin@example.com",
       password: "changeme",
       workspaceOverride: undefined,
     });

@@ -139,7 +139,7 @@ async fn test_deleted_mcp_token_cannot_refresh(db: Pool<Postgres>) -> anyhow::Re
 
     expire_and_sweep(rotated["access_token"].as_str().unwrap().to_string()).await?;
     let resp = http
-        .post(format!("{base}/users/update/test2@windmill.dev"))
+        .post(format!("{base}/users/update/test2@example.com"))
         .bearer_auth("SECRET_TOKEN")
         .json(&json!({ "disabled": true }))
         .send()

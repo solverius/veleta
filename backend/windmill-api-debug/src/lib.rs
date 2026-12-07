@@ -801,7 +801,7 @@ mod tests {
             code_hash: "0".repeat(32),
             language: "bun".to_string(),
             workspace_id: "test".to_string(),
-            email: "user@windmill.dev".to_string(),
+            email: "user@example.com".to_string(),
             iat: Utc::now().timestamp(),
             exp: Utc::now().timestamp() + exp_in,
             job_id: Uuid::nil().to_string(),

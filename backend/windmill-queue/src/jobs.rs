@@ -178,12 +178,12 @@ use windmill_common::usernames::{
 };
 
 pub const ERROR_HANDLER_USER_GROUP: &str = "g/error_handler";
-pub const ERROR_HANDLER_USER_EMAIL: &str = "error_handler@windmill.dev";
-pub const SCHEDULE_ERROR_HANDLER_USER_EMAIL: &str = "schedule_error_handler@windmill.dev";
+pub const ERROR_HANDLER_USER_EMAIL: &str = "error_handler@example.com";
+pub const SCHEDULE_ERROR_HANDLER_USER_EMAIL: &str = "schedule_error_handler@example.com";
 pub const SUCCESS_HANDLER_USER_GROUP: &str = "g/success_handler";
-pub const SUCCESS_HANDLER_USER_EMAIL: &str = "success_handler@windmill.dev";
+pub const SUCCESS_HANDLER_USER_EMAIL: &str = "success_handler@example.com";
 pub const VARIABLE_EXPIRATION_HANDLER_USER_GROUP: &str = "g/variable_expiration_handler";
-pub const VARIABLE_EXPIRATION_HANDLER_USER_EMAIL: &str = "variable_expiration_handler@windmill.dev";
+pub const VARIABLE_EXPIRATION_HANDLER_USER_EMAIL: &str = "variable_expiration_handler@example.com";
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct CanceledBy {
@@ -553,7 +553,7 @@ pub const INIT_SCRIPT_PATH_PREFIX: &str = "init_script_";
 pub const PERIODIC_SCRIPT_PATH_PREFIX: &str = "periodic_script_";
 /// The email the worker's own init/periodic scripts are pushed under by [`push_init_job`]
 /// and [`push_periodic_bash_job`].
-pub const WORKER_SCRIPT_EMAIL: &str = "worker@windmill.dev";
+pub const WORKER_SCRIPT_EMAIL: &str = "worker@example.com";
 
 pub async fn push_init_job<'c>(
     db: &Pool<Postgres>,
@@ -7034,7 +7034,7 @@ async fn push_inner<'c, 'd>(
             #[cfg(feature = "private")]
             let recovery_email = crate::jobs_ee::SCHEDULE_RECOVERY_HANDLER_USER_EMAIL;
             #[cfg(not(feature = "private"))]
-            let recovery_email = "recovery@windmill.dev";
+            let recovery_email = "recovery@example.com";
 
             if !is_super_admin {
                 if !team_plan_status.premium
@@ -7042,7 +7042,7 @@ async fn push_inner<'c, 'd>(
                     && email != SCHEDULE_ERROR_HANDLER_USER_EMAIL
                     && email != VARIABLE_EXPIRATION_HANDLER_USER_EMAIL
                     && email != recovery_email
-                    && email != "worker@windmill.dev"
+                    && email != "worker@example.com"
                     && email != SUPERADMIN_SECRET_EMAIL
                     && permissioned_as != SUPERADMIN_SYNC_EMAIL
                     && email != SUPERADMIN_NOTIFICATION_EMAIL

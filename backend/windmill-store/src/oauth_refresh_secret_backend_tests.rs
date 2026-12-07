@@ -107,7 +107,7 @@ async fn setup_workspace(db: &Pool<Postgres>, w_id: &str) {
         .await
         .unwrap();
 
-    sqlx::query("INSERT INTO workspace (id, name, owner) VALUES ($1, $1, 'admin@windmill.dev')")
+    sqlx::query("INSERT INTO workspace (id, name, owner) VALUES ($1, $1, 'admin@example.com')")
         .bind(w_id)
         .execute(db)
         .await

@@ -338,7 +338,7 @@ async fn test_resolve_completed_jobs_scoping(db: Pool<Postgres>) -> anyhow::Resu
         .bind(id)
         .bind(owner)
         .bind(format!("u/{owner}"))
-        .bind(format!("{owner}@windmill.dev"))
+        .bind(format!("{owner}@example.com"))
         .bind(format!("u/{owner}/{script}"))
         .execute(db)
         .await
@@ -528,7 +528,7 @@ async fn test_resolve_completed_jobs_scoping(db: Pool<Postgres>) -> anyhow::Resu
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin, scopes)
          VALUES (encode(sha256('TAG_SCOPED_2'::bytea), 'hex'), 'TAG_SCOP', 'TAG_SCOPED_2',
-                 'test2@windmill.dev', 'tag scoped', false, ARRAY['if_jobs:filter_tags:deno'])",
+                 'test2@example.com', 'tag scoped', false, ARRAY['if_jobs:filter_tags:deno'])",
     )
     .execute(&db)
     .await?;
@@ -555,7 +555,7 @@ async fn test_resolve_completed_jobs_scoping(db: Pool<Postgres>) -> anyhow::Resu
     sqlx::query(
         "INSERT INTO v2_job (id, workspace_id, created_by, permissioned_as, permissioned_as_email,
                              kind, tag, runnable_path, visible_to_owner, flow_step_id)
-         VALUES ($1, 'test-workspace', 'test-user-2', 'u/test-user-2', 'test2@windmill.dev',
+         VALUES ($1, 'test-workspace', 'test-user-2', 'u/test-user-2', 'test2@example.com',
                  'script', 'deno', 'u/test-user-2/some_script', true, 'a')",
     )
     .bind(step)
@@ -674,7 +674,7 @@ async fn test_list_filtered_job_uuids_resolved_excludes_queue(
     sqlx::query(
         "INSERT INTO v2_job (id, workspace_id, created_by, permissioned_as, permissioned_as_email,
                              kind, tag, runnable_path, visible_to_owner)
-         VALUES ($1, 'test-workspace', 'test-user', 'u/test-user', 'test@windmill.dev',
+         VALUES ($1, 'test-workspace', 'test-user', 'u/test-user', 'test@example.com',
                  'script', 'deno', 'u/test-user/queued', true)",
     )
     .bind(queued)

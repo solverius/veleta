@@ -11,7 +11,7 @@ TIMEOUT=60  # seconds
 if [ -z "$TOKEN" ]; then
     TOKEN=$(curl -s "${BASE_URL}/api/auth/login" \
         -H "Content-Type: application/json" \
-        -d '{"email":"admin@windmill.dev","password":"changeme"}' | tr -d '"')
+        -d '{"email":"admin@example.com","password":"changeme"}' | tr -d '"')
 fi
 
 echo "=== WAC v2 E2E Test ==="

@@ -13,8 +13,8 @@ CREATE TABLE workspace (
 );
 
 INSERT INTO workspace(id, name, owner) VALUES
-	('starter', 'Starter', 'admin@windmill.dev'),
-	('demo', 'Demo', 'admin@windmill.dev');
+	('starter', 'Starter', 'admin@example.com'),
+	('demo', 'Demo', 'admin@example.com');
 
 CREATE TABLE script (
     workspace_id VARCHAR(50) NOT NULL REFERENCES workspace(id),
@@ -251,16 +251,16 @@ CREATE INDEX index_magic_link_exp ON magic_link (expiration);
 CREATE INDEX index_token_exp ON token (expiration);
 
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-	('starter', 'admin@windmill.dev', 'admin', true, 'Admin'),
-	('demo', 'admin@windmill.dev', 'admin', true, 'Ruben');
+	('starter', 'admin@example.com', 'admin', true, 'Admin'),
+	('demo', 'admin@example.com', 'admin', true, 'Ruben');
 
 INSERT INTO password(email, verified, password_hash, login_type, super_admin, name, company) VALUES
-	('admin@windmill.dev', true, '$argon2id$v=19$m=4096,t=3,p=1$z0Kg3qyaS14e+YHeihkJLQ$N69flI6yQ/U98pjAHtbNxbdz2f4PrJEi9Tx1VoYk1as', 'password', true, 'Admin', 'Windmill'), 
-	('ruben@windmill.dev', true, '$argon2id$v=19$m=4096,t=3,p=1$z0Kg3qyaS14e+YHeihkJLQ$N69flI6yQ/U98pjAHtbNxbdz2f4PrJEi9Tx1VoYk1as', 'password', true, 'Ruben', 'Windmill'),
-	('user@windmill.dev', true, '$argon2id$v=19$m=4096,t=3,p=1$z0Kg3qyaS14e+YHeihkJLQ$N69flI6yQ/U98pjAHtbNxbdz2f4PrJEi9Tx1VoYk1as', 'password', false, 'User', 'Windmill');
+	('admin@example.com', true, '$argon2id$v=19$m=4096,t=3,p=1$z0Kg3qyaS14e+YHeihkJLQ$N69flI6yQ/U98pjAHtbNxbdz2f4PrJEi9Tx1VoYk1as', 'password', true, 'Admin', 'Windmill'), 
+	('ruben@example.com', true, '$argon2id$v=19$m=4096,t=3,p=1$z0Kg3qyaS14e+YHeihkJLQ$N69flI6yQ/U98pjAHtbNxbdz2f4PrJEi9Tx1VoYk1as', 'password', true, 'Ruben', 'Windmill'),
+	('user@example.com', true, '$argon2id$v=19$m=4096,t=3,p=1$z0Kg3qyaS14e+YHeihkJLQ$N69flI6yQ/U98pjAHtbNxbdz2f4PrJEi9Tx1VoYk1as', 'password', false, 'User', 'Windmill');
 
 INSERT INTO workspace_invite(workspace_id, email, is_admin) VALUES
-	('demo', 'ruben@windmill.dev', true);
+	('demo', 'ruben@example.com', true);
 
 CREATE TABLE variable (
     workspace_id VARCHAR(50) NOT NULL REFERENCES workspace(id),

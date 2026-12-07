@@ -44,9 +44,9 @@ where
     Ok(accepted)
 }
 
-pub const SUPERADMIN_SECRET_EMAIL: &str = "superadmin_secret@windmill.dev";
-pub const SUPERADMIN_NOTIFICATION_EMAIL: &str = "superadmin_notification@windmill.dev";
-pub const SUPERADMIN_SYNC_EMAIL: &str = "superadmin_sync@windmill.dev";
+pub const SUPERADMIN_SECRET_EMAIL: &str = "superadmin_secret@example.com";
+pub const SUPERADMIN_NOTIFICATION_EMAIL: &str = "superadmin_notification@example.com";
+pub const SUPERADMIN_SYNC_EMAIL: &str = "superadmin_sync@example.com";
 
 pub const COOKIE_NAME: &str = "token";
 
@@ -256,12 +256,12 @@ pub fn invalidate_email_cache_for_username(username: &str) {
 /// not a superadmin's, or a group that no longer exists. Callers then leave the identity
 /// unrecorded rather than storing a principal that cannot authenticate.
 ///
-/// Known, accepted consequence of a real account winning the synthetic `group-*@windmill.dev`
+/// Known, accepted consequence of a real account winning the synthetic `group-*@example.com`
 /// namespace: a group identity sent as its address alone, as a "keep target identity" workspace
 /// deploy sends it for scripts, flows and apps, comes back as the account holding that address
 /// when one exists, not as `g/*`. Such an account takes an admin to exist: a superadmin or an
 /// admin-configured identity provider to create it (the public OAuth providers only assert a
-/// `@windmill.dev` address to that domain's owner) and an admin of the target workspace to admit
+/// `@example.com` address to that domain's owner) and an admin of the target workspace to admit
 /// it, so no member can steer a group's runnables to themselves this way.
 ///
 /// Reads through the non-RLS pool and authorizes nothing: callers must already be authorized
@@ -273,7 +273,7 @@ pub async fn permissioned_as_from_email(
 ) -> crate::error::Result<Option<String>> {
     let mut conn = db.acquire().await?;
     // A real account always wins: the synthetic group namespace below is not reserved,
-    // so a user may legitimately hold a `group-*@windmill.dev` address, and resolving it
+    // so a user may legitimately hold a `group-*@example.com` address, and resolving it
     // to the like-named group would hand their runnables that group's folder access.
     if let Some(username) = sqlx::query_scalar!(
         "SELECT COALESCE(
@@ -293,7 +293,7 @@ pub async fn permissioned_as_from_email(
     // synthetic one, so it is the only form that can be read back as a group.
     let Some(group) = email
         .strip_prefix(USERNAME_GROUP_PREFIX)
-        .and_then(|rest| rest.strip_suffix("@windmill.dev"))
+        .and_then(|rest| rest.strip_suffix("@example.com"))
     else {
         return Ok(None);
     };
@@ -303,7 +303,7 @@ pub async fn permissioned_as_from_email(
 
 /// Get email from permissioned_as string.
 /// - "u/{username}" → resolve via [`resolve_username_to_email`] (cached)
-/// - "g/{group}" → "group-{group}@windmill.dev"
+/// - "g/{group}" → "group-{group}@example.com"
 /// - raw email → return as-is
 ///
 /// `notify_user_email_change` evicts the key on every process for each change that can move it,
@@ -380,12 +380,12 @@ async fn get_email_from_permissioned_as_inner<'c>(
         }
         let email = resolve_username_to_email(workspace_id, username, db)
             .await?
-            .unwrap_or_else(|| format!("{}@unknown.windmill.dev", username));
+            .unwrap_or_else(|| format!("{}@unknown.example.com", username));
         let key = (workspace_id.to_string(), username.to_string());
         EMAIL_CACHE.insert(key, (email.clone(), std::time::Instant::now()));
         Ok(email)
     } else if let Some(group) = permissioned_as.strip_prefix(PERMISSIONED_AS_GROUP_PREFIX) {
-        Ok(format!("{}{}@windmill.dev", USERNAME_GROUP_PREFIX, group))
+        Ok(format!("{}{}@example.com", USERNAME_GROUP_PREFIX, group))
     } else {
         // raw email
         Ok(permissioned_as.to_string())

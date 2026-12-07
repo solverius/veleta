@@ -387,7 +387,7 @@ pub async fn is_first_time_setup(Extension(db): Extension<DB>) -> JsonResult<boo
         == 1;
     if single_user {
         let user_is_admin_and_password_changeme = sqlx::query_scalar!(
-            "SELECT 1 FROM password WHERE email = 'admin@windmill.dev' AND password_hash = '$argon2id$v=19$m=4096,t=3,p=1$oLJo/lPn/gezXCuFOEyaNw$i0T2tCkw3xUFsrBIKZwr8jVNHlIfoxQe+HfDnLtd12I'"
+            "SELECT 1 FROM password WHERE email = 'admin@example.com' AND password_hash = '$argon2id$v=19$m=4096,t=3,p=1$oLJo/lPn/gezXCuFOEyaNw$i0T2tCkw3xUFsrBIKZwr8jVNHlIfoxQe+HfDnLtd12I'"
         ).fetch_all(&db)
         .await
         .ok()
@@ -2222,7 +2222,7 @@ async fn change_user_email(
     .await?;
 
     // Apps store an address next to their principal, and the synthetic
-    // `group-{name}@windmill.dev` may be a real user's, so a group-owned app has to keep its
+    // `group-{name}@example.com` may be a real user's, so a group-owned app has to keep its
     // address when a colliding user moves: an app running in Anonymous or Publisher mode takes
     // its permissions from that pair rather than from the caller, and a half-rewritten pair
     // names two accounts. Drafts below carry the same pair and need the same guard.

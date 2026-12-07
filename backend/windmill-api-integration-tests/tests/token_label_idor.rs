@@ -84,7 +84,7 @@ async fn test_label_collision_does_not_grant_job_read(db: Pool<Postgres>) -> any
         "label-collide",
         "u/test-user/secret_script",
         "u/test-user",
-        "test@windmill.dev",
+        "test@example.com",
     )
     .await;
 
@@ -142,7 +142,7 @@ async fn test_legit_labeled_self_read_still_works(db: Pool<Postgres>) -> anyhow:
         "label-mine",
         "u/test-user/shared_script",
         "u/test-user-2",
-        "test2@windmill.dev",
+        "test2@example.com",
     )
     .await;
 

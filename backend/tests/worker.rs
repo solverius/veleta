@@ -6939,7 +6939,7 @@ async fn test_flow_substep_tag_availability_check(db: Pool<Postgres>) -> anyhow:
 
     let result =
         RunJob::from(JobPayload::RawFlow { value: flow.clone(), path: None, restarted_from: None })
-            .as_user("test-user-2", "test2@windmill.dev")
+            .as_user("test-user-2", "test2@example.com")
             .run_until_complete(&db, false, server.addr.port())
             .await;
 
@@ -7005,7 +7005,7 @@ async fn test_flow_substep_tag_checked_on_resolved_value(db: Pool<Postgres>) -> 
 
     // A non-superadmin, so the custom tags apply.
     let job = RunJob::from(JobPayload::RawFlow { value: flow, path: None, restarted_from: None })
-        .as_user("test-user-2", "test2@windmill.dev")
+        .as_user("test-user-2", "test2@example.com")
         .run_until_complete(&db, false, server.addr.port())
         .await;
     CUSTOM_TAGS_PER_WORKSPACE.store(std::sync::Arc::new(CustomTags::default()));
@@ -7099,7 +7099,7 @@ async fn test_flow_tag_judged_as_written_before_preprocessor(
         labels: None,
         job_token_scopes: None,
     })
-    .as_user("test-user-2", "test2@windmill.dev")
+    .as_user("test-user-2", "test2@example.com")
     .run_until_complete(&db, false, port)
     .await;
 

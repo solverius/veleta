@@ -59,7 +59,7 @@ async fn test_update_draft_conflict_lifecycle(db: Pool<Postgres>) -> anyhow::Res
     assert_eq!(body["status"], "saved");
     let ts1 = body["current_timestamp"].as_str().unwrap().to_string();
     assert_eq!(
-        draft_count(&db, path, "script", "test@windmill.dev").await,
+        draft_count(&db, path, "script", "test@example.com").await,
         1
     );
 
@@ -90,7 +90,7 @@ async fn test_update_draft_conflict_lifecycle(db: Pool<Postgres>) -> anyhow::Res
     // The conflicting write must NOT have landed — value is still {n:2}.
     let stored: serde_json::Value = sqlx::query_scalar::<_, sqlx::types::Json<serde_json::Value>>(
         "SELECT value FROM draft WHERE workspace_id = $1 AND path = $2 \
-         AND typ = 'script' AND email = 'test@windmill.dev'",
+         AND typ = 'script' AND email = 'test@example.com'",
     )
     .bind(WS)
     .bind(path)
@@ -119,7 +119,7 @@ async fn test_update_draft_conflict_lifecycle(db: Pool<Postgres>) -> anyhow::Res
         "delete"
     );
     assert_eq!(
-        draft_count(&db, path, "script", "test@windmill.dev").await,
+        draft_count(&db, path, "script", "test@example.com").await,
         0,
         "row removed after delete"
     );
@@ -365,7 +365,7 @@ async fn test_transfer_drafts_to_fork(db: Pool<Postgres>) -> anyhow::Result<()> 
     let server = ApiServer::start(db.clone()).await?;
     let port = server.addr.port();
     let c = client_for("SECRET_TOKEN");
-    let me = "test@windmill.dev";
+    let me = "test@example.com";
     let fork = "wm-fork-transfer";
     let transfer_url = format!("http://localhost:{port}/api/w/{WS}/drafts/transfer");
     let fork_count = |path: &'static str| {
@@ -547,7 +547,7 @@ async fn test_transfer_drafts_to_fork(db: Pool<Postgres>) -> anyhow::Result<()> 
     let r = c
         .post(save_url(port, "raw_app", "u/test-user/app"))
         .json(&json!({ "value": { "policy": {
-            "on_behalf_of": "u/not-in-fork", "on_behalf_of_email": "ghost@windmill.dev"
+            "on_behalf_of": "u/not-in-fork", "on_behalf_of_email": "ghost@example.com"
         } } }))
         .send()
         .await?;

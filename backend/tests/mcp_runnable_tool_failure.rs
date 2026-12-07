@@ -30,7 +30,7 @@ async fn seed(db: &Pool<Postgres>) -> anyhow::Result<()> {
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, workspace_id, scopes)
          VALUES (encode(sha256('MCP_SELECTION'::bytea), 'hex'), 'MCP_SELECT', 'MCP_SELECTION',
-                 'test@windmill.dev', 'mcp', 'test-workspace',
+                 'test@example.com', 'mcp', 'test-workspace',
                  ARRAY['mcp:scripts:u/test-user/fails,u/test-user/works'])",
     )
     .execute(db)

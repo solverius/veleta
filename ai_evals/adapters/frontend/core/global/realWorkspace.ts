@@ -210,7 +210,7 @@ async function seedUser(
     // CE cannot create users through the API, so the user and a token of theirs are written
     // straight into the instance database, as the backend's own tests do. The workspace
     // membership still goes through the API.
-    const email = `${username}@ai-evals.windmill.dev`;
+    const email = `${username}@ai-evals.example.com`;
     token = `aievals${randomUUID().replace(/-/g, "")}`;
     await psql(
       `INSERT INTO password (email, password_hash, login_type, super_admin, verified, name, username)

@@ -25,7 +25,7 @@ async fn start_perpetual_run(db: &Pool<Postgres>) -> anyhow::Result<Uuid> {
         "INSERT INTO v2_job (id, workspace_id, created_by, created_at, permissioned_as, \
             permissioned_as_email, kind, runnable_id, runnable_path, script_lang, tag, args, \
             visible_to_owner) \
-         VALUES ($1, $2, 'test-user', now(), 'u/test-user', 'test@windmill.dev', 'script', 1, \
+         VALUES ($1, $2, 'test-user', now(), 'u/test-user', 'test@example.com', 'script', 1, \
             $3, 'bash', 'bash', '{\"n\": 1}', true)",
     )
     .bind(id)

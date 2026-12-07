@@ -52,7 +52,7 @@ async fn insert_root_run(
     sqlx::query(
         "INSERT INTO v2_job (id, workspace_id, created_by, permissioned_as, permissioned_as_email,
             kind, script_lang, runnable_path, tag, visible_to_owner)
-         VALUES ($1::uuid, 'test-workspace', 'test-user-2', 'u/test-user-2', 'test2@windmill.dev',
+         VALUES ($1::uuid, 'test-workspace', 'test-user-2', 'u/test-user-2', 'test2@example.com',
             'script', 'deno', 'u/test-user-2/flaky', 'deno', true)",
     )
     .bind(id)
@@ -91,7 +91,7 @@ async fn test_recent_runs_resolved_failures(db: Pool<Postgres>) -> anyhow::Resul
         "INSERT INTO v2_job (id, workspace_id, created_by, permissioned_as, permissioned_as_email,
             kind, script_lang, runnable_path, tag, visible_to_owner, raw_flow)
          VALUES ('a0000000-0000-0000-0000-000000000004', 'test-workspace', 'test-user-2',
-            'u/test-user-2', 'test2@windmill.dev', 'singlestepflow', 'deno', 'u/test-user-2/flaky',
+            'u/test-user-2', 'test2@example.com', 'singlestepflow', 'deno', 'u/test-user-2/flaky',
             'deno', true,
             '{\"modules\": [{\"id\": \"a\", \"value\": {\"type\": \"flow\", \"path\": \"u/test-user-2/flaky\"}}]}')",
     )

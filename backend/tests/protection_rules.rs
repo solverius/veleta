@@ -707,8 +707,8 @@ async fn test_require_isolated_forks(db: Pool<Postgres>) -> anyhow::Result<()> {
          INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
              ('iso-ws', 'all', 'All users', '{}');
          INSERT INTO usr (workspace_id, email, username, is_admin, role) VALUES
-             ('iso-ws', 'test@windmill.dev', 'test-user', true, 'Admin'),
-             ('iso-ws', 'test2@windmill.dev', 'test-user-2', false, 'User')",
+             ('iso-ws', 'test@example.com', 'test-user', true, 'Admin'),
+             ('iso-ws', 'test2@example.com', 'test-user-2', false, 'User')",
     )
     .execute(&db)
     .await?;
@@ -810,11 +810,11 @@ async fn test_require_sso(db: Pool<Postgres>) -> anyhow::Result<()> {
          INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
              ('sso-ws', 'all', 'All users', '{}');
          INSERT INTO usr (workspace_id, email, username, is_admin, role) VALUES
-             ('sso-ws', 'test@windmill.dev', 'test-user', true, 'Admin');
+             ('sso-ws', 'test@example.com', 'test-user', true, 'Admin');
          INSERT INTO password (email, login_type, verified, username) VALUES
-             ('sso@windmill.dev', 'google', true, 'sso-user'),
-             ('pw@windmill.dev', 'password', true, 'pw-user'),
-             ('pw-bypass@windmill.dev', 'password', true, 'pw-bypass')",
+             ('sso@example.com', 'google', true, 'sso-user'),
+             ('pw@example.com', 'password', true, 'pw-user'),
+             ('pw-bypass@example.com', 'password', true, 'pw-bypass')",
     )
     .execute(&db)
     .await?;
@@ -839,13 +839,13 @@ async fn test_require_sso(db: Pool<Postgres>) -> anyhow::Result<()> {
     .await?;
     assert_eq!(resp.status(), 200, "{}", resp.text().await?);
 
-    let resp = add("pw@windmill.dev").send().await?;
+    let resp = add("pw@example.com").send().await?;
     let status = resp.status();
     let text = resp.text().await?;
     assert_eq!(status, 400, "a password account must not join: {text}");
     assert!(text.contains("requires SSO"), "{text}");
 
-    for email in ["sso@windmill.dev", "pw-bypass@windmill.dev"] {
+    for email in ["sso@example.com", "pw-bypass@example.com"] {
         let resp = add(email).send().await?;
         assert_eq!(resp.status(), 201, "{email}: {}", resp.text().await?);
     }
@@ -856,16 +856,16 @@ async fn test_require_sso(db: Pool<Postgres>) -> anyhow::Result<()> {
             json!({"login_type": "password"}),
         )
     };
-    let resp = to_password("sso@windmill.dev").send().await?;
+    let resp = to_password("sso@example.com").send().await?;
     assert_eq!(resp.status(), 400, "{}", resp.text().await?);
     let login_type: String =
-        sqlx::query_scalar("SELECT login_type FROM password WHERE email = 'sso@windmill.dev'")
+        sqlx::query_scalar("SELECT login_type FROM password WHERE email = 'sso@example.com'")
             .fetch_one(&db)
             .await?;
     assert_eq!(login_type, "google");
 
     // A bypasser is not held by the rule.
-    let resp = to_password("pw-bypass@windmill.dev").send().await?;
+    let resp = to_password("pw-bypass@example.com").send().await?;
     assert_eq!(resp.status(), 200, "{}", resp.text().await?);
 
     // Every new member is in `all`, so bypassing it admits anyone.
@@ -876,7 +876,7 @@ async fn test_require_sso(db: Pool<Postgres>) -> anyhow::Result<()> {
     .send()
     .await?;
     assert_eq!(resp.status(), 200, "{}", resp.text().await?);
-    let resp = add("pw@windmill.dev").send().await?;
+    let resp = add("pw@example.com").send().await?;
     assert_eq!(resp.status(), 201, "{}", resp.text().await?);
 
     Ok(())

@@ -167,10 +167,10 @@ mod tests {
             interpolate(
                 "SELECT '%%WM_EMAIL%%'",
                 "WM_EMAIL",
-                "first.last+tag@windmill.dev"
+                "first.last+tag@example.com"
             )
             .unwrap(),
-            "SELECT 'first.last+tag@windmill.dev'"
+            "SELECT 'first.last+tag@example.com'"
         );
         for value in [
             "o'brien@example.com",

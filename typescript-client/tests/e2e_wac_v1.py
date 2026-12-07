@@ -42,7 +42,7 @@ def api(method, path, data=None):
 
 def login():
     global TOKEN
-    resp = api("POST", "/auth/login", {"email": "admin@windmill.dev", "password": "changeme"})
+    resp = api("POST", "/auth/login", {"email": "admin@example.com", "password": "changeme"})
     TOKEN = resp
     user = api("GET", "/users/whoami")
     print(f"Logged in as: {user.get('email', 'unknown')}")

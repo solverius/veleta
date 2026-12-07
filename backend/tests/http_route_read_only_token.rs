@@ -14,7 +14,7 @@ async fn read_only_token_cannot_call_http_route(db: Pool<Postgres>) -> anyhow::R
     let port = server.addr.port();
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin, workspace_id, read_only)
-         VALUES (encode(sha256('RO_TOKEN'::bytea), 'hex'), 'RO_TOKEN', 'RO_TOKEN', 'test@windmill.dev',
+         VALUES (encode(sha256('RO_TOKEN'::bytea), 'hex'), 'RO_TOKEN', 'RO_TOKEN', 'test@example.com',
                  'ro', false, 'test-workspace', true)",
     )
     .execute(&db)

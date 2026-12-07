@@ -433,7 +433,7 @@ async fn inject_agent_authed(
         .extensions_mut()
         .insert(windmill_api_auth::OptJobAuthed {
             authed: ApiAuthed {
-                email: "agent-worker@windmill.dev".to_string(),
+                email: "agent-worker@example.com".to_string(),
                 username: "agent-worker".to_string(),
                 is_admin: true,
                 is_operator: false,

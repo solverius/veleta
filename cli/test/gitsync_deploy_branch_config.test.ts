@@ -40,7 +40,7 @@ test("git-sync fork deploy follows the fork branch's wmill.yaml", async () => {
     try {
       execFileSync("git", ["init", "--bare", "--initial-branch=main", bare]);
       git(seed, "init", "--initial-branch=main");
-      git(seed, "config", "user.email", "seed@windmill.dev");
+      git(seed, "config", "user.email", "seed@example.com");
       git(seed, "config", "user.name", "seed");
       git(seed, "remote", "add", "origin", `file://${bare}`);
       const wmillYaml = "defaultTs: bun\nincludes:\n  - f/dedupe/**\nexcludes: []\n";

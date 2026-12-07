@@ -45,12 +45,12 @@ async fn a_saved_hub_path_follows_the_code_capability(db: Pool<Postgres>) -> any
     initialize_tracing().await;
     sqlx::raw_sql(
         r#"INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-             VALUES ('op@windmill.dev', 'x', 'password', false, true, 'Op');
+             VALUES ('op@example.com', 'x', 'password', false, true, 'Op');
            INSERT INTO usr(workspace_id, email, username, is_admin, operator, role)
-             VALUES ('test-workspace', 'op@windmill.dev', 'op', false, true, 'Operator');
+             VALUES ('test-workspace', 'op@example.com', 'op', false, true, 'Operator');
            INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
              VALUES (encode(sha256('OPERATOR_TOKEN'::bytea), 'hex'), 'OPERATOR_T',
-                     'OPERATOR_TOKEN', 'op@windmill.dev', 'op', false);
+                     'OPERATOR_TOKEN', 'op@example.com', 'op', false);
            INSERT INTO folder(workspace_id, name, display_name, owners, extra_perms)
              VALUES ('test-workspace', 'shared', 'shared', '{}',
                      '{"u/op": true, "u/test-user-2": true}');"#,

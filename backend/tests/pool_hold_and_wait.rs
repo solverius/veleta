@@ -30,7 +30,7 @@ async fn run_by_path_of_a_missing_script_uses_one_connection(db: Pool<Postgres>)
     let groups = vec![];
     let folders = vec![];
     let authed = AuthedRef {
-        email: "test2@windmill.dev",
+        email: "test2@example.com",
         username: "test-user-2",
         is_admin: &false,
         is_operator: &false,
@@ -113,7 +113,7 @@ async fn schedule_handlers_run_on_one_connection(db: Pool<Postgres>) -> anyhow::
         "INSERT INTO schedule (workspace_id, path, edited_by, schedule, enabled, script_path, args,
             is_flow, email, timezone, permissioned_as, on_success, on_recovery)
          VALUES ('test-workspace', $1, 'test-user', '0 0 0 1 1 *', true, 'f/system/failing_script',
-            '{}', false, 'test@windmill.dev', 'UTC', 'u/test-user', $2, $2)",
+            '{}', false, 'test@example.com', 'UTC', 'u/test-user', $2, $2)",
     )
     .bind(SCHEDULE)
     .bind(HANDLER)
@@ -128,7 +128,7 @@ async fn schedule_handlers_run_on_one_connection(db: Pool<Postgres>) -> anyhow::
             permissioned_as_email, kind, runnable_id, runnable_path, script_lang, tag,
             visible_to_owner, trigger, trigger_kind)
          VALUES ($1, 'test-workspace', 'test-user', now() - $2 * interval '1 minute', 'u/test-user',
-            'test@windmill.dev', 'script', 12349, 'f/system/failing_script', 'bun', 'bun', true,
+            'test@example.com', 'script', 12349, 'f/system/failing_script', 'bun', 'bun', true,
             $3, 'schedule')";
     for (minutes_ago, status) in [(1.0, "failure"), (-1.0, "success")] {
         let id = uuid::Uuid::new_v4();

@@ -33,7 +33,7 @@ RETURNS VARCHAR AS $$
            FROM password p WHERE p.email = $2 AND p.super_admin),
         (SELECT 'g/' || g.name FROM group_ g
           WHERE g.workspace_id = $1
-            AND $2 = 'group-' || g.name || '@windmill.dev')
+            AND $2 = 'group-' || g.name || '@example.com')
     );
 $$ LANGUAGE SQL STABLE;
 

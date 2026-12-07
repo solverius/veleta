@@ -102,7 +102,7 @@ describe('migrateUserDraftsToDb dedup', () => {
 			path: 'u/me/f',
 			summary: 'f',
 			value: { modules: [] },
-			edited_by: 'admin@windmill.dev',
+			edited_by: 'admin@example.com',
 			edited_at: '2026-01-01T00:00:00Z',
 			archived: false,
 			schema: {},

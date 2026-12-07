@@ -47,7 +47,7 @@ async fn insert_tagged_version(
 
 /// A run of `hash` a worker has started.
 async fn start_run(db: &Pool<Postgres>, path: &str, hash: i64) -> anyhow::Result<Uuid> {
-    start_run_as(db, path, hash, "test-user", "test@windmill.dev").await
+    start_run_as(db, path, hash, "test-user", "test@example.com").await
 }
 
 /// `username` and `email` name one identity, as they do on a real run, so what the replacement
@@ -174,7 +174,7 @@ async fn a_replacement_runs_as_the_identity_the_deployed_version_names(
 ) -> anyhow::Result<()> {
     let path = "u/test-user/on-behalf-of";
     insert_version(&db, path, 601, 60.0, true).await?;
-    let running = start_run_as(&db, path, 601, "test-user-2", "test2@windmill.dev").await?;
+    let running = start_run_as(&db, path, 601, "test-user-2", "test2@example.com").await?;
     insert_version(&db, path, 602, 0.0, true).await?;
     sqlx::query(
         "UPDATE script SET on_behalf_of = 'u/test-user' WHERE hash = 602 AND workspace_id = $1",
@@ -196,7 +196,7 @@ async fn a_replacement_runs_as_the_identity_the_deployed_version_names(
     .await?;
     assert_eq!(permissioned_as, "u/test-user");
     assert_eq!(
-        email, "test@windmill.dev",
+        email, "test@example.com",
         "resolved from the identity the version names, not the one the replaced run had"
     );
     Ok(())
@@ -252,7 +252,7 @@ async fn a_run_stays_on_its_version_when_it_may_not_use_the_deployed_tag(
     let path = "u/test-user/tagged";
     insert_version(&db, path, 301, 60.0, true).await?;
     // Runs as the fixture's user who is no superadmin, and no workspace tag allows this one.
-    let running = start_run_as(&db, path, 301, "test-user-2", "test2@windmill.dev").await?;
+    let running = start_run_as(&db, path, 301, "test-user-2", "test2@example.com").await?;
     insert_tagged_version(&db, path, 302, 0.0, true, Some("restricted")).await?;
 
     restart_perpetual_runs_on_new_version(&db, W_ID, path, "test-user").await;
@@ -284,7 +284,7 @@ async fn a_deployed_dynamic_tag_is_checked_against_what_it_resolves_to(
     let path = "u/test-user/dynamic-tag";
     insert_version(&db, path, 701, 60.0, true).await?;
     // Runs as the fixture's user who is no superadmin, so only an allowed tag moves it.
-    let running = start_run_as(&db, path, 701, "test-user-2", "test2@windmill.dev").await?;
+    let running = start_run_as(&db, path, 701, "test-user-2", "test2@example.com").await?;
     sqlx::query("UPDATE v2_job SET args = '{\"region\": \"eu\"}'::jsonb WHERE id = $1")
         .bind(running)
         .execute(&db)

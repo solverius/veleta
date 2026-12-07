@@ -31,12 +31,12 @@ INSERT INTO folder (workspace_id, name, display_name, owners, extra_perms) VALUE
 	('test-workspace', 'finance', 'finance', '{}', '{}');
 
 INSERT INTO workspace (id, name, owner, parent_workspace_id) VALUES
-	('wm-fork-dt', 'fork of test-workspace', 'test2@windmill.dev', 'test-workspace');
+	('wm-fork-dt', 'fork of test-workspace', 'test2@example.com', 'test-workspace');
 INSERT INTO workspace_key (workspace_id, kind, key) VALUES ('wm-fork-dt', 'cloud', 'test-key');
 INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
 	('wm-fork-dt', 'all', 'All users', '{}');
 INSERT INTO usr (workspace_id, email, username, is_admin, role) VALUES
-	('wm-fork-dt', 'test2@windmill.dev', 'test-user-2', true, 'Admin');
+	('wm-fork-dt', 'test2@example.com', 'test-user-2', true, 'Admin');
 
 INSERT INTO workspace_settings (workspace_id, datatable) VALUES ('wm-fork-dt', '{
     "datatables": {

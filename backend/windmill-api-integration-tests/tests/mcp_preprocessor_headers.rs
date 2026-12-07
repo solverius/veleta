@@ -41,7 +41,7 @@ export async function main(kind: string, from_headers: string, from_body: string
 async fn insert_mcp_token(db: &Pool<Postgres>) -> anyhow::Result<()> {
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin, scopes)
-         VALUES (encode(sha256('MCP_TOKEN'::bytea), 'hex'), 'MCP_TOK', 'MCP_TOKEN', 'test@windmill.dev', 'mcp token', true, ARRAY['mcp:all'])",
+         VALUES (encode(sha256('MCP_TOKEN'::bytea), 'hex'), 'MCP_TOK', 'MCP_TOKEN', 'test@example.com', 'mcp token', true, ARRAY['mcp:all'])",
     )
     .execute(db)
     .await?;

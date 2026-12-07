@@ -301,7 +301,7 @@ async fn resume_signatures_are_bound_to_the_run_and_its_workspace(
         "u/test-user-2",
         "ephemeral-script",
         300,
-        "test2@windmill.dev",
+        "test2@example.com",
         &uuid::Uuid::parse_str(WAC_JOB)?,
         None,
         None,

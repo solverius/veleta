@@ -15,7 +15,7 @@ async fn test_leave_instance_deletes_tokens(db: Pool<Postgres>) -> anyhow::Resul
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin)
          VALUES (encode(sha256('OTHER_TOKEN_2'::bytea), 'hex'), 'OTHER_TOKE', 'OTHER_TOKEN_2',
-                 'test2@windmill.dev', 'api', false)",
+                 'test2@example.com', 'api', false)",
     )
     .execute(&db)
     .await?;
@@ -28,7 +28,7 @@ async fn test_leave_instance_deletes_tokens(db: Pool<Postgres>) -> anyhow::Resul
     assert_eq!(resp.status(), 200, "{}", resp.text().await?);
 
     let left: i64 =
-        sqlx::query_scalar("SELECT count(*) FROM token WHERE email = 'test2@windmill.dev'")
+        sqlx::query_scalar("SELECT count(*) FROM token WHERE email = 'test2@example.com'")
             .fetch_one(&db)
             .await?;
     assert_eq!(left, 0, "tokens of the account survived the leave");

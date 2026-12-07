@@ -30,7 +30,7 @@ async fn test_capture_config_insert_and_query(db: Pool<Postgres>) -> anyhow::Res
         false,
         "webhook" as _,
         "test-user",
-        "test@windmill.dev",
+        "test@example.com",
     )
     .execute(&db)
     .await?;
@@ -49,7 +49,7 @@ async fn test_capture_config_insert_and_query(db: Pool<Postgres>) -> anyhow::Res
 
     assert_eq!(config.path, "f/test/script");
     assert_eq!(config.owner, "test-user");
-    assert_eq!(config.email, "test@windmill.dev");
+    assert_eq!(config.email, "test@example.com");
     assert_eq!(config.trigger_kind, "webhook");
 
     Ok(())
@@ -67,7 +67,7 @@ async fn test_capture_config_upsert(db: Pool<Postgres>) -> anyhow::Result<()> {
         false,
         "webhook" as _,
         "test-user",
-        "test@windmill.dev",
+        "test@example.com",
     )
     .execute(&db)
     .await?;
@@ -84,7 +84,7 @@ async fn test_capture_config_upsert(db: Pool<Postgres>) -> anyhow::Result<()> {
         false,
         "webhook" as _,
         "new-owner",
-        "new@windmill.dev",
+        "new@example.com",
     )
     .execute(&db)
     .await?;
@@ -98,7 +98,7 @@ async fn test_capture_config_upsert(db: Pool<Postgres>) -> anyhow::Result<()> {
     .await?;
 
     assert_eq!(config.owner, "new-owner");
-    assert_eq!(config.email, "new@windmill.dev");
+    assert_eq!(config.email, "new@example.com");
 
     Ok(())
 }
@@ -115,7 +115,7 @@ async fn test_capture_config_ping_updates_timestamp(db: Pool<Postgres>) -> anyho
         false,
         "webhook" as _,
         "test-user",
-        "test@windmill.dev",
+        "test@example.com",
     )
     .execute(&db)
     .await?;
@@ -1247,7 +1247,7 @@ async fn test_multiple_capture_configs_per_path(db: Pool<Postgres>) -> anyhow::R
             false,
             *kind as _,
             "test-user",
-            "test@windmill.dev",
+            "test@example.com",
         )
         .execute(&db)
         .await?;
@@ -1287,7 +1287,7 @@ async fn test_schedule_insert_and_query(db: Pool<Postgres>) -> anyhow::Result<()
         true,
         "f/test/scheduled_script",
         false,
-        "test@windmill.dev",
+        "test@example.com",
         "UTC",
         "u/test-user",
     )

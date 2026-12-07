@@ -179,7 +179,7 @@ describe('workspace-level deploy permission', () => {
 		bypass_groups: []
 	})
 	const member: User = {
-		email: 'alice@windmill.dev',
+		email: 'alice@example.com',
 		username: 'alice',
 		is_admin: false,
 		is_super_admin: false,

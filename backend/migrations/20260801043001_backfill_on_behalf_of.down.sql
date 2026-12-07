@@ -9,7 +9,7 @@ RETURNS VARCHAR AS $$
     -- itself contain '@', so only an unprefixed value is an address.
     SELECT CASE
         WHEN $2 LIKE 'g/%'
-            THEN 'group-' || substring($2 from 3) || '@windmill.dev'
+            THEN 'group-' || substring($2 from 3) || '@example.com'
         -- Mirrors the up migration's `u/` arm, superadmin fallback included: one acting
         -- outside their workspaces has no usr row, and losing their address here would
         -- leave the previous runtime unable to authenticate the runnable.
@@ -19,7 +19,7 @@ RETURNS VARCHAR AS $$
                 (SELECT p.email FROM password p WHERE p.super_admin
                    AND (p.username = substring($2 from 3) OR p.email = substring($2 from 3))
                  ORDER BY p.email LIMIT 1),
-                substring($2 from 3) || '@unknown.windmill.dev')
+                substring($2 from 3) || '@unknown.example.com')
         ELSE $2
     END;
 $$ LANGUAGE SQL STABLE;

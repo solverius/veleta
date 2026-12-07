@@ -12,7 +12,7 @@ use windmill_trigger_postgres::{handler, Slot};
 
 fn scoped_authed(scopes: Vec<&str>) -> ApiAuthed {
     ApiAuthed {
-        email: "alice@windmill.dev".to_string(),
+        email: "alice@example.com".to_string(),
         username: "alice".to_string(),
         is_admin: false,
         is_operator: false,

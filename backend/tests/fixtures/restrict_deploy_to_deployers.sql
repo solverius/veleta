@@ -17,26 +17,26 @@ INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
     ('rdd-ws', 'wm_deployers', 'Deployers', '{}');
 
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name, username)
-    VALUES ('rdd-admin@windmill.dev', 'x', 'password', true, true, 'RDD Admin', 'rdd-admin');
+    VALUES ('rdd-admin@example.com', 'x', 'password', true, true, 'RDD Admin', 'rdd-admin');
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-    VALUES ('rdd-deployer@windmill.dev', 'x', 'password', false, true, 'RDD Deployer');
+    VALUES ('rdd-deployer@example.com', 'x', 'password', false, true, 'RDD Deployer');
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-    VALUES ('rdd-user@windmill.dev', 'x', 'password', false, true, 'RDD User');
+    VALUES ('rdd-user@example.com', 'x', 'password', false, true, 'RDD User');
 
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-    ('rdd-ws', 'rdd-admin@windmill.dev', 'rdd-admin', true, 'Admin'),
-    ('rdd-ws', 'rdd-deployer@windmill.dev', 'rdd-deployer', false, 'User'),
-    ('rdd-ws', 'rdd-user@windmill.dev', 'rdd-user', false, 'User');
+    ('rdd-ws', 'rdd-admin@example.com', 'rdd-admin', true, 'Admin'),
+    ('rdd-ws', 'rdd-deployer@example.com', 'rdd-deployer', false, 'User'),
+    ('rdd-ws', 'rdd-user@example.com', 'rdd-user', false, 'User');
 
 INSERT INTO usr_to_group(workspace_id, group_, usr) VALUES
     ('rdd-ws', 'wm_deployers', 'rdd-deployer');
 
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
-    VALUES (encode(sha256('RDD_ADMIN_TOKEN'::bytea), 'hex'), 'RDD_ADMIN_', 'RDD_ADMIN_TOKEN', 'rdd-admin@windmill.dev', 't', true);
+    VALUES (encode(sha256('RDD_ADMIN_TOKEN'::bytea), 'hex'), 'RDD_ADMIN_', 'RDD_ADMIN_TOKEN', 'rdd-admin@example.com', 't', true);
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
-    VALUES (encode(sha256('RDD_DEPLOYER_TOKEN'::bytea), 'hex'), 'RDD_DEPLOY', 'RDD_DEPLOYER_TOKEN', 'rdd-deployer@windmill.dev', 't', false);
+    VALUES (encode(sha256('RDD_DEPLOYER_TOKEN'::bytea), 'hex'), 'RDD_DEPLOY', 'RDD_DEPLOYER_TOKEN', 'rdd-deployer@example.com', 't', false);
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
-    VALUES (encode(sha256('RDD_USER_TOKEN'::bytea), 'hex'), 'RDD_USER_T', 'RDD_USER_TOKEN', 'rdd-user@windmill.dev', 't', false);
+    VALUES (encode(sha256('RDD_USER_TOKEN'::bytea), 'hex'), 'RDD_USER_T', 'RDD_USER_TOKEN', 'rdd-user@example.com', 't', false);
 
 GRANT ALL PRIVILEGES ON TABLE workspace_key TO windmill_admin;
 GRANT ALL PRIVILEGES ON TABLE workspace_key TO windmill_user;

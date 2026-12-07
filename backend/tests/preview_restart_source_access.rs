@@ -32,8 +32,8 @@ async fn test_preview_restart_requires_source_read_access(db: Pool<Postgres>) ->
     let server = ApiServer::start(db.clone()).await?;
     let port = server.addr.port();
 
-    let admin_run = completed_run(&db, port, "test-user", "test@windmill.dev").await;
-    let own_run = completed_run(&db, port, "test-user-2", "test2@windmill.dev").await;
+    let admin_run = completed_run(&db, port, "test-user", "test@example.com").await;
+    let own_run = completed_run(&db, port, "test-user-2", "test2@example.com").await;
 
     let restart = |restarted_from: serde_json::Value| {
         reqwest::Client::new()
@@ -61,7 +61,7 @@ async fn test_preview_restart_requires_source_read_access(db: Pool<Postgres>) ->
     assert_eq!(resp.status(), 201, "{}", resp.text().await?);
 
     // A run hidden on its own but inside a flow the caller can read is readable, as on the run page.
-    let child_run = completed_run(&db, port, "test-user", "test@windmill.dev").await;
+    let child_run = completed_run(&db, port, "test-user", "test@example.com").await;
     sqlx::query("UPDATE v2_job SET parent_job = $1::uuid WHERE id = $2::uuid")
         .bind(&own_run)
         .bind(&child_run)

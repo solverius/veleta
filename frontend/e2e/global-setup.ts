@@ -17,7 +17,7 @@ async function globalSetup(config: FullConfig) {
 	// Wait for and fill the email input
 	const emailInput = page.locator('input#email[type="email"]')
 	await emailInput.waitFor({ state: 'visible' })
-	await emailInput.fill('admin@windmill.dev')
+	await emailInput.fill('admin@example.com')
 
 	// Wait for and fill the password input
 	const passwordInput = page.locator('input#password[type="password"]')

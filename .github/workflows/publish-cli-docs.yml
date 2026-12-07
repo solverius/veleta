@@ -57,7 +57,7 @@ jobs:
           REF_TYPE: ${{ github.ref_type }}
         run: |
           git config user.name "windmill-bot"
-          git config user.email "bot@windmill.dev"
+          git config user.email "bot@example.com"
           git add -A
           if git diff --cached --quiet; then
             echo "No doc changes for ${REF_NAME}."

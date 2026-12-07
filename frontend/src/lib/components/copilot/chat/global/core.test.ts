@@ -280,7 +280,7 @@ vi.mock('$lib/gen', async () => {
 			// the CancelablePromise the real client returns.
 			globalWhoami: vi.fn(() => {
 				const pending: any = Promise.resolve({
-					email: 'devops@windmill.dev',
+					email: 'devops@example.com',
 					super_admin: false,
 					devops: true
 				})
@@ -1700,7 +1700,7 @@ describe('global AI tools', () => {
 				policy: {
 					execution_mode: 'publisher',
 					on_behalf_of: 'u/alice',
-					on_behalf_of_email: 'alice@windmill.dev'
+					on_behalf_of_email: 'alice@example.com'
 				}
 			},
 			{ workspace: WORKSPACE }
@@ -4150,7 +4150,7 @@ describe('open_page workspace gating', () => {
 		superadmin.set(false)
 		whoamiByWorkspace.set(SESSION, {
 			username: 'bob',
-			email: 'bob@windmill.dev',
+			email: 'bob@example.com',
 			is_admin: false,
 			operator: false,
 			groups: []
@@ -4257,7 +4257,7 @@ describe('global prompt identity', () => {
 		superadmin.set(false)
 		whoamiByWorkspace.set(SESSION, {
 			username: 'a_smith',
-			email: 'alice@windmill.dev',
+			email: 'alice@example.com',
 			is_admin: false,
 			operator: false,
 			groups: [],

@@ -20,7 +20,7 @@ async fn insert_running(
         "INSERT INTO v2_job (id, workspace_id, created_by, created_at, permissioned_as, \
             permissioned_as_email, kind, runnable_path, script_lang, tag, visible_to_owner, \
             parent_job, flow_step_id) \
-         VALUES ($1, $2, 'test-user', now(), 'u/test-user', 'test@windmill.dev', \
+         VALUES ($1, $2, 'test-user', now(), 'u/test-user', 'test@example.com', \
             $3::job_kind, 'u/test-user/f', 'bash', 'bash', true, $4, $5)",
     )
     .bind(id)

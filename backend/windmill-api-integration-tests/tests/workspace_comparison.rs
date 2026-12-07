@@ -30,7 +30,7 @@ async fn test_compare_workspaces_comprehensive(db: Pool<Postgres>) -> anyhow::Re
     // Create folder first (other items will use it)
     sqlx::query!(
         "INSERT INTO folder (workspace_id, name, display_name, owners, summary, created_by)
-         VALUES ('test-workspace', 'shared', 'Shared Folder', ARRAY['test@windmill.dev']::varchar[], 'Test folder', 'test@windmill.dev')"
+         VALUES ('test-workspace', 'shared', 'Shared Folder', ARRAY['test@example.com']::varchar[], 'Test folder', 'test@example.com')"
     )
     .execute(&db)
     .await?;
@@ -39,11 +39,11 @@ async fn test_compare_workspaces_comprehensive(db: Pool<Postgres>) -> anyhow::Re
     sqlx::query!(
         "INSERT INTO script (workspace_id, path, hash, content, summary, description, language, created_by, created_at, archived, schema_validation, ws_error_handler_muted, deleted)
          VALUES
-         ('test-workspace', 'f/shared/original_script', 12345, 'def main(): pass', 'Original', '', 'python3', 'test@windmill.dev', NOW(), false, false, false, false),
-         ('test-workspace', 'f/shared/to_modify_parent', 22222, 'def main(): return 1', 'To modify in parent', '', 'python3', 'test@windmill.dev', NOW(), false, false, false, false),
-         ('test-workspace', 'f/shared/to_modify_fork', 33333, 'def main(): return 2', 'To modify in fork', '', 'python3', 'test@windmill.dev', NOW(), false, false, false, false),
-         ('test-workspace', 'f/shared/to_conflict', 44444, 'def main(): return 3', 'To conflict', '', 'python3', 'test@windmill.dev', NOW(), false, false, false, false),
-         ('test-workspace', 'f/shared/to_delete', 55555, 'def main(): return 4', 'To delete', '', 'python3', 'test@windmill.dev', NOW(), false, false, false, false)"
+         ('test-workspace', 'f/shared/original_script', 12345, 'def main(): pass', 'Original', '', 'python3', 'test@example.com', NOW(), false, false, false, false),
+         ('test-workspace', 'f/shared/to_modify_parent', 22222, 'def main(): return 1', 'To modify in parent', '', 'python3', 'test@example.com', NOW(), false, false, false, false),
+         ('test-workspace', 'f/shared/to_modify_fork', 33333, 'def main(): return 2', 'To modify in fork', '', 'python3', 'test@example.com', NOW(), false, false, false, false),
+         ('test-workspace', 'f/shared/to_conflict', 44444, 'def main(): return 3', 'To conflict', '', 'python3', 'test@example.com', NOW(), false, false, false, false),
+         ('test-workspace', 'f/shared/to_delete', 55555, 'def main(): return 4', 'To delete', '', 'python3', 'test@example.com', NOW(), false, false, false, false)"
     )
     .execute(&db)
     .await?;
@@ -51,7 +51,7 @@ async fn test_compare_workspaces_comprehensive(db: Pool<Postgres>) -> anyhow::Re
     // Create flow
     sqlx::query!(
         "INSERT INTO flow (workspace_id, path, summary, description, value, schema, edited_by, edited_at, archived)
-         VALUES ('test-workspace', 'f/shared/original_flow', 'Flow summary', '', $1, NULL, 'test@windmill.dev', NOW(), false)",
+         VALUES ('test-workspace', 'f/shared/original_flow', 'Flow summary', '', $1, NULL, 'test@example.com', NOW(), false)",
         json!({"modules": []})
     )
     .execute(&db)
@@ -61,9 +61,9 @@ async fn test_compare_workspaces_comprehensive(db: Pool<Postgres>) -> anyhow::Re
     sqlx::query!(
         "INSERT INTO resource (workspace_id, path, value, resource_type, description, created_by)
          VALUES
-         ('test-workspace', 'f/shared/db_config', $1, 'postgresql', '', 'test@windmill.dev'),
-         ('test-workspace', 'f/shared/old_name', $2, 'generic', '', 'test@windmill.dev'),
-         ('test-workspace', 'f/shared/resource_to_modify', $3, 'generic', '', 'test@windmill.dev')",
+         ('test-workspace', 'f/shared/db_config', $1, 'postgresql', '', 'test@example.com'),
+         ('test-workspace', 'f/shared/old_name', $2, 'generic', '', 'test@example.com'),
+         ('test-workspace', 'f/shared/resource_to_modify', $3, 'generic', '', 'test@example.com')",
         json!({"host": "localhost"}),
         json!({}),
         json!({"key": "value"})
@@ -84,7 +84,7 @@ async fn test_compare_workspaces_comprehensive(db: Pool<Postgres>) -> anyhow::Re
     // Create resource type
     sqlx::query!(
         "INSERT INTO resource_type (workspace_id, name, schema, description, created_by)
-         VALUES ('test-workspace', 'custom_db', $1, 'Custom DB type', 'test@windmill.dev')",
+         VALUES ('test-workspace', 'custom_db', $1, 'Custom DB type', 'test@example.com')",
         json!({"type": "object"})
     )
     .execute(&db)
@@ -106,7 +106,7 @@ async fn test_compare_workspaces_comprehensive(db: Pool<Postgres>) -> anyhow::Re
 
     sqlx::query!(
         "INSERT INTO app_version (app_id, value, created_by, created_at)
-         VALUES ($1, $2, 'test@windmill.dev', NOW())",
+         VALUES ($1, $2, 'test@example.com', NOW())",
         app_id,
         json!({"grid": []})
     )
@@ -152,7 +152,7 @@ async fn test_compare_workspaces_comprehensive(db: Pool<Postgres>) -> anyhow::Re
     // Scenario 1: New script in parent (ahead)
     sqlx::query!(
         "INSERT INTO script (workspace_id, path, hash, content, summary, description, language, created_by, created_at, archived, schema_validation, ws_error_handler_muted, deleted)
-         VALUES ('test-workspace', 'f/shared/new_in_parent', 54321, 'def main(): return \"new\"', 'New in parent', '', 'python3', 'test@windmill.dev', NOW(), false, false, false, false)"
+         VALUES ('test-workspace', 'f/shared/new_in_parent', 54321, 'def main(): return \"new\"', 'New in parent', '', 'python3', 'test@example.com', NOW(), false, false, false, false)"
     )
     .execute(&db)
     .await?;
@@ -160,7 +160,7 @@ async fn test_compare_workspaces_comprehensive(db: Pool<Postgres>) -> anyhow::Re
     // Scenario 2: New script in fork (behind)
     sqlx::query!(
         "INSERT INTO script (workspace_id, path, hash, content, summary, description, language, created_by, created_at, archived, schema_validation, ws_error_handler_muted, deleted)
-         VALUES ('wm-fork-test-workspace', 'f/shared/new_in_fork', 99999, 'def main(): return \"fork\"', 'New in fork', '', 'python3', 'test@windmill.dev', NOW(), false, false, false, false)"
+         VALUES ('wm-fork-test-workspace', 'f/shared/new_in_fork', 99999, 'def main(): return \"fork\"', 'New in fork', '', 'python3', 'test@example.com', NOW(), false, false, false, false)"
     )
     .execute(&db)
     .await?;
@@ -244,7 +244,7 @@ async fn test_compare_workspaces_comprehensive(db: Pool<Postgres>) -> anyhow::Re
     // Create new resource type in parent
     sqlx::query!(
         "INSERT INTO resource_type (workspace_id, name, schema, description, created_by)
-         VALUES ('test-workspace', 'new_type', $1, 'New type in parent', 'test@windmill.dev')",
+         VALUES ('test-workspace', 'new_type', $1, 'New type in parent', 'test@example.com')",
         json!({"type": "string"})
     )
     .execute(&db)
@@ -649,7 +649,7 @@ async fn test_compare_workspaces_comprehensive(db: Pool<Postgres>) -> anyhow::Re
     // re-validates such rows and drops the archived (== non-existent) item.
     sqlx::query!(
         "INSERT INTO script (workspace_id, path, hash, content, summary, description, language, created_by, created_at, archived, schema_validation, ws_error_handler_muted, deleted)
-         VALUES ('wm-fork-test-workspace', 'f/shared/renamed_away', 67890, 'def main(): return 1', '', '', 'python3', 'test@windmill.dev', NOW(), true, false, false, false)"
+         VALUES ('wm-fork-test-workspace', 'f/shared/renamed_away', 67890, 'def main(): return 1', '', '', 'python3', 'test@example.com', NOW(), true, false, false, false)"
     )
     .execute(&db)
     .await?;
@@ -738,7 +738,7 @@ async fn test_compare_workspaces_trigger_and_schedule(db: Pool<Postgres>) -> any
     .await?;
     sqlx::query!(
         "INSERT INTO usr(workspace_id, email, username, is_admin, role)
-         VALUES ('wm-fork-test-workspace', 'test@windmill.dev', 'test-user', true, 'Admin')"
+         VALUES ('wm-fork-test-workspace', 'test@example.com', 'test-user', true, 'Admin')"
     )
     .execute(&db)
     .await?;
@@ -750,9 +750,9 @@ async fn test_compare_workspaces_trigger_and_schedule(db: Pool<Postgres>) -> any
             script_path, args, is_flow, email, timezone, summary, permissioned_as)
          VALUES
          ('test-workspace', 'f/sch/runtime_only', 'test-user', NOW(), '0 * * * * *', true,
-            'f/scripts/x', '{}', false, 'test@windmill.dev', 'UTC', 'sch', 'u/test-user'),
+            'f/scripts/x', '{}', false, 'test@example.com', 'UTC', 'sch', 'u/test-user'),
          ('wm-fork-test-workspace', 'f/sch/runtime_only', 'test-user', NOW(), '0 * * * * *', false,
-            'f/scripts/x', '{}', false, 'test@windmill.dev', 'UTC', 'sch', 'u/test-user')"
+            'f/scripts/x', '{}', false, 'test@example.com', 'UTC', 'sch', 'u/test-user')"
     )
     .execute(&db)
     .await?;
@@ -770,9 +770,9 @@ async fn test_compare_workspaces_trigger_and_schedule(db: Pool<Postgres>) -> any
             script_path, args, is_flow, email, timezone, summary, permissioned_as)
          VALUES
          ('test-workspace', 'f/sch/config_change', 'test-user', NOW(), '0 * * * * *', false,
-            'f/scripts/parent_path', '{}', false, 'test@windmill.dev', 'UTC', 'sch', 'u/test-user'),
+            'f/scripts/parent_path', '{}', false, 'test@example.com', 'UTC', 'sch', 'u/test-user'),
          ('wm-fork-test-workspace', 'f/sch/config_change', 'test-user', NOW(), '0 * * * * *', false,
-            'f/scripts/fork_path', '{}', false, 'test@windmill.dev', 'UTC', 'sch', 'u/test-user')"
+            'f/scripts/fork_path', '{}', false, 'test@example.com', 'UTC', 'sch', 'u/test-user')"
     )
     .execute(&db)
     .await?;
@@ -894,7 +894,7 @@ async fn test_compare_workspaces_stale_superadmin_token(db: Pool<Postgres>) -> a
     // Promote test-user-2 to instance superadmin AFTER their token was issued
     // (base.sql inserts SECRET_TOKEN_2 with super_admin=false). The token row
     // keeps super_admin=false; password.super_admin flips to true.
-    sqlx::query!("UPDATE password SET super_admin = true WHERE email = 'test2@windmill.dev'")
+    sqlx::query!("UPDATE password SET super_admin = true WHERE email = 'test2@example.com'")
         .execute(&db)
         .await?;
 
@@ -1036,7 +1036,7 @@ async fn test_compare_workspaces_rename_visibility_ee_e2e(
     // the source so RLS extra_perms keys still resolve.
     sqlx::query!(
         "INSERT INTO usr (workspace_id, email, username, is_admin, role)
-         VALUES ('wm-fork-rename-test', 'test2@windmill.dev', 'test-user-2', false, 'User')"
+         VALUES ('wm-fork-rename-test', 'test2@example.com', 'test-user-2', false, 'User')"
     )
     .execute(&db)
     .await?;
@@ -1382,7 +1382,7 @@ async fn test_compare_workspaces_fork_only_folder_visibility(
     // compare endpoint and own a fork-only folder.
     sqlx::query!(
         "INSERT INTO usr (workspace_id, email, username, is_admin, role) VALUES
-         ('wm-fork-visibility-test', 'test2@windmill.dev', 'test-user-2', false, 'User')"
+         ('wm-fork-visibility-test', 'test2@example.com', 'test-user-2', false, 'User')"
     )
     .execute(&db)
     .await?;
@@ -1901,7 +1901,7 @@ async fn test_compare_workspaces_fork_admin_source_hidden_ahead(
     // but only a plain member of the parent.
     sqlx::query!(
         "INSERT INTO usr (workspace_id, email, username, is_admin, role)
-         VALUES ('wm-fork-guard-test', 'test2@windmill.dev', 'test-user-2', true, 'Admin')"
+         VALUES ('wm-fork-guard-test', 'test2@example.com', 'test-user-2', true, 'Admin')"
     )
     .execute(&db)
     .await?;
@@ -1989,7 +1989,7 @@ async fn test_full_diff_scan_against_arbitrary_workspace(db: Pool<Postgres>) -> 
     .await?;
     sqlx::query!(
         "INSERT INTO usr (workspace_id, email, username, is_admin, role)
-         VALUES ('other-workspace', 'test@windmill.dev', 'test-user', true, 'Admin')"
+         VALUES ('other-workspace', 'test@example.com', 'test-user', true, 'Admin')"
     )
     .execute(&db)
     .await?;
@@ -2001,11 +2001,11 @@ async fn test_full_diff_scan_against_arbitrary_workspace(db: Pool<Postgres>) -> 
     sqlx::query!(
         "INSERT INTO script (workspace_id, path, hash, content, summary, description, language, created_by, created_at, archived, schema_validation, ws_error_handler_muted, deleted)
          VALUES
-         ('test-workspace', 'f/shared/same', 1, 'def main(): pass', 'Same', '', 'python3', 'test@windmill.dev', NOW(), false, false, false, false),
-         ('test-workspace', 'f/shared/differs', 2, 'def main(): return 1', 'Differs', '', 'python3', 'test@windmill.dev', NOW(), false, false, false, false),
-         ('test-workspace', 'f/shared/only_here', 3, 'def main(): return 2', 'Only here', '', 'python3', 'test@windmill.dev', NOW(), false, false, false, false),
-         ('other-workspace', 'f/shared/same', 4, 'def main(): pass', 'Same', '', 'python3', 'test@windmill.dev', NOW(), false, false, false, false),
-         ('other-workspace', 'f/shared/differs', 5, 'def main(): return 99', 'Differs', '', 'python3', 'test@windmill.dev', NOW(), false, false, false, false)"
+         ('test-workspace', 'f/shared/same', 1, 'def main(): pass', 'Same', '', 'python3', 'test@example.com', NOW(), false, false, false, false),
+         ('test-workspace', 'f/shared/differs', 2, 'def main(): return 1', 'Differs', '', 'python3', 'test@example.com', NOW(), false, false, false, false),
+         ('test-workspace', 'f/shared/only_here', 3, 'def main(): return 2', 'Only here', '', 'python3', 'test@example.com', NOW(), false, false, false, false),
+         ('other-workspace', 'f/shared/same', 4, 'def main(): pass', 'Same', '', 'python3', 'test@example.com', NOW(), false, false, false, false),
+         ('other-workspace', 'f/shared/differs', 5, 'def main(): return 99', 'Differs', '', 'python3', 'test@example.com', NOW(), false, false, false, false)"
     )
     .execute(&db)
     .await?;
@@ -2023,7 +2023,7 @@ async fn test_full_diff_scan_against_arbitrary_workspace(db: Pool<Postgres>) -> 
         .await?;
         let version = sqlx::query_scalar!(
             "INSERT INTO app_version (app_id, value, created_by, created_at, raw_app)
-             VALUES ($1, $2, 'test@windmill.dev', NOW(), $3) RETURNING id",
+             VALUES ($1, $2, 'test@example.com', NOW(), $3) RETURNING id",
             app_id,
             json!({"grid": []}),
             raw,
@@ -2160,7 +2160,7 @@ async fn test_full_diff_scan_against_arbitrary_workspace(db: Pool<Postgres>) -> 
     // differs from it. test-user-2 is a plain member of test-workspace.
     sqlx::query!(
         "INSERT INTO usr (workspace_id, email, username, is_admin, role)
-         VALUES ('other-workspace', 'test2@windmill.dev', 'test-user-2', true, 'Admin')"
+         VALUES ('other-workspace', 'test2@example.com', 'test-user-2', true, 'Admin')"
     )
     .execute(&db)
     .await?;
@@ -2358,7 +2358,7 @@ async fn test_compare_records_fork_removal_origin(db: Pool<Postgres>) -> anyhow:
     // the path holds now. The archive's record has to survive it, and only the
     // counter moves.
     windmill_git_sync::handle_deployment_metadata(
-        "admin@windmill.dev",
+        "admin@example.com",
         "admin",
         &db,
         "wm-fork-removal",

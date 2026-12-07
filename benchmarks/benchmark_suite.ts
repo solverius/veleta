@@ -115,7 +115,7 @@ await new Command()
     default: "http://127.0.0.1:8000",
   })
   .option("-e --email <email:string>", "The email to use to login.", {
-    default: "admin@windmill.dev",
+    default: "admin@example.com",
   })
   .option("-p --password <password:string>", "The password to use to login.", {
     default: "changeme",

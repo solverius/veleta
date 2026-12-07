@@ -575,7 +575,7 @@ async fn push_app_dependency_job(db: &Pool<Postgres>, version: i64, components: 
         payload,
         windmill_queue::PushArgs { args: &args, extra: None },
         "test-user",
-        "test@windmill.dev",
+        "test@example.com",
         "u/test-user".to_string(),
         None,
         None,

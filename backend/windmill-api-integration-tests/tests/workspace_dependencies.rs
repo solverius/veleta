@@ -16,7 +16,7 @@ async fn test_create_rejects_body_workspace_other_than_path(
     sqlx::query("INSERT INTO workspace (id, name, owner) VALUES ('own-workspace', 'own-workspace', 'test-user-2')")
         .execute(&db)
         .await?;
-    sqlx::query("INSERT INTO usr (workspace_id, email, username, is_admin, role) VALUES ('own-workspace', 'test2@windmill.dev', 'test-user-2', true, 'Admin')")
+    sqlx::query("INSERT INTO usr (workspace_id, email, username, is_admin, role) VALUES ('own-workspace', 'test2@example.com', 'test-user-2', true, 'Admin')")
         .execute(&db)
         .await?;
 

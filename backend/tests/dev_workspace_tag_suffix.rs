@@ -37,7 +37,7 @@ async fn try_pushed_tag(
         payload,
         PushArgs::from(&args),
         "test-user",
-        "test@windmill.dev",
+        "test@example.com",
         "u/test-user".to_string(),
         None,
         None,

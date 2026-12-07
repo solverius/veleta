@@ -120,12 +120,12 @@ async fn a_hub_step_is_refused_on_a_one_connection_pool(
              "developer": {"capabilities": {"flows": "compose", "apps": "compose"}}
            }' WHERE workspace_id = 'test-workspace';
            INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-             VALUES ('solo@windmill.dev', 'x', 'password', false, true, 'Solo');
+             VALUES ('solo@example.com', 'x', 'password', false, true, 'Solo');
            INSERT INTO usr(workspace_id, email, username, is_admin, operator, role)
-             VALUES ('test-workspace', 'solo@windmill.dev', 'solo', false, true, 'Operator');
+             VALUES ('test-workspace', 'solo@example.com', 'solo', false, true, 'Operator');
            INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
              VALUES (encode(sha256('SOLO_TOKEN'::bytea), 'hex'), 'SOLO_TOKEN', 'SOLO_TOKEN',
-                     'solo@windmill.dev', 'solo', false);"#,
+                     'solo@example.com', 'solo', false);"#,
     )
     .execute(&db)
     .await?;
@@ -138,7 +138,7 @@ async fn a_hub_step_is_refused_on_a_one_connection_pool(
     set_jwt_secret().await;
     let job_token = windmill_common::auth::create_jwt_token(
         windmill_common::db::Authed {
-            email: "solo@windmill.dev".to_string(),
+            email: "solo@example.com".to_string(),
             username: "solo".to_string(),
             is_admin: false,
             is_operator: true,

@@ -58,7 +58,7 @@ async fn test_fork_creator_can_only_manage_developers_on_their_fork(
         port,
         "wm-fork-test",
         FORK_OWNER_TOKEN,
-        json!({ "email": "test3@windmill.dev", "username": "test-user-4", "is_admin": false, "operator": false }),
+        json!({ "email": "test3@example.com", "username": "test-user-4", "is_admin": false, "operator": false }),
     )
     .await;
     assert_eq!(
@@ -72,7 +72,7 @@ async fn test_fork_creator_can_only_manage_developers_on_their_fork(
         port,
         "wm-fork-test",
         FORK_OWNER_TOKEN,
-        developer("test3@windmill.dev"),
+        developer("test3@example.com"),
     )
     .await;
     assert_eq!(resp.status(), 201, "fork creator can add a developer");
@@ -80,7 +80,7 @@ async fn test_fork_creator_can_only_manage_developers_on_their_fork(
     // They join under the username they hold in the parent, which is the `u/` namespace the fork
     // cloned for them.
     let username: String = sqlx::query_scalar(
-        "SELECT username FROM usr WHERE workspace_id = 'wm-fork-test' AND email = 'test3@windmill.dev'",
+        "SELECT username FROM usr WHERE workspace_id = 'wm-fork-test' AND email = 'test3@example.com'",
     )
     .fetch_one(&db)
     .await?;
@@ -94,7 +94,7 @@ async fn test_fork_creator_can_only_manage_developers_on_their_fork(
         port,
         "wm-fork-test",
         FORK_OWNER_TOKEN,
-        json!({ "email": "test4@windmill.dev", "is_admin": true, "operator": false }),
+        json!({ "email": "test4@example.com", "is_admin": true, "operator": false }),
     )
     .await;
     assert_eq!(resp.status(), 403, "fork creator cannot add an admin");
@@ -104,7 +104,7 @@ async fn test_fork_creator_can_only_manage_developers_on_their_fork(
         port,
         "wm-fork-test",
         FORK_OWNER_TOKEN,
-        developer("test4@windmill.dev"),
+        developer("test4@example.com"),
     )
     .await;
     assert_eq!(
@@ -118,7 +118,7 @@ async fn test_fork_creator_can_only_manage_developers_on_their_fork(
         port,
         "wm-fork-test",
         FORK_OWNER_TOKEN,
-        developer("outsider@windmill.dev"),
+        developer("outsider@example.com"),
     )
     .await;
     assert_eq!(
@@ -132,7 +132,7 @@ async fn test_fork_creator_can_only_manage_developers_on_their_fork(
         port,
         "test-workspace",
         FORK_OWNER_TOKEN,
-        developer("test4@windmill.dev"),
+        developer("test4@example.com"),
     )
     .await;
     assert_eq!(
@@ -146,7 +146,7 @@ async fn test_fork_creator_can_only_manage_developers_on_their_fork(
         port,
         "wm-fork-test",
         FORK_MEMBER_TOKEN,
-        developer("test4@windmill.dev"),
+        developer("test4@example.com"),
     )
     .await;
     assert_eq!(

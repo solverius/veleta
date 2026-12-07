@@ -53,7 +53,7 @@ async fn push_preview_and_get_row(
         job,
         windmill_queue::PushArgs::from(&hm_args),
         /* user */ "test-user",
-        /* email */ "test@windmill.dev",
+        /* email */ "test@example.com",
         /* permissioned_as */ "u/test-user".to_string(),
         /* token_prefix */ None,
         /* audit_end_user */ None,

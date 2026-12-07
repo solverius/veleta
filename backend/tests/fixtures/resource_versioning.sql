@@ -15,10 +15,10 @@ INSERT INTO group_ (workspace_id, name, summary, extra_perms) VALUES
     ('rver-ws', 'all', 'All users', '{}');
 
 INSERT INTO password(email, password_hash, login_type, super_admin, verified, name, username)
-    VALUES ('rver-admin@windmill.dev', 'x', 'password', true, true, 'RVER Admin', 'rver-admin');
+    VALUES ('rver-admin@example.com', 'x', 'password', true, true, 'RVER Admin', 'rver-admin');
 
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-    ('rver-ws', 'rver-admin@windmill.dev', 'rver-admin', true, 'Admin');
+    ('rver-ws', 'rver-admin@example.com', 'rver-admin', true, 'Admin');
 
 INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
-    VALUES (encode(sha256('RVER_ADMIN_TOKEN'::bytea), 'hex'), 'RVER_ADMIN', 'RVER_ADMIN_TOKEN', 'rver-admin@windmill.dev', 't', true);
+    VALUES (encode(sha256('RVER_ADMIN_TOKEN'::bytea), 'hex'), 'RVER_ADMIN', 'RVER_ADMIN_TOKEN', 'rver-admin@example.com', 't', true);

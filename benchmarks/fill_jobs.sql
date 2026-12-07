@@ -1,5 +1,5 @@
 INSERT INTO workspace(id, name, owner) VALUES
-	('benchmark', 'benchmark', 'admin@windmill.dev') ON CONFLICT DO NOTHING;
+	('benchmark', 'benchmark', 'admin@example.com') ON CONFLICT DO NOTHING;
 
 INSERT INTO queue (id, workspace_id, scheduled_for, created_by, suspend, suspend_until)
 SELECT gen_random_uuid(),  'benchmark', now(), 'benchmark', 2, now()
@@ -31,5 +31,5 @@ END
 $do$;
 
 INSERT INTO schedule (workspace_id, path, schedule, timezone, edited_by, script_path,
-is_flow, args, enabled, email, on_failure) VALUES ('benchmark', 'f/benchmark/benchmark', '*/60 0 0 0 0', 'Europe/Paris', 'benchmark', 'f/benchmark/benchmark', false, '{}', true, 'admin@windmill.dev', null)
+is_flow, args, enabled, email, on_failure) VALUES ('benchmark', 'f/benchmark/benchmark', '*/60 0 0 0 0', 'Europe/Paris', 'benchmark', 'f/benchmark/benchmark', false, '{}', true, 'admin@example.com', null)
 ON CONFLICT DO NOTHING;

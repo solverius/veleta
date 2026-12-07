@@ -1486,7 +1486,7 @@ pub fn is_no_auth() -> bool {
 /// The synthetic superadmin identity returned for every request in no-auth mode.
 fn no_auth_admin_authed() -> ApiAuthed {
     ApiAuthed {
-        email: "admin@windmill.dev".to_string(),
+        email: "admin@example.com".to_string(),
         username: "admin".to_string(),
         is_admin: true,
         is_operator: false,
@@ -1855,7 +1855,7 @@ mod tests {
             key.clone(),
             ExpiringAuthCache {
                 authed: ApiAuthed {
-                    email: "memo@windmill.dev".to_string(),
+                    email: "memo@example.com".to_string(),
                     username: "memo".to_string(),
                     ..Default::default()
                 },

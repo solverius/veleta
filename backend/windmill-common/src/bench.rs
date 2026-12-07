@@ -285,7 +285,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                     "admins:f/benchmarks/dedicated",
                     "admin",
                     "u/admin",
-                    "admin@windmill.dev",
+                    "admin@example.com",
                     "admins",
                     benchmark_jobs
                 )
@@ -325,7 +325,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                     "flow",
                     "admin",
                     "u/admin",
-                    "admin@windmill.dev",
+                    "admin@example.com",
                     "admins",
                     serde_json::from_str::<serde_json::Value>(r#"
 {
@@ -410,7 +410,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                     "flow",
                     "admin",
                     "u/admin",
-                    "admin@windmill.dev",
+                    "admin@example.com",
                     "admins",
                     serde_json::from_str::<serde_json::Value>(r#"
 {
@@ -506,7 +506,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                     "deno",
                     "admin",
                     "u/admin",
-                    "admin@windmill.dev",
+                    "admin@example.com",
                     "admins",
                     "export async function main() { for (let i = 0; i < 1000; i++) { console.log('benchmark log line ' + i); } return 'done'; }",
                     benchmark_jobs,
@@ -533,7 +533,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                     "deno",
                     "admin",
                     "u/admin",
-                    "admin@windmill.dev",
+                    "admin@example.com",
                     "admins",
                     "export async function main() { return 'done'; }",
                     2i32,
@@ -580,7 +580,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                     "deno",
                     "admin",
                     "u/admin",
-                    "admin@windmill.dev",
+                    "admin@example.com",
                     "admins",
                     "export async function main() { return 'done'; }",
                     1i32,
@@ -632,7 +632,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                     "deno",
                     "admin",
                     "u/admin",
-                    "admin@windmill.dev",
+                    "admin@example.com",
                     "admins",
                     noop_count,
                 )
@@ -659,7 +659,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                         "flow",
                         "admin",
                         "u/admin",
-                        "admin@windmill.dev",
+                        "admin@example.com",
                         "admins",
                         serde_json::from_str::<serde_json::Value>(r#"{"modules":[{"id":"a","value":{"type":"rawscript","content":"export async function main() { return 'a'; }","language":"deno","input_transforms":{}}},{"id":"b","value":{"type":"rawscript","content":"export async function main() { return 'b'; }","language":"deno","input_transforms":{}}},{"id":"c","value":{"type":"rawscript","content":"export async function main() { return 'c'; }","language":"deno","input_transforms":{}}},{"id":"d","value":{"type":"rawscript","content":"export async function main() { return 'd'; }","language":"deno","input_transforms":{}}}],"preprocessor_module":null}"#).unwrap(),
                         portion,
@@ -695,7 +695,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                         "deno",
                         "admin",
                         "u/admin",
-                        "admin@windmill.dev",
+                        "admin@example.com",
                         "admins",
                         "export async function main() { for (let i = 0; i < 1000; i++) { console.log('benchmark log line ' + i); } return 'done'; }",
                         portion,
@@ -724,7 +724,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                         "deno",
                         "admin",
                         "u/admin",
-                        "admin@windmill.dev",
+                        "admin@example.com",
                         "admins",
                         "export async function main() { return 'done'; }",
                         2i32,
@@ -771,7 +771,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                         "deno",
                         "admin",
                         "u/admin",
-                        "admin@windmill.dev",
+                        "admin@example.com",
                         "admins",
                         "export async function main() { return 'done'; }",
                         1i32,
@@ -822,7 +822,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                     "deno",
                     "admin",
                     "u/admin",
-                    "admin@windmill.dev",
+                    "admin@example.com",
                     "admins",
                     noop_count,
                 )
@@ -849,7 +849,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                         "flow",
                         "admin",
                         "u/admin",
-                        "admin@windmill.dev",
+                        "admin@example.com",
                         "admins",
                         serde_json::from_str::<serde_json::Value>(r#"{"modules":[{"id":"a","value":{"type":"rawscript","content":"export async function main() { return 'a'; }","language":"deno","input_transforms":{}}},{"id":"b","value":{"type":"rawscript","content":"export async function main() { return 'b'; }","language":"deno","input_transforms":{}}},{"id":"c","value":{"type":"rawscript","content":"export async function main() { return 'c'; }","language":"deno","input_transforms":{}}},{"id":"d","value":{"type":"rawscript","content":"export async function main() { return 'd'; }","language":"deno","input_transforms":{}}}],"preprocessor_module":null}"#).unwrap(),
                         portion,
@@ -887,7 +887,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                         "deno",
                         "admin",
                         "u/admin",
-                        "admin@windmill.dev",
+                        "admin@example.com",
                         "admins",
                         "export async function main() { for (let i = 0; i < 1000; i++) { console.log('benchmark log line ' + i); } return 'done'; }",
                         portion,
@@ -916,7 +916,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
                     "deno",
                     "admin",
                     "u/admin",
-                    "admin@windmill.dev",
+                    "admin@example.com",
                     "admins",
                     benchmark_jobs
                 )
@@ -937,7 +937,7 @@ pub async fn benchmark_init(benchmark_jobs: i32, db: &DB) {
         // Insert job_perms for all benchmark jobs so workers don't fall back to slow permission lookups
         sqlx::query(
             "INSERT INTO job_perms (job_id, email, username, is_admin, is_operator, groups, folders, workspace_id)
-             SELECT id, 'admin@windmill.dev', 'admin', true, false, ARRAY['all']::text[], ARRAY[]::jsonb[], 'admins'
+             SELECT id, 'admin@example.com', 'admin', true, false, ARRAY['all']::text[], ARRAY[]::jsonb[], 'admins'
              FROM v2_job WHERE workspace_id = 'admins'"
         )
         .execute(&mut *tx)

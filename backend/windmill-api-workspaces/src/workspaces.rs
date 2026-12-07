@@ -6717,7 +6717,7 @@ async fn edit_variable_expiration_handler(
     ))
 }
 
-const POST_FORK_SCRIPT_USER_EMAIL: &str = "post_fork_script@windmill.dev";
+const POST_FORK_SCRIPT_USER_EMAIL: &str = "post_fork_script@example.com";
 
 #[derive(Deserialize)]
 pub struct EditPostForkScript {
@@ -7694,7 +7694,7 @@ async fn create_workspace(
         .await?;
         if nb_workspaces.unwrap_or(0) >= 10 {
             return Err(Error::BadRequest(
-                "You have reached the maximum number of workspaces (10) on cloud. Contact support@windmill.dev to increase the limit"
+                "You have reached the maximum number of workspaces (10) on cloud. Contact support@example.com to increase the limit"
                     .to_string(),
             ));
         }

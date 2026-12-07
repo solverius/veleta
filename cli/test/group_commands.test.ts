@@ -92,7 +92,7 @@ describe("group command", () => {
 
       // Add user
       const addResult = await backend.runCLICommand(
-        ["group", "add-user", groupName, "admin@windmill.dev"],
+        ["group", "add-user", groupName, "admin@example.com"],
         tempDir
       );
       expect(addResult.code).toEqual(0);
@@ -100,7 +100,7 @@ describe("group command", () => {
 
       // Remove user
       const removeResult = await backend.runCLICommand(
-        ["group", "remove-user", groupName, "admin@windmill.dev"],
+        ["group", "remove-user", groupName, "admin@example.com"],
         tempDir
       );
       expect(removeResult.code).toEqual(0);

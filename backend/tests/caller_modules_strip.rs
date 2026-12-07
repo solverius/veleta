@@ -37,7 +37,7 @@ async fn stored_modules(db: &Pool<Postgres>, payload: JobPayload) -> Option<serd
         payload,
         PushArgs { args: &args, extra: Some(extra) },
         "test-user",
-        "test@windmill.dev",
+        "test@example.com",
         "u/test-user".to_string(),
         None,
         None,

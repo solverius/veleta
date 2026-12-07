@@ -5,7 +5,7 @@ set -uo pipefail
 
 BASE="http://localhost:${BACKEND_PORT:-8030}/api"
 W="admins"
-EMAIL="admin@windmill.dev"
+EMAIL="admin@example.com"
 PASSWORD="changeme"
 
 RED='\033[0;31m'

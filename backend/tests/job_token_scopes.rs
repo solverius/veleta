@@ -31,7 +31,7 @@ async fn insert_job_with(
     sqlx::query(
         "INSERT INTO v2_job (id, workspace_id, created_by, permissioned_as, permissioned_as_email,
             kind, script_lang, runnable_path, tag, parent_job)
-        VALUES ($1, 'test-workspace', 'test-user-3', 'u/test-user-3', 'test3@windmill.dev',
+        VALUES ($1, 'test-workspace', 'test-user-3', 'u/test-user-3', 'test3@example.com',
             'script', 'deno', 'u/test-user-3/agent', 'deno', $2)",
     )
     .bind(id)
@@ -48,7 +48,7 @@ async fn insert_job_with(
     sqlx::query(
         "INSERT INTO job_perms (job_id, email, username, is_admin, is_operator, folders, groups,
             workspace_id, job_token_scopes)
-        VALUES ($1, 'test3@windmill.dev', 'test-user-3', false, false, '{}', '{}',
+        VALUES ($1, 'test3@example.com', 'test-user-3', false, false, '{}', '{}',
             'test-workspace', $2)",
     )
     .bind(id)
@@ -65,7 +65,7 @@ async fn job_token(db: &Pool<Postgres>, id: &str) -> anyhow::Result<String> {
         "u/test-user-3",
         "ephemeral-script",
         300,
-        "test3@windmill.dev",
+        "test3@example.com",
         &Uuid::parse_str(id)?,
         None,
         None,
@@ -169,7 +169,7 @@ async fn test_restricted_job_token_is_confined(db: Pool<Postgres>) -> anyhow::Re
     sqlx::query(
         "INSERT INTO v2_job (id, workspace_id, created_by, permissioned_as, permissioned_as_email,
             kind, script_lang, runnable_path, tag)
-        VALUES ($1, 'test-workspace', 'test-user', 'u/test-user', 'test@windmill.dev',
+        VALUES ($1, 'test-workspace', 'test-user', 'u/test-user', 'test@example.com',
             'script', 'deno', 'u/test-user/agent', 'deno')",
     )
     .bind(admin_job)
@@ -185,7 +185,7 @@ async fn test_restricted_job_token_is_confined(db: Pool<Postgres>) -> anyhow::Re
     sqlx::query(
         "INSERT INTO job_perms (job_id, email, username, is_admin, is_operator, folders, groups,
             workspace_id, job_token_scopes)
-        VALUES ($1, 'test@windmill.dev', 'test-user', true, false, '{}', '{}', 'test-workspace',
+        VALUES ($1, 'test@example.com', 'test-user', true, false, '{}', '{}', 'test-workspace',
             '{jobs:write,jobs:run}')",
     )
     .bind(admin_job)
@@ -197,7 +197,7 @@ async fn test_restricted_job_token_is_confined(db: Pool<Postgres>) -> anyhow::Re
         "u/test-user",
         "ephemeral-script",
         300,
-        "test@windmill.dev",
+        "test@example.com",
         &admin_job,
         None,
         None,

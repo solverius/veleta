@@ -366,7 +366,7 @@ const FIXTURES: Fixture[] = [
       policy: {
         triggerables_v2: {},
         execution_mode: "viewer",
-        on_behalf_of_email: "admin@windmill.dev",
+        on_behalf_of_email: "admin@example.com",
       },
     },
   },
@@ -390,7 +390,7 @@ const FIXTURES: Fixture[] = [
       policy: {
         triggerables_v2: {},
         execution_mode: "viewer",
-        on_behalf_of_email: "admin@windmill.dev",
+        on_behalf_of_email: "admin@example.com",
       },
     },
   },

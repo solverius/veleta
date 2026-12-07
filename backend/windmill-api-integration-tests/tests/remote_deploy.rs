@@ -79,7 +79,7 @@ async fn test_remote_deploy_proxy(db: Pool<Postgres>) -> anyhow::Result<()> {
         .await?;
     assert_eq!(resp.status(), 200);
     let connection = resp.json::<serde_json::Value>().await?;
-    assert_eq!(connection["remote_email"], "test@windmill.dev");
+    assert_eq!(connection["remote_email"], "test@example.com");
     let key = connection["proxy_key"].as_str().unwrap().to_string();
 
     let resp = authed(client().get(format!("{base}/proxy/{key}/users/whoami")))
@@ -93,7 +93,7 @@ async fn test_remote_deploy_proxy(db: Pool<Postgres>) -> anyhow::Result<()> {
     assert!(csp.starts_with("sandbox"), "{csp}");
     assert_eq!(
         resp.json::<serde_json::Value>().await?["email"],
-        "test@windmill.dev"
+        "test@example.com"
     );
 
     // A link from elsewhere rides the session cookie but cannot know the key, so it cannot spend
@@ -102,7 +102,7 @@ async fn test_remote_deploy_proxy(db: Pool<Postgres>) -> anyhow::Result<()> {
     sqlx::query!(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin, read_only)
          VALUES (encode(sha256('READ_ONLY_TOKEN'::bytea), 'hex'), 'READ_ONLY_', 'READ_ONLY_TOKEN',
-                 'test@windmill.dev', 'read only', false, true)"
+                 'test@example.com', 'read only', false, true)"
     )
     .execute(&db)
     .await?;
@@ -171,7 +171,7 @@ async fn test_remote_deploy_proxy(db: Pool<Postgres>) -> anyhow::Result<()> {
     );
     sqlx::query!(
         "UPDATE usr SET created_at = created_at - interval '1 hour'
-         WHERE workspace_id = 'test-workspace' AND email = 'test2@windmill.dev'"
+         WHERE workspace_id = 'test-workspace' AND email = 'test2@example.com'"
     )
     .execute(&db)
     .await?;
@@ -188,13 +188,13 @@ async fn test_remote_deploy_proxy(db: Pool<Postgres>) -> anyhow::Result<()> {
     // Deleting the account must take its token with it, or the next account created with that
     // address would act on the remote as this one.
     let resp = authed(client().delete(format!(
-        "http://localhost:{port}/api/users/delete/test2@windmill.dev"
+        "http://localhost:{port}/api/users/delete/test2@example.com"
     )))
     .send()
     .await?;
     assert_eq!(resp.status(), 200);
     let left = sqlx::query_scalar!(
-        "SELECT count(*) FROM remote_deploy_token WHERE email = 'test2@windmill.dev'"
+        "SELECT count(*) FROM remote_deploy_token WHERE email = 'test2@example.com'"
     )
     .fetch_one(&db)
     .await?;
@@ -240,7 +240,7 @@ async fn test_remote_deploy_proxy(db: Pool<Postgres>) -> anyhow::Result<()> {
     assert_eq!(resp.status(), 200);
     sqlx::query!(
         "UPDATE remote_deploy_token SET connected_at = clock_timestamp() + interval '1 hour'
-         WHERE workspace_id = 'test-workspace' AND email = 'test@windmill.dev'"
+         WHERE workspace_id = 'test-workspace' AND email = 'test@example.com'"
     )
     .execute(&db)
     .await?;
@@ -259,17 +259,17 @@ async fn test_remote_deploy_proxy(db: Pool<Postgres>) -> anyhow::Result<()> {
     // and its address taken by another, must not inherit it. A deleted credential that auth still
     // holds in its cache stands in for one whose account went away mid-call.
     sqlx::query!(
-        "DELETE FROM usr WHERE workspace_id = 'test-workspace' AND email = 'test@windmill.dev'"
+        "DELETE FROM usr WHERE workspace_id = 'test-workspace' AND email = 'test@example.com'"
     )
     .execute(&db)
     .await?;
-    sqlx::query!("DELETE FROM remote_deploy_token WHERE email = 'test@windmill.dev'")
+    sqlx::query!("DELETE FROM remote_deploy_token WHERE email = 'test@example.com'")
         .execute(&db)
         .await?;
     sqlx::query!(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin)
          VALUES (encode(sha256('GONE_TOKEN'::bytea), 'hex'), 'GONE_TOKEN', 'GONE_TOKEN',
-                 'test@windmill.dev', 'gone', true)"
+                 'test@example.com', 'gone', true)"
     )
     .execute(&db)
     .await?;

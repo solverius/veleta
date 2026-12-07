@@ -21,7 +21,7 @@ fn script_body(path: &str, on_behalf_of: Option<&str>) -> serde_json::Value {
         "description": "",
         "content": "export async function main() { return 42; }",
         "language": "deno",
-        "on_behalf_of_email": "original@windmill.dev",
+        "on_behalf_of_email": "original@example.com",
         "preserve_on_behalf_of": true,
         "auto_parent": true,
     });
@@ -110,7 +110,7 @@ async fn test_on_behalf_of_drives_job_identity(
         .fetch_one(&db)
         .await?
         .as_deref(),
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
     );
 
     // A client that predates the field names only the email; deriving the principal from
@@ -144,7 +144,7 @@ async fn test_on_behalf_of_drives_job_identity(
         identity(recorded_job),
         (
             "u/original-user".to_string(),
-            "original@windmill.dev".to_string()
+            "original@example.com".to_string()
         ),
         "a recorded permissioned_as must be what the job runs as"
     );
@@ -152,7 +152,7 @@ async fn test_on_behalf_of_drives_job_identity(
         identity(derived_job),
         (
             "u/original-user".to_string(),
-            "original@windmill.dev".to_string()
+            "original@example.com".to_string()
         ),
         "a principal derived from the address drives the job the same way an explicit one does"
     );
@@ -170,7 +170,7 @@ async fn test_on_behalf_of_drives_job_identity(
         "description": "",
         "content": "export async function main() { return 42; }",
         "language": "deno",
-        "on_behalf_of_email": "superadmin-external@windmill.dev",
+        "on_behalf_of_email": "superadmin-external@example.com",
         "preserve_on_behalf_of": true,
     }))
     .send()
@@ -193,7 +193,7 @@ async fn test_on_behalf_of_drives_job_identity(
     .execute(&db)
     .await?;
     sqlx::query!(
-        "UPDATE usr SET email = 'group-ops@windmill.dev' WHERE workspace_id = 'test-workspace' \
+        "UPDATE usr SET email = 'group-ops@example.com' WHERE workspace_id = 'test-workspace' \
          AND username = 'test-user-2'"
     )
     .execute(&db)
@@ -208,7 +208,7 @@ async fn test_on_behalf_of_drives_job_identity(
         "description": "",
         "content": "export async function main() { return 42; }",
         "language": "deno",
-        "on_behalf_of_email": "group-ops@windmill.dev",
+        "on_behalf_of_email": "group-ops@example.com",
         "preserve_on_behalf_of": true,
     }))
     .send()
@@ -231,7 +231,7 @@ async fn test_on_behalf_of_drives_job_identity(
     )
     .json(&script_body(
         "u/test-user/obo_bare_address",
-        Some("original@windmill.dev"),
+        Some("original@example.com"),
     ))
     .send()
     .await?;
@@ -246,7 +246,7 @@ async fn test_on_behalf_of_drives_job_identity(
     // A job row carries a narrower identity column than the runnable it comes from, so an
     // address too long to be enqueued is refused at deploy rather than at the first run —
     // whether it is preserved from someone else or is the deployer's own.
-    const LONG_ADDRESS: &str = "a-very-long-superadmin-address-for-this-test@windmill.dev";
+    const LONG_ADDRESS: &str = "a-very-long-superadmin-address-for-this-test@example.com";
     sqlx::query!(
         "INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
          VALUES ($1, '', 'password', true, true, '')",
@@ -352,7 +352,7 @@ async fn test_on_behalf_of_drives_job_identity(
         "path": "u/test-user/obo_flow",
         "summary": "",
         "value": { "modules": [] },
-        "on_behalf_of_email": "original@windmill.dev",
+        "on_behalf_of_email": "original@example.com",
         "on_behalf_of": "u/original-user",
         "preserve_on_behalf_of": true,
     });

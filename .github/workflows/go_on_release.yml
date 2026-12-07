@@ -34,7 +34,7 @@ jobs:
           source-directory: go-client/
           destination-github-username: ${{ github.repository_owner }}
           destination-repository-name: ${{ env.repo }}
-          user-email: ruben@windmill.dev
+          user-email: ruben@example.com
           commit-message: See ORIGIN_COMMIT from $GITHUB_REF
           target-branch: main
 
@@ -51,7 +51,7 @@ jobs:
       - name: Push client
         run: |
           cd ./client
-          git config --global user.email "ruben@windmill.dev"
+          git config --global user.email "ruben@example.com"
           git config --global user.name "rubenfiszel[bot]"
           git tag -a ${{ github.ref_name }} -m "${{ github.ref_name }}"
           git push --tags

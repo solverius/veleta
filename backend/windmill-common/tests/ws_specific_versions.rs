@@ -49,7 +49,7 @@ async fn pairs_prod_and_dev_without_plain_forks(db: Pool<Postgres>) {
         let db = db.clone();
         async move {
             let mut rows: Vec<String> = sqlx::query_scalar(
-                "SELECT ws FROM list_ws_specific_versions($1, 'test@windmill.dev', 'resource', 'u/admin/shared')",
+                "SELECT ws FROM list_ws_specific_versions($1, 'test@example.com', 'resource', 'u/admin/shared')",
             )
             .bind(seed)
             .fetch_all(&db)

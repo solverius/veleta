@@ -209,7 +209,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{
                 "id": "s1",
                 "whole": true,
@@ -236,7 +236,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s1", "partial": true, "delete_chats": ["c1"] }]
         }),
     )
@@ -268,7 +268,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s2", "whole": true, "push": "p2", "opens": true, "head": { "id": "s2", "workspace_id": "test-workspace", "createdAt": 2, "chatId": "c" }, "partial": true }]
         }),
     )
@@ -279,7 +279,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s2", "whole": true, "push": "p2", "chats": [{ "id": "c", "record": { "id": "c" } }] }]
         }),
     )
@@ -289,7 +289,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "removed": ["s2"] }),
+        json!({ "owner": "test@example.com", "removed": ["s2"] }),
     )
     .await?;
     assert_eq!(resp.status(), 200);
@@ -301,7 +301,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s4", "whole": true, "push": "p4", "opens": true, "head": { "id": "s4", "workspace_id": "test-workspace", "createdAt": 4, "chatId": "c1" }, "partial": true }]
         }),
     )
@@ -312,7 +312,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
             &base,
             "SECRET_TOKEN",
             json!({
-                "owner": "test@windmill.dev",
+                "owner": "test@example.com",
                 "sessions": [{ "id": "s4", "whole": true, "push": "p4", "chats": [{ "id": cid, "record": { "id": cid, "big": big } }], "partial": cid != "c3" }]
             }),
         )
@@ -356,7 +356,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s4", "chats": [{ "id": "c0", "record": { "id": "c0", "n": 1 } }] }]
         }),
     )
@@ -371,7 +371,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s4", "chats": [{ "id": "c0", "record": { "id": "c0", "n": 2 } }] }]
         }),
     )
@@ -389,7 +389,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "removed": ["s4"] }),
+        json!({ "owner": "test@example.com", "removed": ["s4"] }),
     )
     .await?;
     assert_eq!(resp.status(), 200);
@@ -401,7 +401,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s5", "whole": true, "push": "p5", "opens": true, "head": { "id": "s5", "workspace_id": "test-workspace", "createdAt": 5, "chatId": "c00000" }, "partial": true }]
         }),
     )
@@ -415,7 +415,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
             &base,
             "SECRET_TOKEN",
             json!({
-                "owner": "test@windmill.dev",
+                "owner": "test@example.com",
                 "sessions": [{ "id": "s5", "whole": true, "push": "p5", "chats": chats, "partial": start + 100 < many }]
             }),
         )
@@ -459,7 +459,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "removed": ["s5"] }),
+        json!({ "owner": "test@example.com", "removed": ["s5"] }),
     )
     .await?;
     assert_eq!(resp.status(), 200);
@@ -472,7 +472,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "sessions": [{ "id": "s3", "whole": true, "head": big_head }] }),
+        json!({ "owner": "test@example.com", "sessions": [{ "id": "s3", "whole": true, "head": big_head }] }),
     )
     .await?;
     assert_eq!(resp.status(), 200, "{}", resp.text().await?);
@@ -481,7 +481,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "removed": ["s3"] }),
+        json!({ "owner": "test@example.com", "removed": ["s3"] }),
     )
     .await?;
     assert_eq!(resp.status(), 200);
@@ -489,7 +489,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     // An object larger than any push writes, planted with the bucket's credentials at a
     // predictable key, is not read.
     let planted =
-        user_root(storage_dir.path(), "test@windmill.dev").join("sessions/planted/head.json");
+        user_root(storage_dir.path(), "test@example.com").join("sessions/planted/head.json");
     std::fs::create_dir_all(planted.parent().unwrap())?;
     std::fs::File::create(&planted)?.set_len(32 * 1024 * 1024 + 1)?;
     let pulled = pull(&base, "SECRET_TOKEN", &["planted"]).await?;
@@ -498,7 +498,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     // Under a session that exists, a planted chat is skipped without buffering and without
     // the page ending before it, so the pull neither balloons nor loops.
     let planted_chat =
-        user_root(storage_dir.path(), "test@windmill.dev").join("sessions/s1/chats/planted.json");
+        user_root(storage_dir.path(), "test@example.com").join("sessions/s1/chats/planted.json");
     std::fs::File::create(&planted_chat)?.set_len(32 * 1024 * 1024 + 1)?;
     let mut resume = json!(null);
     let mut pages = 0;
@@ -576,7 +576,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         key_paths
             .iter()
             .all(|p| p.starts_with("windmill_ai_sessions/test-workspace/")
-                && !p.contains("test@windmill.dev")),
+                && !p.contains("test@example.com")),
         "keys carry the workspace and never the email: {key_paths:?}"
     );
 
@@ -589,11 +589,11 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
 
     // Nor after copying the first user's ciphertext under their own prefix, which anyone
     // holding the bucket credentials can do: the key is bound to the user, not the workspace.
-    let first = user_root(storage_dir.path(), "test@windmill.dev");
+    let first = user_root(storage_dir.path(), "test@example.com");
     let second = first
         .parent()
         .unwrap()
-        .join(calculate_hash("test2@windmill.dev"));
+        .join(calculate_hash("test2@example.com"));
     copy_dir(&first, &second)?;
     let other = pull(&base, "SECRET_TOKEN_2", &["s1"]).await?;
     assert_eq!(
@@ -608,7 +608,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s1", "delete_chats": ["c1"] }]
         }),
     )
@@ -653,7 +653,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s1", "whole": true, "head": head, "chats": [{ "id": "c2", "record": { "id": "c2" } }] }]
         }),
     )
@@ -691,7 +691,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s6", "chats": [{ "id": "c", "record": { "id": "c" } }] }]
         }),
     )
@@ -704,7 +704,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s6", "whole": true, "head": s6_head, "chats": [{ "id": "c", "record": { "id": "c" } }] }]
         }),
     )
@@ -719,7 +719,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "removed": ["s6"] }),
+        json!({ "owner": "test@example.com", "removed": ["s6"] }),
     )
     .await?;
     assert_eq!(resp.status(), 200);
@@ -727,7 +727,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s6", "head": s6_head, "chats": [{ "id": "c2", "record": { "id": "c2" } }] }]
         }),
     )
@@ -737,7 +737,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     assert_eq!(answer["results"][0]["needs_whole"], true);
     assert!(not_listed(list(&base, "SECRET_TOKEN").await?));
     assert!(
-        files_under(&user_root(storage_dir.path(), "test@windmill.dev").join("sessions/s6"))
+        files_under(&user_root(storage_dir.path(), "test@example.com").join("sessions/s6"))
             .is_empty()
     );
 
@@ -750,7 +750,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s8", "whole": true, "push": "p8", "opens": true, "head": s8_head, "partial": true }]
         }),
     )
@@ -760,7 +760,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s8", "chats": [{ "id": "c9", "record": { "id": "c9" } }] }]
         }),
     )
@@ -780,7 +780,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s8", "whole": true, "push": "p8", "chats": [{ "id": "c1", "record": { "id": "c1" } }] }]
         }),
     )
@@ -799,7 +799,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "removed": ["s8"] }),
+        json!({ "owner": "test@example.com", "removed": ["s8"] }),
     )
     .await?;
     assert_eq!(resp.status(), 200);
@@ -825,7 +825,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s9", "whole": true, "head": s9_head, "chats": s9_chats(&["c1", "c2"]) }]
         }),
     )
@@ -839,7 +839,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s9", "whole": true, "epoch": 1, "head": s9_head, "chats": s9_chats(&["c1"]) }]
         }),
     )
@@ -868,7 +868,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s9", "chats": s9_chats(&["c7"]) }]
         }),
     )
@@ -880,7 +880,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s9", "epoch": 1, "chats": s9_chats(&["c7"]) }]
         }),
     )
@@ -899,7 +899,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s9", "epoch": 1, "push": "i1", "opens": true, "chats": s9_chats(&["c8"]), "partial": true }]
         }),
     )
@@ -913,7 +913,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s9", "epoch": 1, "chats": s9_chats(&["c11"]) }]
         }),
     )
@@ -925,7 +925,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s9", "epoch": 1, "push": "i1", "chats": s9_chats(&["c9"]) }]
         }),
     )
@@ -951,7 +951,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s9", "whole": true, "push": "t3", "opens": true, "head": s9_head, "chats": s9_chats(&["c3"]), "partial": true }]
         }),
     )
@@ -961,7 +961,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s9", "whole": true, "push": "t4", "opens": true, "head": s9_head, "chats": s9_chats(&["c4"]), "partial": true }]
         }),
     )
@@ -971,7 +971,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s9", "whole": true, "push": "t3", "chats": s9_chats(&["c5"]) }]
         }),
     )
@@ -988,7 +988,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s9", "whole": true, "push": "t4", "chats": s9_chats(&["c6"]) }]
         }),
     )
@@ -1001,7 +1001,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "removed": ["s9"] }),
+        json!({ "owner": "test@example.com", "removed": ["s9"] }),
     )
     .await?;
     assert_eq!(resp.status(), 200);
@@ -1015,13 +1015,13 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s10", "whole": true, "head": s10_head, "chats": s9_chats(&["c1"]), "artifacts": { "items": ["a1"] } }]
         }),
     )
     .await?;
     assert_eq!(resp.status(), 200);
-    let s10_dir = user_root(storage_dir.path(), "test@windmill.dev").join("sessions/s10");
+    let s10_dir = user_root(storage_dir.path(), "test@example.com").join("sessions/s10");
     let artifacts_path = s10_dir.join("artifacts.json");
     std::fs::remove_file(&artifacts_path)?;
     std::fs::create_dir(&artifacts_path)?;
@@ -1029,7 +1029,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s10", "chats": s9_chats(&["c2"]), "artifacts": { "items": ["a2"] } }]
         }),
     )
@@ -1061,7 +1061,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s10", "chats": s9_chats(&["c3"]) }]
         }),
     )
@@ -1075,7 +1075,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s10", "whole": true, "head": s10_head, "chats": s9_chats(&["c1", "c2", "c3"]), "artifacts": { "items": ["a2"] } }]
         }),
     )
@@ -1091,7 +1091,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "removed": ["s10"] }),
+        json!({ "owner": "test@example.com", "removed": ["s10"] }),
     )
     .await?;
     assert_eq!(resp.status(), 200);
@@ -1100,7 +1100,7 @@ async fn test_backups_round_trip_encrypted_and_scoped_to_the_user(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "removed": ["s1"] }),
+        json!({ "owner": "test@example.com", "removed": ["s1"] }),
     )
     .await?;
     assert_eq!(resp.status(), 200);
@@ -1135,7 +1135,7 @@ async fn test_backup_writes_are_refused_for_the_wrong_owner_token_or_id(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test2@windmill.dev", "sessions": [{ "id": "s1", "head": { "id": "s1" } }] }),
+        json!({ "owner": "test2@example.com", "sessions": [{ "id": "s1", "head": { "id": "s1" } }] }),
     )
     .await?;
     assert_eq!(resp.status(), 409, "{}", resp.text().await?);
@@ -1144,7 +1144,7 @@ async fn test_backup_writes_are_refused_for_the_wrong_owner_token_or_id(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "sessions": [{ "id": "../s1", "head": { "id": "../s1" } }] }),
+        json!({ "owner": "test@example.com", "sessions": [{ "id": "../s1", "head": { "id": "../s1" } }] }),
     )
     .await?;
     assert_eq!(resp.status(), 400, "{}", resp.text().await?);
@@ -1154,7 +1154,7 @@ async fn test_backup_writes_are_refused_for_the_wrong_owner_token_or_id(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "sessions": [{ "id": "s7", "whole": true, "chats": [{ "id": "c", "record": { "id": "c" } }] }] }),
+        json!({ "owner": "test@example.com", "sessions": [{ "id": "s7", "whole": true, "chats": [{ "id": "c", "record": { "id": "c" } }] }] }),
     )
     .await?;
     assert_eq!(resp.status(), 400, "{}", resp.text().await?);
@@ -1166,7 +1166,7 @@ async fn test_backup_writes_are_refused_for_the_wrong_owner_token_or_id(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "removed": ["a/b"] }),
+        json!({ "owner": "test@example.com", "removed": ["a/b"] }),
     )
     .await?;
     assert_eq!(resp.status(), 400, "{}", resp.text().await?);
@@ -1177,7 +1177,7 @@ async fn test_backup_writes_are_refused_for_the_wrong_owner_token_or_id(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s1", "images": [{ "chat_id": "c1", "id": "i1", "data_url": "data:image/png;base64,\u{0001}\u{0001}\"" }] }]
         }),
     )
@@ -1189,7 +1189,7 @@ async fn test_backup_writes_are_refused_for_the_wrong_owner_token_or_id(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s1", "delete_chats": (0..1001).map(|i| format!("c{i}")).collect::<Vec<_>>() }]
         }),
     )
@@ -1205,7 +1205,7 @@ async fn test_backup_writes_are_refused_for_the_wrong_owner_token_or_id(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "sessions": sessions }),
+        json!({ "owner": "test@example.com", "sessions": sessions }),
     )
     .await?;
     assert_eq!(resp.status(), 400, "{}", resp.text().await?);
@@ -1283,13 +1283,13 @@ async fn test_expired_backups_are_swept_by_age_and_left_out_of_the_listing(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev", "sessions": [
+        json!({ "owner": "test@example.com", "sessions": [
             whole("old"), whole("live"), opening("abandoned"), opening("inflight")
         ] }),
     )
     .await?;
     assert_eq!(resp.status(), 200, "{}", resp.text().await?);
-    let root = user_root(storage_dir.path(), "test@windmill.dev");
+    let root = user_root(storage_dir.path(), "test@example.com");
     age_object(&root.join("index/old/0"), 40)?;
     age_object(&root.join("index/abandoned/push"), 40)?;
 
@@ -1374,7 +1374,7 @@ async fn test_expired_backups_are_swept_by_age_and_left_out_of_the_listing(
     let resp = push(
         &base,
         "SECRET_TOKEN",
-        json!({ "owner": "test@windmill.dev",
+        json!({ "owner": "test@example.com",
                 "sessions": [{ "id": "live", "epoch": 0, "chats": [chat("live", "c2")] }] }),
     )
     .await?;
@@ -1453,7 +1453,7 @@ async fn test_backups_fall_back_to_the_instance_storage(db: Pool<Postgres>) -> a
         push(
             &base,
             "SECRET_TOKEN",
-            json!({ "owner": "test@windmill.dev", "sessions": [entry.clone()] }),
+            json!({ "owner": "test@example.com", "sessions": [entry.clone()] }),
         )
     };
     let resp = push_whole().await?;
@@ -1490,7 +1490,7 @@ async fn test_backups_fall_back_to_the_instance_storage(db: Pool<Postgres>) -> a
 
     // The retention sweep reaches what the instance store keeps for the workspace, choosing
     // that store from the row it reads the generation from.
-    let instance_user = user_root(instance_dir.path(), "test@windmill.dev");
+    let instance_user = user_root(instance_dir.path(), "test@example.com");
     age_object(&instance_user.join("index/s1/0"), 40)?;
     sqlx::query(
         "UPDATE workspace_settings SET ai_config = '{\"sessions_retention_days\": 30}' \
@@ -1617,7 +1617,7 @@ async fn test_backups_switch_to_gcm_once_every_worker_reads_it(
     let _uptime = OnDrop(|| windmill_common::db::set_process_uptime_offset(Default::default()));
     let is_gcm = |b: &[u8]| b.starts_with(&V2_MAGIC);
     let object = |path: &str| -> Vec<u8> {
-        std::fs::read(user_root(storage_dir.path(), "test@windmill.dev").join(path)).unwrap()
+        std::fs::read(user_root(storage_dir.path(), "test@example.com").join(path)).unwrap()
     };
 
     MIN_VERSION.store(std::sync::Arc::new(
@@ -1627,7 +1627,7 @@ async fn test_backups_switch_to_gcm_once_every_worker_reads_it(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{
                 "id": "s1",
                 "whole": true,
@@ -1649,7 +1649,7 @@ async fn test_backups_switch_to_gcm_once_every_worker_reads_it(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{ "id": "s1", "chats": [{ "id": "c0", "record": { "id": "c0", "title": "FRESH" } }] }]
         }),
     )
@@ -1665,7 +1665,7 @@ async fn test_backups_switch_to_gcm_once_every_worker_reads_it(
         &base,
         "SECRET_TOKEN",
         json!({
-            "owner": "test@windmill.dev",
+            "owner": "test@example.com",
             "sessions": [{
                 "id": "s1",
                 "chats": [{ "id": "c2", "record": { "id": "c2", "title": "AFTER" } }],
@@ -1709,7 +1709,7 @@ async fn test_backups_switch_to_gcm_once_every_worker_reads_it(
         let resp = push(
             &base,
             "SECRET_TOKEN",
-            json!({ "owner": "test@windmill.dev", "sessions": [part] }),
+            json!({ "owner": "test@example.com", "sessions": [part] }),
         )
         .await?;
         assert_eq!(resp.status(), 200, "{}", resp.text().await?);
@@ -1724,13 +1724,13 @@ async fn test_backups_switch_to_gcm_once_every_worker_reads_it(
     );
     assert_eq!(pulled["sessions"][0]["chats"][0]["id"], "c", "{pulled}");
 
-    let first = user_root(storage_dir.path(), "test@windmill.dev");
+    let first = user_root(storage_dir.path(), "test@example.com");
     copy_dir(
         &first,
         &first
             .parent()
             .unwrap()
-            .join(calculate_hash("test2@windmill.dev")),
+            .join(calculate_hash("test2@example.com")),
     )?;
     assert_eq!(
         pull(&base, "SECRET_TOKEN_2", &["s1", "s2"]).await?["sessions"],

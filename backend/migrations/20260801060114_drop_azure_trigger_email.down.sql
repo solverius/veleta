@@ -13,10 +13,10 @@ UPDATE azure_trigger t SET email = CASE
             AND (p.username = SUBSTRING(t.permissioned_as FROM 3)
                  OR p.email = SUBSTRING(t.permissioned_as FROM 3))
           LIMIT 1),
-        SUBSTRING(t.permissioned_as FROM 3) || '@unknown.windmill.dev'
+        SUBSTRING(t.permissioned_as FROM 3) || '@unknown.example.com'
     )
     WHEN t.permissioned_as LIKE 'g/%'
-        THEN 'group-' || SUBSTRING(t.permissioned_as FROM 3) || '@windmill.dev'
+        THEN 'group-' || SUBSTRING(t.permissioned_as FROM 3) || '@example.com'
     ELSE t.permissioned_as
 END;
 

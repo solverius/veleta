@@ -37,13 +37,13 @@ async fn test_view_only_role_lists_no_runnable_tools(db: Pool<Postgres>) -> anyh
         "INSERT INTO script (workspace_id, created_by, content, schema, summary, description, path, hash, language, lock)
          VALUES ('test-workspace', 'test-user-3', 'export function main() { return 1 }', '{}', '', '', 'u/test-user-3/hello', 7788201, 'bun', '');
          INSERT INTO token (token_hash, token_prefix, email, label, super_admin, scopes, workspace_id)
-         VALUES (encode(sha256('SCOPED_MCP_TOKEN'::bytea), 'hex'), 'SCOPED_MCP', 'test3@windmill.dev', 'mcp', false,
+         VALUES (encode(sha256('SCOPED_MCP_TOKEN'::bytea), 'hex'), 'SCOPED_MCP', 'test3@example.com', 'mcp', false,
                  ARRAY['mcp:scripts:u/test-user-3/hello'], 'test-workspace'),
-                (encode(sha256('ADMIN_MCP_TOKEN'::bytea), 'hex'), 'ADMIN_MCP_', 'test@windmill.dev', 'mcp', false,
+                (encode(sha256('ADMIN_MCP_TOKEN'::bytea), 'hex'), 'ADMIN_MCP_', 'test@example.com', 'mcp', false,
                  ARRAY['mcp:scripts:u/test-user-3/hello'], 'test-workspace'),
-                (encode(sha256('FULL_MCP_TOKEN'::bytea), 'hex'), 'FULL_MCP_T', 'test3@windmill.dev', 'mcp', false,
+                (encode(sha256('FULL_MCP_TOKEN'::bytea), 'hex'), 'FULL_MCP_T', 'test3@example.com', 'mcp', false,
                  ARRAY['mcp:all'], 'test-workspace'),
-                (encode(sha256('ADMIN_FULL_MCP_TOKEN'::bytea), 'hex'), 'ADMIN_FULL', 'test@windmill.dev', 'mcp', false,
+                (encode(sha256('ADMIN_FULL_MCP_TOKEN'::bytea), 'hex'), 'ADMIN_FULL', 'test@example.com', 'mcp', false,
                  ARRAY['mcp:all'], 'test-workspace');
          UPDATE workspace_settings SET role_overrides = '{\"developer\": {\"capabilities\": {\"run\": false}}}'
          WHERE workspace_id = 'test-workspace';",

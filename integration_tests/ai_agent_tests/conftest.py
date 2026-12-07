@@ -112,7 +112,7 @@ class AIAgentTestClient:
             response = client.post(
                 "/api/auth/login",
                 json={
-                    "email": "admin@windmill.dev",
+                    "email": "admin@example.com",
                     "password": "changeme",
                 },
             )

@@ -77,7 +77,7 @@ function buildSettings(
 ): WindmillBackendSettings {
   return {
     baseUrl: "http://backend.test/default",
-    email: "admin@windmill.dev",
+    email: "admin@example.com",
     password: "changeme",
     ...overrides,
   };

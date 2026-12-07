@@ -367,7 +367,7 @@
             wm-migrate
           '')
           (pkgs.writeScriptBin "wm-bench" ''
-            deno run -A benchmarks/main.ts -e admin@windmill.dev -p changeme "$@"
+            deno run -A benchmarks/main.ts -e admin@example.com -p changeme "$@"
           '')
         ];
 

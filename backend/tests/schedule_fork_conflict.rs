@@ -45,7 +45,7 @@ async fn enabling_in_a_fork_names_the_nearest_ancestor_sharing_the_path(
 
     sqlx::query(
         "INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, enabled, script_path, args, is_flow, email, timezone, extra_perms, permissioned_as)
-         VALUES ('sfc-mid', 'f/shared/nightly', 'sfc-admin', NOW(), '0 0 0 * * *', false, 'f/shared/job', '{}', false, 'sfc-admin@windmill.dev', 'UTC', '{}', 'u/sfc-admin')",
+         VALUES ('sfc-mid', 'f/shared/nightly', 'sfc-admin', NOW(), '0 0 0 * * *', false, 'f/shared/job', '{}', false, 'sfc-admin@example.com', 'UTC', '{}', 'u/sfc-admin')",
     )
     .execute(&db)
     .await?;

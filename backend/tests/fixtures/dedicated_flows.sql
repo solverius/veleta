@@ -234,7 +234,7 @@ E'export function preprocessor(x: number) { return { x: x * 2 }; }\nexport funct
 -- Second workspace for cross-workspace isolation testing.
 INSERT INTO workspace(id, name, owner) VALUES ('test-workspace-2', 'test-workspace-2', 'test-user');
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-	('test-workspace-2', 'test@windmill.dev', 'test-user', true, 'Admin');
+	('test-workspace-2', 'test@example.com', 'test-user', true, 'Admin');
 INSERT INTO workspace_key(workspace_id, kind, key) VALUES
 	('test-workspace-2', 'cloud', 'test-key-2');
 INSERT INTO workspace_settings (workspace_id) VALUES ('test-workspace-2');

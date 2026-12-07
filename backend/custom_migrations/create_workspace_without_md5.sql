@@ -1,5 +1,5 @@
 INSERT INTO workspace(id, name, owner) VALUES
-	('admins', 'Admins', 'admin@windmill.dev') ON CONFLICT DO NOTHING;
+	('admins', 'Admins', 'admin@example.com') ON CONFLICT DO NOTHING;
 
 INSERT INTO workspace_settings (workspace_id) VALUES
 	('admins') ON CONFLICT DO NOTHING;

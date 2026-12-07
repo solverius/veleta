@@ -9,7 +9,7 @@ setuptools.setup(
     version="0.0.1",
     url="https://github.com/windmill-labs/windmill/blob//examples/deploy/private-package-registry-tls/README.md",
     author="WindmillLabs",
-    author_email="contact@windmill.dev",
+    author_email="contact@example.com",
     description="Simple hello world python module to host on a private Pypi server",
     long_description=open("README.md").read(),
     py_modules=["windmill_helloworld"],

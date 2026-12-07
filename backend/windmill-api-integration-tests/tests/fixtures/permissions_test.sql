@@ -7,29 +7,29 @@
 
 -- Admin user (may already exist from base.sql, use ON CONFLICT)
 INSERT INTO usr (workspace_id, email, username, is_admin, role)
-VALUES ('test-workspace', 'admin@windmill.dev', 'admin', true, 'Admin')
+VALUES ('test-workspace', 'admin@example.com', 'admin', true, 'Admin')
 ON CONFLICT (workspace_id, username) DO NOTHING;
 
 -- Regular users (non-admin)
 INSERT INTO usr (workspace_id, email, username, is_admin, role)
 VALUES
-    ('test-workspace', 'alice@windmill.dev', 'alice', false, 'Developer'),
-    ('test-workspace', 'bob@windmill.dev', 'bob', false, 'Developer'),
-    ('test-workspace', 'charlie@windmill.dev', 'charlie', false, 'Developer');
+    ('test-workspace', 'alice@example.com', 'alice', false, 'Developer'),
+    ('test-workspace', 'bob@example.com', 'bob', false, 'Developer'),
+    ('test-workspace', 'charlie@example.com', 'charlie', false, 'Developer');
 
 -- Operator user (can execute but cannot create/update scripts, flows, apps)
 INSERT INTO usr (workspace_id, email, username, is_admin, operator, role)
 VALUES
-    ('test-workspace', 'operator@windmill.dev', 'operator', false, true, 'Operator');
+    ('test-workspace', 'operator@example.com', 'operator', false, true, 'Operator');
 
 -- Add users to password table (use ON CONFLICT since admin may exist from base.sql)
 INSERT INTO password (email, password_hash, login_type, super_admin, verified, name)
 VALUES
-    ('admin@windmill.dev', 'dummy_hash', 'password', false, true, 'Admin User'),
-    ('alice@windmill.dev', 'dummy_hash', 'password', false, true, 'Alice'),
-    ('bob@windmill.dev', 'dummy_hash', 'password', false, true, 'Bob'),
-    ('charlie@windmill.dev', 'dummy_hash', 'password', false, true, 'Charlie'),
-    ('operator@windmill.dev', 'dummy_hash', 'password', false, true, 'Operator')
+    ('admin@example.com', 'dummy_hash', 'password', false, true, 'Admin User'),
+    ('alice@example.com', 'dummy_hash', 'password', false, true, 'Alice'),
+    ('bob@example.com', 'dummy_hash', 'password', false, true, 'Bob'),
+    ('charlie@example.com', 'dummy_hash', 'password', false, true, 'Charlie'),
+    ('operator@example.com', 'dummy_hash', 'password', false, true, 'Operator')
 ON CONFLICT (email) DO NOTHING;
 
 -- ============================================
@@ -41,11 +41,11 @@ ON CONFLICT (email) DO NOTHING;
 -- Note: tokens must be at least 10 characters (TOKEN_PREFIX_LEN)
 INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin, owner, workspace_id)
 VALUES
-    (encode(sha256('ADMIN_TOKEN_TEST'::bytea), 'hex'), 'ADMIN_TOKE', 'ADMIN_TOKEN_TEST', 'admin@windmill.dev', 'Admin token', false, 'u/admin', 'test-workspace'),
-    (encode(sha256('ALICE_TOKEN_TEST'::bytea), 'hex'), 'ALICE_TOKE', 'ALICE_TOKEN_TEST', 'alice@windmill.dev', 'Alice token', false, 'u/alice', 'test-workspace'),
-    (encode(sha256('BOB_TOKEN_TEST12'::bytea), 'hex'), 'BOB_TOKEN_', 'BOB_TOKEN_TEST12', 'bob@windmill.dev', 'Bob token', false, 'u/bob', 'test-workspace'),
-    (encode(sha256('CHARLIE_TOKEN_01'::bytea), 'hex'), 'CHARLIE_TO', 'CHARLIE_TOKEN_01', 'charlie@windmill.dev', 'Charlie token', false, 'u/charlie', 'test-workspace'),
-    (encode(sha256('OPERATOR_TOKEN_1'::bytea), 'hex'), 'OPERATOR_T', 'OPERATOR_TOKEN_1', 'operator@windmill.dev', 'Operator token', false, 'u/operator', 'test-workspace');
+    (encode(sha256('ADMIN_TOKEN_TEST'::bytea), 'hex'), 'ADMIN_TOKE', 'ADMIN_TOKEN_TEST', 'admin@example.com', 'Admin token', false, 'u/admin', 'test-workspace'),
+    (encode(sha256('ALICE_TOKEN_TEST'::bytea), 'hex'), 'ALICE_TOKE', 'ALICE_TOKEN_TEST', 'alice@example.com', 'Alice token', false, 'u/alice', 'test-workspace'),
+    (encode(sha256('BOB_TOKEN_TEST12'::bytea), 'hex'), 'BOB_TOKEN_', 'BOB_TOKEN_TEST12', 'bob@example.com', 'Bob token', false, 'u/bob', 'test-workspace'),
+    (encode(sha256('CHARLIE_TOKEN_01'::bytea), 'hex'), 'CHARLIE_TO', 'CHARLIE_TOKEN_01', 'charlie@example.com', 'Charlie token', false, 'u/charlie', 'test-workspace'),
+    (encode(sha256('OPERATOR_TOKEN_1'::bytea), 'hex'), 'OPERATOR_T', 'OPERATOR_TOKEN_1', 'operator@example.com', 'Operator token', false, 'u/operator', 'test-workspace');
 
 -- ============================================
 -- GROUPS
@@ -206,12 +206,12 @@ VALUES ('test-workspace', 'u/bob/my_variable', 'bob_value', false,
 -- Alice's personal schedule
 INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, enabled, script_path, args, is_flow, email, timezone, extra_perms, permissioned_as)
 VALUES ('test-workspace', 'u/alice/my_schedule', 'alice', NOW(), '0 * * * *', false,
-        'u/alice/my_script', '{}', false, 'alice@windmill.dev', 'UTC', '{}', 'u/alice');
+        'u/alice/my_script', '{}', false, 'alice@example.com', 'UTC', '{}', 'u/alice');
 
 -- Bob's personal schedule
 INSERT INTO schedule (workspace_id, path, edited_by, edited_at, schedule, enabled, script_path, args, is_flow, email, timezone, extra_perms, permissioned_as)
 VALUES ('test-workspace', 'u/bob/my_schedule', 'bob', NOW(), '0 * * * *', false,
-        'u/bob/my_script', '{}', false, 'bob@windmill.dev', 'UTC', '{}', 'u/bob');
+        'u/bob/my_script', '{}', false, 'bob@example.com', 'UTC', '{}', 'u/bob');
 
 -- ============================================
 -- APPS (with app_versions)
@@ -220,12 +220,12 @@ VALUES ('test-workspace', 'u/bob/my_schedule', 'bob', NOW(), '0 * * * *', false,
 -- Alice's personal app
 INSERT INTO app (id, workspace_id, path, summary, versions, policy, extra_perms)
 VALUES (2001, 'test-workspace', 'u/alice/my_app', 'Alice app', '{}',
-        '{"on_behalf_of": "u/alice", "on_behalf_of_email": "alice@windmill.dev", "execution_mode": "viewer"}', '{}');
+        '{"on_behalf_of": "u/alice", "on_behalf_of_email": "alice@example.com", "execution_mode": "viewer"}', '{}');
 
 -- Shared folder app
 INSERT INTO app (id, workspace_id, path, summary, versions, policy, extra_perms)
 VALUES (2002, 'test-workspace', 'f/shared/shared_app', 'Shared app', '{}',
-        '{"on_behalf_of": "u/admin", "on_behalf_of_email": "admin@windmill.dev", "execution_mode": "viewer"}', '{}');
+        '{"on_behalf_of": "u/admin", "on_behalf_of_email": "admin@example.com", "execution_mode": "viewer"}', '{}');
 
 -- Create app versions
 INSERT INTO app_version (id, app_id, value, created_by, created_at)

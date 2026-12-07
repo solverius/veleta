@@ -5,11 +5,11 @@
 # Requires: bun on PATH. No `wmill` install needed.
 #
 # Assumes a Windmill backend running at http://localhost:8000 with the
-# default super-admin (admin@windmill.dev / changeme). Override via flags.
+# default super-admin (admin@example.com / changeme). Override via flags.
 set -euo pipefail
 
 BASE_URL="http://localhost:8000"
-EMAIL="admin@windmill.dev"
+EMAIL="admin@example.com"
 # Prefer WMILL_PASSWORD env var over --password flag — flags leak into
 # /proc/<pid>/cmdline and shell history.
 PASSWORD="${WMILL_PASSWORD:-changeme}"

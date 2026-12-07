@@ -37,12 +37,12 @@ async fn a_hub_path_named_without_code_is_refused(db: Pool<Postgres>) -> anyhow:
 
     sqlx::raw_sql(
         "INSERT INTO password(email, password_hash, login_type, super_admin, verified, name)
-            VALUES ('op@windmill.dev', 'x', 'password', false, true, 'Op');
+            VALUES ('op@example.com', 'x', 'password', false, true, 'Op');
          INSERT INTO usr(workspace_id, email, username, is_admin, operator, role)
-            VALUES ('test-workspace', 'op@windmill.dev', 'op', false, true, 'Operator');
+            VALUES ('test-workspace', 'op@example.com', 'op', false, true, 'Operator');
          INSERT INTO token(token_hash, token_prefix, token, email, label, super_admin)
             VALUES (encode(sha256('OPERATOR_TOKEN'::bytea), 'hex'), 'OPERATOR_T', 'OPERATOR_TOKEN',
-                    'op@windmill.dev', 'op', false);
+                    'op@example.com', 'op', false);
          INSERT INTO app (id, workspace_id, path, summary, policy, versions)
             VALUES (999792, 'test-workspace', 'u/test-user/vapp', '',
                     '{\"execution_mode\": \"viewer\", \"triggerables_v2\": {}}'::jsonb, '{}');",
@@ -154,7 +154,7 @@ async fn a_hub_path_named_without_code_is_refused(db: Pool<Postgres>) -> anyhow:
     .await;
 
     let op = windmill_api_auth::ApiAuthed {
-        email: "op@windmill.dev".into(),
+        email: "op@example.com".into(),
         username: "op".into(),
         is_operator: true,
         ..Default::default()
@@ -171,13 +171,13 @@ async fn a_hub_path_named_without_code_is_refused(db: Pool<Postgres>) -> anyhow:
 async fn the_rule_reads_code_from_the_caller(db: Pool<Postgres>) -> anyhow::Result<()> {
     sqlx::raw_sql(
         "INSERT INTO usr(workspace_id, email, username, is_admin, operator, role)
-            VALUES ('test-workspace', 'op@windmill.dev', 'op', false, true, 'Operator');",
+            VALUES ('test-workspace', 'op@example.com', 'op', false, true, 'Operator');",
     )
     .execute(&db)
     .await?;
     let hub = RunnableRef::from_path(&format!("hub/{HUB_ID}/test/echo"), false)?;
     let op = |capabilities| windmill_api_auth::ApiAuthed {
-        email: "op@windmill.dev".into(),
+        email: "op@example.com".into(),
         username: "op".into(),
         is_operator: true,
         capabilities,

@@ -55,7 +55,7 @@ async fn test_preview_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     let app_route = "apps_u/execute_component/u/test-user/app";
 
     for (route, body) in [
-        ("jobs/run/preview", script("test2@windmill.dev")),
+        ("jobs/run/preview", script("test2@example.com")),
         ("jobs/run/preview_flow", flow("u/test-user-2")),
         (app_route, app("u/test-user-2")),
     ] {
@@ -65,7 +65,7 @@ async fn test_preview_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
             identity(&db, &id).await,
             (
                 "u/test-user-2".to_string(),
-                "test2@windmill.dev".to_string()
+                "test2@example.com".to_string()
             ),
             "{route}"
         );
@@ -74,13 +74,13 @@ async fn test_preview_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
             .fetch_one(&db)
             .await?;
         assert!(
-            logs.starts_with("Preview run on behalf of u/test-user-2 (test2@windmill.dev), requested by test@windmill.dev"),
+            logs.starts_with("Preview run on behalf of u/test-user-2 (test2@example.com), requested by test@example.com"),
             "{route}: {logs}"
         );
     }
 
     for (route, body) in [
-        ("jobs/run/preview", script("test@windmill.dev")),
+        ("jobs/run/preview", script("test@example.com")),
         ("jobs/run/preview_flow", flow("u/test-user")),
         (app_route, app("u/test-user")),
     ] {
@@ -97,7 +97,7 @@ async fn test_preview_on_behalf_of(db: Pool<Postgres>) -> anyhow::Result<()> {
     set_jwt_secret().await;
     let job_token = create_jwt_token(
         Authed {
-            email: "test@windmill.dev".to_string(),
+            email: "test@example.com".to_string(),
             username: "test-user".to_string(),
             is_admin: true,
             is_operator: false,

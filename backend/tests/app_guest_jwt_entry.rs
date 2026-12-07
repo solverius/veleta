@@ -253,7 +253,7 @@ async fn guest_jwt_refusals(db: Pool<Postgres>) -> anyhow::Result<()> {
 
     // an email that already has an account is refused, not downgraded.
     let mut c = Claims::valid();
-    c.email = "test@windmill.dev".to_string();
+    c.email = "test@example.com".to_string();
     let has_account = bearer(&c, PRIV1, Algorithm::ES256);
 
     // an app not in guest mode.
@@ -262,7 +262,7 @@ async fn guest_jwt_refusals(db: Pool<Postgres>) -> anyhow::Result<()> {
     let not_guest_app = bearer(&c, PRIV1, Algorithm::ES256);
 
     // an existing account addressed in a different case still counts as an account:
-    // the base fixture holds `test@windmill.dev`.
+    // the base fixture holds `test@example.com`.
     let mut c = Claims::valid();
     c.email = "Test@Windmill.Dev".to_string();
     let mixed_case_account = bearer(&c, PRIV1, Algorithm::ES256);

@@ -154,7 +154,7 @@ async fn error_handler_resolves_nothing_the_failed_job_wrote(
         None,
         None,
         Some(extra_args()),
-        "test@windmill.dev",
+        "test@example.com",
         None,
         false,
         None,
@@ -189,7 +189,7 @@ async fn success_handler_resolves_nothing_the_job_returned(
         Json(&result),
         None,
         Some(extra_args()),
-        "test@windmill.dev",
+        "test@example.com",
         None,
     )
     .await?;

@@ -30,28 +30,28 @@
 
 
 INSERT INTO workspace (id, name, owner, parent_workspace_id, is_dev_workspace, dev_workspace_label) VALUES
-	('tw-dev', 'dev of test-workspace', 'test@windmill.dev', 'test-workspace', true, 'dev'),
-	('standalone', 'standalone', 'test@windmill.dev', NULL, false, NULL),
-	('standalone-dev', 'dev of standalone', 'test@windmill.dev', 'standalone', true, 'dev'),
-	('spare', 'spare standalone', 'test@windmill.dev', NULL, false, NULL),
-	('prod-b', 'prod b', 'test@windmill.dev', NULL, false, NULL),
-	('wm-fork-redev', 'redesignated fork', 'test@windmill.dev', 'prod-b', true, 'dev'),
-	('redev-dev', 'dev of the redesignated fork', 'test@windmill.dev', 'wm-fork-redev', true, 'staging'),
-	('prod-c', 'prod c', 'test@windmill.dev', NULL, false, NULL),
-	('c-dev', 'dev of prod-c', 'test@windmill.dev', 'prod-c', true, 'dev'),
-	('c-dev-dev', 'dev of c-dev', 'test@windmill.dev', 'c-dev', true, 'staging'),
-	('prod-e', 'prod e', 'test@windmill.dev', NULL, false, NULL),
-	('wm-fork-edev', 'redesignated fork with no dev yet', 'test@windmill.dev', 'prod-e', true, 'dev'),
-	('e-cand', 'attach candidate', 'test@windmill.dev', NULL, false, NULL),
-	('prod-f', 'prod f', 'test@windmill.dev', NULL, false, NULL),
-	('f-mid', 'middle attach candidate', 'test@windmill.dev', NULL, false, NULL),
-	('f-leaf', 'leaf attach candidate', 'test@windmill.dev', NULL, false, NULL),
-	('prod-g', 'prod g', 'test@windmill.dev', NULL, false, NULL),
-	('g-mid', 'standalone with a dev of its own', 'test@windmill.dev', NULL, false, NULL),
-	('g-sub', 'dev of g-mid', 'test@windmill.dev', 'g-mid', true, 'dev'),
-	('g-leaf', 'leaf attach candidate', 'test@windmill.dev', NULL, false, NULL),
-	('h-cand', 'standalone owning a dev', 'test@windmill.dev', NULL, false, NULL),
-	('h-sub', 'dev of h-cand', 'test@windmill.dev', 'h-cand', true, 'dev');
+	('tw-dev', 'dev of test-workspace', 'test@example.com', 'test-workspace', true, 'dev'),
+	('standalone', 'standalone', 'test@example.com', NULL, false, NULL),
+	('standalone-dev', 'dev of standalone', 'test@example.com', 'standalone', true, 'dev'),
+	('spare', 'spare standalone', 'test@example.com', NULL, false, NULL),
+	('prod-b', 'prod b', 'test@example.com', NULL, false, NULL),
+	('wm-fork-redev', 'redesignated fork', 'test@example.com', 'prod-b', true, 'dev'),
+	('redev-dev', 'dev of the redesignated fork', 'test@example.com', 'wm-fork-redev', true, 'staging'),
+	('prod-c', 'prod c', 'test@example.com', NULL, false, NULL),
+	('c-dev', 'dev of prod-c', 'test@example.com', 'prod-c', true, 'dev'),
+	('c-dev-dev', 'dev of c-dev', 'test@example.com', 'c-dev', true, 'staging'),
+	('prod-e', 'prod e', 'test@example.com', NULL, false, NULL),
+	('wm-fork-edev', 'redesignated fork with no dev yet', 'test@example.com', 'prod-e', true, 'dev'),
+	('e-cand', 'attach candidate', 'test@example.com', NULL, false, NULL),
+	('prod-f', 'prod f', 'test@example.com', NULL, false, NULL),
+	('f-mid', 'middle attach candidate', 'test@example.com', NULL, false, NULL),
+	('f-leaf', 'leaf attach candidate', 'test@example.com', NULL, false, NULL),
+	('prod-g', 'prod g', 'test@example.com', NULL, false, NULL),
+	('g-mid', 'standalone with a dev of its own', 'test@example.com', NULL, false, NULL),
+	('g-sub', 'dev of g-mid', 'test@example.com', 'g-mid', true, 'dev'),
+	('g-leaf', 'leaf attach candidate', 'test@example.com', NULL, false, NULL),
+	('h-cand', 'standalone owning a dev', 'test@example.com', NULL, false, NULL),
+	('h-sub', 'dev of h-cand', 'test@example.com', 'h-cand', true, 'dev');
 
 CREATE TEMP VIEW new_workspaces AS SELECT unnest(ARRAY[
 	'tw-dev', 'standalone', 'standalone-dev', 'spare', 'prod-b', 'wm-fork-redev', 'redev-dev',
@@ -70,7 +70,7 @@ INSERT INTO group_ (workspace_id, name, summary, extra_perms)
 	SELECT id, 'all', 'All users', '{}' FROM new_workspaces;
 
 INSERT INTO usr (workspace_id, email, username, is_admin, role)
-	SELECT id, 'test@windmill.dev', 'test-user', true, 'Admin'
+	SELECT id, 'test@example.com', 'test-user', true, 'Admin'
 	FROM new_workspaces;
 
 DROP VIEW new_workspaces;

@@ -19,7 +19,7 @@ async fn job_token(
     sqlx::query(
         "INSERT INTO v2_job (id, workspace_id, created_by, permissioned_as, permissioned_as_email,
             kind, script_lang, runnable_path, tag)
-        VALUES ($1, 'test-workspace', 'test-user-3', 'u/test-user-3', 'test3@windmill.dev',
+        VALUES ($1, 'test-workspace', 'test-user-3', 'u/test-user-3', 'test3@example.com',
             'script', 'deno', 'u/test-user-3/app_runnable', 'deno')",
     )
     .bind(id)
@@ -28,7 +28,7 @@ async fn job_token(
     sqlx::query(
         "INSERT INTO job_perms (job_id, email, username, is_admin, is_operator, folders, groups,
             workspace_id, end_user_email, viewer_data_access)
-        VALUES ($1, 'test3@windmill.dev', 'test-user-3', false, false, '{}', '{}',
+        VALUES ($1, 'test3@example.com', 'test-user-3', false, false, '{}', '{}',
             'test-workspace', $2, $3)",
     )
     .bind(id)
@@ -42,7 +42,7 @@ async fn job_token(
         "u/test-user-3",
         "ephemeral-script",
         300,
-        "test3@windmill.dev",
+        "test3@example.com",
         &id,
         None,
         None,
@@ -88,14 +88,14 @@ async fn a_job_reading_data_as_its_viewer_gets_the_viewers_storage_paths(
         Ok::<_, anyhow::Error>(resp.status().is_success())
     };
 
-    let own = job_token(&db, Some("test2@windmill.dev"), false).await?;
+    let own = job_token(&db, Some("test2@example.com"), false).await?;
     assert!(read(own.clone(), "test-user-3").await?);
     assert!(
         !read(own, "test-user-2").await?,
         "a job not reading as its viewer reached the viewer's paths"
     );
 
-    let as_viewer = job_token(&db, Some("test2@windmill.dev"), true).await?;
+    let as_viewer = job_token(&db, Some("test2@example.com"), true).await?;
     assert!(read(as_viewer.clone(), "test-user-2").await?);
     assert!(
         !read(as_viewer, "test-user-3").await?,

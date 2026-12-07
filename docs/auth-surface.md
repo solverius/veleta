@@ -312,7 +312,7 @@ Symbols, not line numbers, are cited: they drift less.
   different login type". A new account gets `login_type = <client key>`.
 - **OAuth email trust**: `LoginUserInfo.email_verified` is read leniently (bool or
   "true"/"false" strings) and is only consulted for the claim above; only GitHub is filtered to
-  `primary && verified`; a missing email is fabricated from `name` as `<name>@windmill.dev` and
+  `primary && verified`; a missing email is fabricated from `name` as `<name>@example.com` and
   reaches `login_externally` with `email_asserted = false`.
 - **SSO claim names** (`sso_email_claim`, `sso_username_claim`, instance-wide, OIDC and SAML
   alike): a configured claim absent from a login falls back to the protocol default (OIDC

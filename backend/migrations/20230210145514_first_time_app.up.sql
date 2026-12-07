@@ -13,7 +13,7 @@ VALUES
         'admins',
         'g/all/setup_app',
         'New User Setup App',
-        '{ "on_behalf_of": "u/admin@windmill.dev", "triggerables": { "rawscript/99240dbcb9a35539b60ca35b8ff04220b8e3463b1e6e25068eaa11f536195c87": { } }, "execution_mode": "publisher", "on_behalf_of_email": "admin@windmill.dev" }',
+        '{ "on_behalf_of": "u/admin@example.com", "triggerables": { "rawscript/99240dbcb9a35539b60ca35b8ff04220b8e3463b1e6e25068eaa11f536195c87": { } }, "execution_mode": "publisher", "on_behalf_of_email": "admin@example.com" }',
         '{1}',
         '{}'
     );
@@ -31,7 +31,7 @@ VALUES
                 workspace_id = 'admins'
                 AND path = 'g/all/setup_app'
         ),
-        'admin@windmill.dev',
+        'admin@example.com',
         '2023-01-01 00:00:00.000000 +00:00',
         '{ "grid": [
         {

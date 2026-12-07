@@ -239,7 +239,7 @@ async fn test_access_mode_only_update(db: Pool<Postgres>) -> anyhow::Result<()> 
     create(&ws, USER, OWN, json!({ "execution_mode": "publisher" })).await?;
     sqlx::query(
         "INSERT INTO draft (workspace_id, path, typ, value, email)
-         VALUES ('test-workspace', $1, 'app', '{}', 'test2@windmill.dev')",
+         VALUES ('test-workspace', $1, 'app', '{}', 'test2@example.com')",
     )
     .bind(OWN)
     .execute(&db)

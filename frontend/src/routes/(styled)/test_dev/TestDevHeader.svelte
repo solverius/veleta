@@ -18,7 +18,7 @@
 	const WORKSPACE_KEY = 'workspace'
 
 	let workspace = $state('admins')
-	let email = $state('admin@windmill.dev')
+	let email = $state('admin@example.com')
 	let password = $state('changeme')
 	let token = $state('')
 	let loading = $state(false)
@@ -109,7 +109,7 @@
 	</label>
 	<label class="flex flex-col gap-1">
 		email
-		<TextInput bind:value={email} size="sm" inputProps={{ placeholder: 'admin@windmill.dev' }} />
+		<TextInput bind:value={email} size="sm" inputProps={{ placeholder: 'admin@example.com' }} />
 	</label>
 	<label class="flex flex-col gap-1">
 		password

@@ -13,9 +13,9 @@ async fn a_save_needs_run_scope_on_what_it_names(db: Pool<Postgres>) -> anyhow::
              VALUES ('test-workspace', 'a', 'a', '{}', '{}'), ('test-workspace', 'b', 'b', '{}', '{}');
            INSERT INTO token(token_hash, token_prefix, token, email, label, scopes) VALUES
              (encode(sha256('WRITE_ONLY'::bytea), 'hex'), 'WRITE_ONLY', 'WRITE_ONLY',
-              'test@windmill.dev', 'w', '{schedules:write:f/a/*,http_triggers:write:f/a/*}'),
+              'test@example.com', 'w', '{schedules:write:f/a/*,http_triggers:write:f/a/*}'),
              (encode(sha256('WRITE_RUN'::bytea), 'hex'), 'WRITE_RUN_', 'WRITE_RUN',
-              'test@windmill.dev', 'wr',
+              'test@example.com', 'wr',
               '{schedules:write:f/a/*,http_triggers:write:f/a/*,jobs:run:scripts:f/b/*}');"#,
     )
     .execute(&db)

@@ -6,7 +6,7 @@ INSERT INTO public.v2_job (
     kind, script_lang, runnable_path, tag, visible_to_owner
 ) VALUES (
     'a1a1a1a1-a1a1-a1a1-a1a1-a1a1a1a1a1a1', 'test-workspace', 'test-user',
-    '2023-01-01 00:00:00', 'u/test-user', 'test@windmill.dev',
+    '2023-01-01 00:00:00', 'u/test-user', 'test@example.com',
     'script', 'bun', 'u/test-user/wac_workflow', 'bun', true
 );
 INSERT INTO public.v2_job_queue (id, workspace_id, scheduled_for, running, suspend, tag) VALUES
@@ -17,7 +17,7 @@ INSERT INTO public.v2_job_queue (id, workspace_id, scheduled_for, running, suspe
 INSERT INTO workspace (id, name, owner) VALUES
     ('test-workspace-2', 'test-workspace-2', 'test-user');
 INSERT INTO usr(workspace_id, email, username, is_admin, role) VALUES
-    ('test-workspace-2', 'test@windmill.dev', 'test-user', true, 'Admin');
+    ('test-workspace-2', 'test@example.com', 'test-user', true, 'Admin');
 INSERT INTO workspace_key(workspace_id, kind, key) VALUES
     ('test-workspace-2', 'cloud', 'test-key-2');
 INSERT INTO workspace_settings (workspace_id) VALUES ('test-workspace-2');

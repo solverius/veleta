@@ -20,7 +20,7 @@ async fn fork_with_public_app(
          RETURNING id",
         json!({
             "on_behalf_of": "u/test-user",
-            "on_behalf_of_email": "test@windmill.dev",
+            "on_behalf_of_email": "test@example.com",
             "execution_mode": "anonymous",
         })
     )
@@ -88,7 +88,7 @@ async fn test_fork_repoints_app_identity_for_unprivileged_creator(
     );
 
     assert_eq!(policy["on_behalf_of"], json!("u/test-user-2"));
-    assert_eq!(policy["on_behalf_of_email"], json!("test2@windmill.dev"));
+    assert_eq!(policy["on_behalf_of_email"], json!("test2@example.com"));
     // `execution_mode` rides along untouched — see `clone_apps`.
     assert_eq!(policy["execution_mode"], json!("anonymous"));
     assert_eq!(custom_path, None);
@@ -105,7 +105,7 @@ async fn test_fork_keeps_app_policy_for_admin_creator(db: Pool<Postgres>) -> any
     let (policy, custom_path) = fork_with_public_app(&db, "SECRET_TOKEN").await?;
 
     assert_eq!(policy["on_behalf_of"], json!("u/test-user"));
-    assert_eq!(policy["on_behalf_of_email"], json!("test@windmill.dev"));
+    assert_eq!(policy["on_behalf_of_email"], json!("test@example.com"));
     assert_eq!(policy["execution_mode"], json!("anonymous"));
     assert_eq!(custom_path, None);
 
@@ -130,7 +130,7 @@ async fn test_compare_ignores_app_identity(db: Pool<Postgres>) -> anyhow::Result
              VALUES ('test-workspace', $1, 'original', $2, '{}')
              RETURNING id",
             path,
-            json!({ "on_behalf_of": "u/test-user", "on_behalf_of_email": "test@windmill.dev" })
+            json!({ "on_behalf_of": "u/test-user", "on_behalf_of_email": "test@example.com" })
         )
         .fetch_one(&db)
         .await?;
@@ -164,7 +164,7 @@ async fn test_compare_ignores_app_identity(db: Pool<Postgres>) -> anyhow::Result
     sqlx::query!(
         "UPDATE app SET policy = policy || $1::jsonb
          WHERE workspace_id = 'wm-fork-cmp' AND path = 'u/test-user/identity_only'",
-        json!({ "on_behalf_of": "u/someone-else", "on_behalf_of_email": "else@windmill.dev" })
+        json!({ "on_behalf_of": "u/someone-else", "on_behalf_of_email": "else@example.com" })
     )
     .execute(&db)
     .await?;
@@ -233,7 +233,7 @@ async fn test_fork_keeps_only_resolvable_on_behalf_of(db: Pool<Postgres>) -> any
     // their principal resolves in the fork as much as it did in the parent.
     sqlx::query!(
         "INSERT INTO password(email, password_hash, login_type, super_admin, verified, name, username)
-         VALUES ('sa@windmill.dev', 'not-a-real-hash', 'password', true, true, 'Ext', 'ext-sa')"
+         VALUES ('sa@example.com', 'not-a-real-hash', 'password', true, true, 'Ext', 'ext-sa')"
     )
     .execute(&db)
     .await?;
@@ -241,18 +241,18 @@ async fn test_fork_keeps_only_resolvable_on_behalf_of(db: Pool<Postgres>) -> any
     sqlx::query!(
         "INSERT INTO script (workspace_id, path, hash, content, summary, description, language, created_by, created_at, on_behalf_of, on_behalf_of_email)
          VALUES
-         ('test-workspace', 'u/test-user/obo_member', 91001, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'u/test-user', 'test@windmill.dev'),
-         ('test-workspace', 'u/test-user/obo_stranger', 91002, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'u/test-user-2', 'test2@windmill.dev'),
-         ('test-workspace', 'u/test-user/obo_group', 91003, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'g/all', 'group-all@windmill.dev'),
-         ('test-workspace', 'u/test-user/obo_superadmin', 91004, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'u/ext-sa', 'sa@windmill.dev'),
-         ('test-workspace', 'u/test-user/obo_address_only', 91005, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), NULL, 'test2@windmill.dev')"
+         ('test-workspace', 'u/test-user/obo_member', 91001, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'u/test-user', 'test@example.com'),
+         ('test-workspace', 'u/test-user/obo_stranger', 91002, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'u/test-user-2', 'test2@example.com'),
+         ('test-workspace', 'u/test-user/obo_group', 91003, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'g/all', 'group-all@example.com'),
+         ('test-workspace', 'u/test-user/obo_superadmin', 91004, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), 'u/ext-sa', 'sa@example.com'),
+         ('test-workspace', 'u/test-user/obo_address_only', 91005, 'def main(): pass', '', '', 'python3', 'test-user', NOW(), NULL, 'test2@example.com')"
     )
     .execute(&db)
     .await?;
 
     sqlx::query!(
         "INSERT INTO flow (workspace_id, path, summary, description, value, edited_by, edited_at, on_behalf_of, on_behalf_of_email)
-         VALUES ('test-workspace', 'u/test-user/obo_flow', '', '', $1, 'test-user', NOW(), 'u/test-user-2', 'test2@windmill.dev')",
+         VALUES ('test-workspace', 'u/test-user/obo_flow', '', '', $1, 'test-user', NOW(), 'u/test-user-2', 'test2@example.com')",
         json!({"modules": []})
     )
     .execute(&db)
@@ -307,7 +307,7 @@ async fn test_fork_keeps_only_resolvable_on_behalf_of(db: Pool<Postgres>) -> any
             .iter()
             .find(|r| r.path == "u/test-user/obo_address_only")
             .and_then(|r| r.on_behalf_of_email.as_deref()),
-        Some("test2@windmill.dev"),
+        Some("test2@example.com"),
     );
 
     let orphaned = cloned
@@ -342,7 +342,7 @@ async fn test_fork_repoints_unresolvable_identities(db: Pool<Postgres>) -> anyho
 
     let stranger = json!({
         "on_behalf_of": "u/test-user-2",
-        "on_behalf_of_email": "test2@windmill.dev",
+        "on_behalf_of_email": "test2@example.com",
         "execution_mode": "publisher",
     });
     sqlx::query(
@@ -353,7 +353,7 @@ async fn test_fork_repoints_unresolvable_identities(db: Pool<Postgres>) -> anyho
     .bind(&stranger)
     .bind(json!({
         "on_behalf_of": "g/all",
-        "on_behalf_of_email": "group-all@windmill.dev",
+        "on_behalf_of_email": "group-all@example.com",
         "execution_mode": "publisher",
     }))
     .execute(&db)
@@ -371,9 +371,9 @@ async fn test_fork_repoints_unresolvable_identities(db: Pool<Postgres>) -> anyho
     .await?;
     sqlx::query(
         "INSERT INTO draft (workspace_id, path, typ, value, created_at, email)
-         VALUES ('test-workspace', 'u/test-user/stranger', 'raw_app', $1::json, NOW(), 'test@windmill.dev'),
-                ('test-workspace', 'u/test-user/stranger', 'trigger_websocket', $2::json, NOW(), 'test@windmill.dev'),
-                ('test-workspace', 'u/test-user/nul', 'raw_app', $3::json, NOW(), 'test@windmill.dev')",
+         VALUES ('test-workspace', 'u/test-user/stranger', 'raw_app', $1::json, NOW(), 'test@example.com'),
+                ('test-workspace', 'u/test-user/stranger', 'trigger_websocket', $2::json, NOW(), 'test@example.com'),
+                ('test-workspace', 'u/test-user/nul', 'raw_app', $3::json, NOW(), 'test@example.com')",
     )
     .bind(json!({ "policy": stranger }))
     .bind(json!({ "permissioned_as": "u/test-user-2" }))
@@ -394,7 +394,7 @@ async fn test_fork_repoints_unresolvable_identities(db: Pool<Postgres>) -> anyho
     .await?;
     sqlx::query(
         "INSERT INTO schedule (workspace_id, path, edited_by, schedule, script_path, email, permissioned_as, enabled)
-         VALUES ('test-workspace', 'u/test-user/stranger', 'test-user', '0 0 * * * *', 'u/test-user/s', 'test2@windmill.dev', 'u/test-user-2', false)",
+         VALUES ('test-workspace', 'u/test-user/stranger', 'test-user', '0 0 * * * *', 'u/test-user/s', 'test2@example.com', 'u/test-user-2', false)",
     )
     .execute(&db)
     .await?;
@@ -422,7 +422,7 @@ async fn test_fork_repoints_unresolvable_identities(db: Pool<Postgres>) -> anyho
     let text = |sql: &'static str| sqlx::query_scalar::<_, String>(sql).fetch_one(&db);
     assert_eq!(
         text("SELECT (policy->>'on_behalf_of') || ' ' || (policy->>'on_behalf_of_email') FROM app WHERE workspace_id = 'wm-fork-repoint' AND path = 'u/test-user/stranger'").await?,
-        "u/test-user test@windmill.dev"
+        "u/test-user test@example.com"
     );
     assert_eq!(
         text("SELECT policy->>'on_behalf_of' FROM app WHERE workspace_id = 'wm-fork-repoint' AND path = 'u/test-user/group'").await?,
@@ -455,7 +455,7 @@ async fn test_fork_repoints_unresolvable_identities(db: Pool<Postgres>) -> anyho
     );
     assert_eq!(
         text("SELECT permissioned_as || ' ' || email FROM schedule WHERE workspace_id = 'wm-fork-repoint'").await?,
-        "u/test-user test@windmill.dev"
+        "u/test-user test@example.com"
     );
     assert_eq!(
         text(

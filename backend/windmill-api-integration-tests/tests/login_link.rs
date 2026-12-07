@@ -25,25 +25,25 @@ async fn login_link_is_single_use_and_same_origin(db: Pool<Postgres>) -> anyhow:
     };
 
     // Only a superadmin mints.
-    let resp = mint("SECRET_TOKEN_2", json!({"email": "test2@windmill.dev"})).await?;
+    let resp = mint("SECRET_TOKEN_2", json!({"email": "test2@example.com"})).await?;
     assert_eq!(resp.status(), 401);
 
     // A superadmin account is never a valid target: the minting credential must not
     // become an instance-wide role.
-    let resp = mint("SECRET_TOKEN", json!({"email": "test@windmill.dev"})).await?;
+    let resp = mint("SECRET_TOKEN", json!({"email": "test@example.com"})).await?;
     assert_eq!(resp.status(), 400);
 
     // An off-origin destination is refused before anything is minted.
     let resp = mint(
         "SECRET_TOKEN",
-        json!({"email": "test2@windmill.dev", "rd": "https://evil.example/"}),
+        json!({"email": "test2@example.com", "rd": "https://evil.example/"}),
     )
     .await?;
     assert_eq!(resp.status(), 400);
 
     let resp = mint(
         "SECRET_TOKEN",
-        json!({"email": "test2@windmill.dev", "rd": "/user/workspaces?x=1"}),
+        json!({"email": "test2@example.com", "rd": "/user/workspaces?x=1"}),
     )
     .await?;
     assert_eq!(resp.status(), 201);
@@ -59,7 +59,7 @@ async fn login_link_is_single_use_and_same_origin(db: Pool<Postgres>) -> anyhow:
 
     // A promotion inside the link's window is re-checked at open time: no session,
     // and the link is not spent while the account is privileged.
-    sqlx::query("UPDATE password SET super_admin = true WHERE email = 'test2@windmill.dev'")
+    sqlx::query("UPDATE password SET super_admin = true WHERE email = 'test2@example.com'")
         .execute(&db)
         .await?;
     let resp = client().get(&consume_url).send().await?;
@@ -69,7 +69,7 @@ async fn login_link_is_single_use_and_same_origin(db: Pool<Postgres>) -> anyhow:
         "/user/login_link_expired?reason=invalid"
     );
     assert!(resp.headers().get("set-cookie").is_none());
-    sqlx::query("UPDATE password SET super_admin = false WHERE email = 'test2@windmill.dev'")
+    sqlx::query("UPDATE password SET super_admin = false WHERE email = 'test2@example.com'")
         .execute(&db)
         .await?;
 
@@ -100,7 +100,7 @@ async fn login_link_is_single_use_and_same_origin(db: Pool<Postgres>) -> anyhow:
     assert_eq!(resp.status(), 200);
     assert_eq!(
         resp.json::<serde_json::Value>().await?["email"],
-        "test2@windmill.dev"
+        "test2@example.com"
     );
 
     // Second open: burned, no cookie, bounced to the explanation page.
@@ -125,7 +125,7 @@ async fn login_link_mint_can_require_a_login_type(db: Pool<Postgres>) -> anyhow:
         client()
             .post(format!("{base}/users/login_links"))
             .header("Authorization", "Bearer SECRET_TOKEN")
-            .json(&json!({"email": "test2@windmill.dev", "require_login_type": "pending_oauth"}))
+            .json(&json!({"email": "test2@example.com", "require_login_type": "pending_oauth"}))
             .send()
     };
 
@@ -135,7 +135,7 @@ async fn login_link_mint_can_require_a_login_type(db: Pool<Postgres>) -> anyhow:
     assert!(resp.text().await?.contains("login_type_mismatch"));
 
     sqlx::query(
-        "UPDATE password SET login_type = 'pending_oauth', password_hash = NULL WHERE email = 'test2@windmill.dev'",
+        "UPDATE password SET login_type = 'pending_oauth', password_hash = NULL WHERE email = 'test2@example.com'",
     )
     .execute(&db)
     .await?;
@@ -176,7 +176,7 @@ async fn cloud_trial_offer_go_refuses_a_job_token(db: Pool<Postgres>) -> anyhow:
         "u/test-user-2",
         "job",
         600,
-        "test2@windmill.dev",
+        "test2@example.com",
         &job_id,
         None,
         None,

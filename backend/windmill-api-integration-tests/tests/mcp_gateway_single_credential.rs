@@ -14,8 +14,8 @@ use windmill_test_utils::*;
 async fn insert_mcp_tokens(db: &Pool<Postgres>) -> anyhow::Result<()> {
     sqlx::query(
         "INSERT INTO token (token_hash, token_prefix, token, email, label, super_admin, scopes) VALUES
-         (encode(sha256('OWNER_ONE_SCRIPT'::bytea), 'hex'), 'OWNER_ONE_', 'OWNER_ONE_SCRIPT', 'test@windmill.dev', 'agent', true, ARRAY['mcp:scripts:u/test-user/weekly_report']),
-         (encode(sha256('OTHER_MCP_ALL'::bytea), 'hex'), 'OTHER_MCP_', 'OTHER_MCP_ALL', 'test2@windmill.dev', 'mine', false, ARRAY['mcp:all'])",
+         (encode(sha256('OWNER_ONE_SCRIPT'::bytea), 'hex'), 'OWNER_ONE_', 'OWNER_ONE_SCRIPT', 'test@example.com', 'agent', true, ARRAY['mcp:scripts:u/test-user/weekly_report']),
+         (encode(sha256('OTHER_MCP_ALL'::bytea), 'hex'), 'OTHER_MCP_', 'OTHER_MCP_ALL', 'test2@example.com', 'mine', false, ARRAY['mcp:all'])",
     )
     .execute(db)
     .await?;

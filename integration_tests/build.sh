@@ -19,7 +19,7 @@ npm install -g npm-cli-login
 docker compose up npm_registry -d
 sleep 2
 curl -vvv -XPUT -H "Content-type: application/json" -d '{ "name": "windmill", "password": "changeme" }' 'http://localhost:4873/-/user/org.couchdb.user:windmill' | jq -r .token
-npm-cli-login -u windmill -p changeme -e admin@windmill.dev -r http://localhost:4873
+npm-cli-login -u windmill -p changeme -e admin@example.com -r http://localhost:4873
 cd ${root_dirpath}/typescript-client
 ${root_dirpath}/typescript-client/publish.sh '--registry http://localhost:4873'
 cd ${script_dirpath}
