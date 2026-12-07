@@ -857,6 +857,9 @@ async fn windmill_main() -> anyhow::Result<()> {
                 } else {
                     migration_handle =
                         windmill_api::migrate_db(&db, killpill_rx.resubscribe()).await?;
+                    if let Err(e) = windmill_api::veleta_admin::bootstrap_admin(&db).await {
+                        tracing::error!("instance admin from environment: {e:#}");
+                    }
                 }
             } else {
                 tracing::info!("SKIP_MIGRATION set, skipping db migration...")

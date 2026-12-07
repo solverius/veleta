@@ -576,13 +576,6 @@
 
 	loadLogins()
 
-	$effect(() => {
-		if (firstTime && !email && !password) {
-			email = 'admin@windmill.dev'
-			password = 'changeme'
-		}
-	})
-
 	async function checkSmtpConfigured() {
 		if (previewConfig) {
 			smtpConfigured = previewConfig.smtpConfigured ?? false
@@ -997,7 +990,7 @@
 			<div>
 				{#if firstTime}
 					<p class="text-xs text-center w-full pb-4 text-secondary">
-						Welcome! Default credentials admin@windmill.dev / changeme have been prefilled.
+						Welcome! Sign in with the admin set in VELETA_ADMIN_EMAIL and VELETA_ADMIN_PASSWORD.
 					</p>
 				{/if}
 				<div class="space-y-4">
