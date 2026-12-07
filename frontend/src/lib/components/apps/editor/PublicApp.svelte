@@ -10,6 +10,7 @@
 	import RawAppPreview from '$lib/components/raw_apps/RawAppPreview.svelte'
 	import type { Runnable } from '$lib/components/raw_apps/rawAppPolicy'
 	import { loadAppCss } from './publicAppApi'
+	import AppGlobalStyle from './AppGlobalStyle.svelte'
 
 	let {
 		notExists,
@@ -126,6 +127,7 @@
 				</div>
 			{/await}
 		{:else}
+			<AppGlobalStyle value={app.value} workspace={effectiveWorkspace} />
 			{#await Promise.all([loadAppCss(), import('./PublicLowCodeApp.svelte')]) then [, { default: PublicLowCodeApp }]}
 				<PublicLowCodeApp
 					{app}

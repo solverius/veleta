@@ -10,9 +10,10 @@
 
 	let { value, workspace }: Props = $props()
 
+	// Only the theme is injected: the per-component-type global CSS (`value.css`) is already
+	// merged by each component through `initCss`, keyed by component type, not by class name.
 	const ATTR = 'data-wm-app-style'
 	let themeEl: HTMLStyleElement | undefined
-	let cssEl: HTMLStyleElement | undefined
 
 	function setStyle(el: HTMLStyleElement | undefined, kind: string, css: string) {
 		if (!css) {
@@ -27,24 +28,6 @@
 		el.textContent = css
 		return el
 	}
-
-	// Saved global CSS: value.css = { [item]: { [className]: { style?, class? } } },
-	// each className rule is emitted as `.className { style }`.
-	function buildGlobalCss(css: App['css']): string {
-		let out = ''
-		for (const rules of Object.values(css ?? {})) {
-			for (const [name, prop] of Object.entries(rules ?? {})) {
-				if (prop?.style && /^[A-Za-z_][\w-]*$/.test(name)) {
-					out += `.${name} { ${prop.style} }\n`
-				}
-			}
-		}
-		return out
-	}
-
-	$effect(() => {
-		cssEl = setStyle(cssEl, 'css', buildGlobalCss(value?.css))
-	})
 
 	$effect(() => {
 		const theme = value?.theme
@@ -69,6 +52,5 @@
 
 	onDestroy(() => {
 		themeEl?.remove()
-		cssEl?.remove()
 	})
 </script>
