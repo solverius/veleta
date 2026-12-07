@@ -7,6 +7,7 @@
 	import type { UserExt } from '$lib/stores'
 	import { page } from '$app/state'
 	import PublicApp from '$lib/components/apps/editor/PublicApp.svelte'
+	import AppGlobalStyle from '$lib/components/apps/editor/AppGlobalStyle.svelte'
 	import PublicAppFrame from '$lib/components/apps/editor/PublicAppFrame.svelte'
 	import {
 		getLicenseOrUndefined,
@@ -170,6 +171,7 @@
 		}}
 	>
 		{#snippet viewer()}
+			<AppGlobalStyle value={app?.value} {workspace} />
 			<PublicApp
 				{app}
 				{workspace}
